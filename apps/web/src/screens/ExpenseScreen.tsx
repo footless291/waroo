@@ -8,6 +8,7 @@ import {
   type SplitMethod,
 } from '@waroo/ledger'
 import { useState, type FormEvent } from 'react'
+import { AmountInput } from '../components/AmountInput.tsx'
 import { Header } from '../components/Header.tsx'
 import { DateField } from '../components/DateField.tsx'
 import { ReceiptScan } from '../components/ReceiptScan.tsx'
@@ -375,11 +376,10 @@ function ExpenseForm({
         <div className="field-row">
           <label className="field grow">
             <span>{t`Amount`}</span>
-            <input
-              className="amount-input"
+            <AmountInput
               value={amountText}
-              onChange={(e) => setAmountText(e.target.value)}
-              inputMode="decimal"
+              currency={currency}
+              onChange={setAmountText}
               placeholder={mode === 'itemized' && itemsSum !== 0 ? toInput(itemsSum, currency) : '0'}
             />
           </label>

@@ -1,7 +1,8 @@
 import { Trans } from '@lingui/react/macro'
 import { t } from '@lingui/core/macro'
-import { parseAmount, type SettlementMethod } from '@waroo/ledger'
+import { parseAmount, SATS, type SettlementMethod } from '@waroo/ledger'
 import { useState, type FormEvent } from 'react'
+import { AmountInput } from '../components/AmountInput.tsx'
 import { BitcoinPay } from '../components/BitcoinPay.tsx'
 import { Header } from '../components/Header.tsx'
 import { Segmented } from '../components/Segmented.tsx'
@@ -125,14 +126,8 @@ export function SettleScreen({ groupId, params }: { groupId: string; params: URL
           </label>
         )}
         <label className="field">
-          <span>{t`Amount (${currency})`}</span>
-          <input
-            readOnly={paidInBitcoin}
-            className="amount-input"
-            value={amountText}
-            onChange={(e) => setAmountText(e.target.value)}
-            inputMode="decimal"
-          />
+          <span>{currency === SATS ? t`Amount (sats)` : t`Amount (${currency})`}</span>
+          <AmountInput readOnly={paidInBitcoin} value={amountText} currency={currency} onChange={setAmountText} />
         </label>
         <p className="hint" aria-live="polite">
           {suggested > 0 && amount > 0 && amount < suggested

@@ -7,15 +7,15 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: ja\n"
 
-#: src/components/BitcoinPay.tsx:471
+#: src/components/BitcoinPay.tsx:482
 #: src/screens/ActivityScreen.tsx:33
 #: src/screens/ActivityScreen.tsx:68
 #: src/screens/FriendsScreen.tsx:550
 #: src/screens/GroupScreen.tsx:494
 #: src/screens/PersonScreen.tsx:85
-#: src/screens/RepeatingScreen.tsx:43
-#: src/screens/RepeatingScreen.tsx:78
-#: src/screens/RepeatingScreen.tsx:245
+#: src/screens/RepeatingScreen.tsx:44
+#: src/screens/RepeatingScreen.tsx:79
+#: src/screens/RepeatingScreen.tsx:246
 msgid ", "
 msgstr "、"
 
@@ -95,20 +95,20 @@ msgid "{0} payments due"
 msgstr "支払い期限が{0}件あります"
 
 #. placeholder {0}: money(amount, currency)
-#: src/screens/SendScreen.tsx:153
+#: src/screens/SendScreen.tsx:154
 msgid "{0} to {name}, straight to their wallet."
 msgstr "{name}さんに{0}を、相手のウォレットへ直接送ります。"
 
 #. placeholder {0}: money(item.amount, item.currency)
-#: src/screens/RepeatingScreen.tsx:245
+#: src/screens/RepeatingScreen.tsx:246
 msgid "{0}, due {date}"
 msgstr "{0}・期限 {date}"
 
-#: src/components/BitcoinPay.tsx:145
+#: src/components/BitcoinPay.tsx:146
 msgid "{addr}: {why}"
 msgstr "{addr}：{why}"
 
-#: src/screens/RepeatingScreen.tsx:42
+#: src/screens/RepeatingScreen.tsx:43
 msgid "{amount} to {name}"
 msgstr "{name}さんへ{amount}"
 
@@ -237,28 +237,28 @@ msgstr "{inviter}さんから友達リクエストが届いています"
 msgid "{left, plural, one {Show # more} other {Show more (# left)}}"
 msgstr "{left, plural, other {さらに表示（残り#件）}}"
 
-#: src/lib/format.ts:11
+#: src/lib/format.ts:12
 msgid "{n} sats"
 msgstr "{n} sats"
 
-#: src/lib/format.ts:59
+#: src/lib/format.ts:64
 msgctxt "a person’s name, said politely"
 msgid "{name}"
 msgstr "{name}さん"
 
-#: src/screens/ExpenseScreen.tsx:363
-#: src/screens/SettleScreen.tsx:47
+#: src/screens/ExpenseScreen.tsx:364
+#: src/screens/SettleScreen.tsx:48
 msgid "{name} (you)"
 msgstr "{name}（あなた）"
 
 #. placeholder {0}: money(asked.amount, asked.currency)
 #. placeholder {1}: asked.note
-#: src/screens/SendScreen.tsx:114
+#: src/screens/SendScreen.tsx:115
 msgid "{name} asked you for {0}: {1}"
 msgstr "{name}さんから{0}の依頼：{1}"
 
 #. placeholder {0}: money(asked.amount, asked.currency)
-#: src/screens/SendScreen.tsx:114
+#: src/screens/SendScreen.tsx:115
 msgid "{name} asked you for {0}."
 msgstr "{name}さんから{0}の依頼です。"
 
@@ -266,16 +266,16 @@ msgstr "{name}さんから{0}の依頼です。"
 msgid "{name} asks you for {sum}"
 msgstr "{name}さんから{sum}の依頼"
 
-#: src/screens/SendScreen.tsx:281
+#: src/screens/SendScreen.tsx:282
 msgid "{name} gets a notification, and can pay straight from their wallet."
 msgstr "{name}さんに通知が届き、ウォレットから直接支払えます。"
 
 #. placeholder {0}: money(owedHere.amount, currency)
-#: src/screens/SendScreen.tsx:256
+#: src/screens/SendScreen.tsx:257
 msgid "{name} owes you {0}. Paying settles it."
 msgstr "{name}さんはあなたに{0}の支払いが残っています。支払われると精算されます。"
 
-#: src/screens/SendScreen.tsx:25
+#: src/screens/SendScreen.tsx:26
 msgid "{name} paid for something of yours. It’s recorded as an expense they paid and your payment to them, so the balance doesn’t change, but your history shows what it was for."
 msgstr "{name}さんがあなたの分を立て替えた場合です。{name}さんが払った支出と、あなたからの支払いとして記録されるので、残高は変わらず、何の支払いかが履歴に残ります。"
 
@@ -283,7 +283,7 @@ msgstr "{name}さんがあなたの分を立て替えた場合です。{name}さ
 msgid "{name} pays you {sum}"
 msgstr "{name}さんからあなたへ{sum}"
 
-#: src/screens/RepeatingScreen.tsx:339
+#: src/screens/RepeatingScreen.tsx:340
 msgid "{name} pays you this on a schedule. Once they accept, Waroo reminds them when it’s due, and you see each payment."
 msgstr "{name}さんが定期的にあなたへ支払います。承認されると、期限にWarooが{name}さんに知らせ、支払いはあなたにも表示されます。"
 
@@ -291,7 +291,7 @@ msgstr "{name}さんが定期的にあなたへ支払います。承認される
 msgid "{name} set this up. Accept it to get reminders."
 msgstr "{name}さんが設定しました。承認するとお知らせが届きます。"
 
-#: src/screens/SendScreen.tsx:24
+#: src/screens/SendScreen.tsx:25
 msgid "{name} will owe you this back."
 msgstr "{name}さんがこの金額をあなたに返す形になります。"
 
@@ -323,7 +323,7 @@ msgstr "{payer}さんがあなたに送った"
 msgid "{person} in Splitwise is"
 msgstr "Splitwiseの{person}さんは"
 
-#: src/components/BitcoinPay.tsx:484
+#: src/components/BitcoinPay.tsx:495
 msgid "{price} per bitcoin"
 msgstr "1ビットコインあたり{price}"
 
@@ -343,15 +343,15 @@ msgstr "「{savedName}」はこのスマホから消え、ほかのメンバー�
 msgid "{to} marked your {amount} as paid"
 msgstr "{to}さんがあなたの{amount}を支払い済みにしました"
 
-#: src/components/BitcoinPay.tsx:225
+#: src/components/BitcoinPay.tsx:226
 msgid "{toName} hasn’t added a Lightning address yet, so they can’t receive bitcoin. They can add one in Settings."
 msgstr "{toName}さんはまだライトニングアドレスを追加していないため、ビットコインを受け取れません。設定から追加できます。"
 
-#: src/components/BitcoinPay.tsx:283
+#: src/components/BitcoinPay.tsx:294
 msgid "{toName}’s provider can’t confirm payments automatically. Once you’ve paid, mark it here."
 msgstr "{toName}さんのサービスは支払いを自動で確認できません。支払いが済んだら、ここで記録してください。"
 
-#: src/screens/ExpenseScreen.tsx:172
+#: src/screens/ExpenseScreen.tsx:173
 msgid "{what}: {message}"
 msgstr "{what}：{message}"
 
@@ -399,7 +399,7 @@ msgstr "{who}さんがスマホをなくしました"
 msgid "{who} paid"
 msgstr "{who}さんが支払った"
 
-#: src/screens/ExpenseScreen.tsx:228
+#: src/screens/ExpenseScreen.tsx:229
 msgid "{who}: use a percentage like 25 or 12.5"
 msgstr "{who}さん：25や12.5のように割合を入力してください"
 
@@ -417,7 +417,7 @@ msgstr "{why}。接続を確認して、もう一度お試しください。"
 
 #. placeholder {0}: label(failed)
 #. placeholder {1}: phase.reason
-#: src/components/BitcoinPay.tsx:366
+#: src/components/BitcoinPay.tsx:377
 msgid "<0>{0} couldn’t pay:</0> {1}."
 msgstr "<0>{0}で支払えませんでした：</0>{1}。"
 
@@ -437,11 +437,11 @@ msgstr "<0>{from}さん</0>が<1>{to}さん</1>に送った"
 msgid "<0>{from}</0> sent <1>you</1>"
 msgstr "<0>{from}さん</0>が<1>あなた</1>に送った"
 
-#: src/screens/SettleScreen.tsx:111
+#: src/screens/SettleScreen.tsx:112
 msgid "<0>{fromName}</0> pays <1>{toName}</1>"
 msgstr "<0>{fromName}さん</0>が<1>{toName}さん</1>に支払う"
 
-#: src/screens/SettleScreen.tsx:107
+#: src/screens/SettleScreen.tsx:108
 msgid "<0>{fromName}</0> pays <1>you</1>"
 msgstr "<0>{fromName}さん</0>が<1>あなた</1>に支払う"
 
@@ -469,7 +469,7 @@ msgstr "<0>あなた</0>が<1>{to}さん</1>に支払った"
 msgid "<0>You</0> pay <1>{payee}</1>"
 msgstr "<0>あなた</0>が<1>{payee}さん</1>に支払う"
 
-#: src/screens/SettleScreen.tsx:103
+#: src/screens/SettleScreen.tsx:104
 msgid "<0>You</0> pay <1>{toName}</1>"
 msgstr "<0>あなた</0>が<1>{toName}さん</1>に支払う"
 
@@ -493,7 +493,7 @@ msgstr "1週間"
 msgid "A bill-splitting app for trips, flats and dinners. Everyone adds what they paid from their own phone, and Waroo works out who owes whom."
 msgstr "旅行やシェアハウス、飲み会のための割り勘アプリです。払った分をそれぞれ自分のスマホから記録すると、誰が誰にいくら払えばいいかをWarooが計算します。"
 
-#: src/screens/SendScreen.tsx:23
+#: src/screens/SendScreen.tsx:24
 msgid "A gift, or anything outside Waroo. Your balance with {name} doesn’t change."
 msgstr "プレゼントや、Waroo以外のことのため。{name}さんとの残高は変わりません。"
 
@@ -546,8 +546,8 @@ msgstr "友達を追加"
 msgid "Add a friend once, then keep track of lunches, taxis and loans between the two of you, and settle up any time."
 msgstr "一度友達を追加すれば、ランチやタクシー代、貸し借りを2人の間で記録して、いつでも精算できます。"
 
-#: src/screens/RepeatingScreen.tsx:89
-#: src/screens/RepeatingScreen.tsx:157
+#: src/screens/RepeatingScreen.tsx:90
+#: src/screens/RepeatingScreen.tsx:158
 msgid "Add a repeating payment"
 msgstr "定期支払いを追加"
 
@@ -559,7 +559,7 @@ msgstr "さらに追加"
 msgid "Add as a friend"
 msgstr "友達に追加"
 
-#: src/screens/ExpenseScreen.tsx:368
+#: src/screens/ExpenseScreen.tsx:369
 #: src/screens/ExpenseScreen.tsx:567
 #: src/screens/GroupScreen.tsx:206
 msgid "Add expense"
@@ -577,12 +577,12 @@ msgstr "Warooで友達になろう"
 msgid "Add me on Waroo"
 msgstr "Warooで友達に追加"
 
-#: src/screens/ExpenseScreen.tsx:39
+#: src/screens/ExpenseScreen.tsx:40
 msgid "Add or take off an amount for anyone, and split the rest equally among the people ticked."
 msgstr "誰かの分を増減して、残りをチェックした人で均等に分けます。"
 
 #: src/screens/GroupScreen.tsx:201
-#: src/screens/SettleScreen.tsx:73
+#: src/screens/SettleScreen.tsx:74
 msgid "Add payment"
 msgstr "支払いを追加"
 
@@ -598,7 +598,7 @@ msgstr "税・チップ・割引を追加"
 msgid "Add the first expense to get started."
 msgstr "最初の支出を追加して始めましょう。"
 
-#: src/screens/RepeatingScreen.tsx:129
+#: src/screens/RepeatingScreen.tsx:130
 msgid "Add their Lightning address or BOLT12 offer"
 msgstr "ライトニングアドレスかBOLT12オファーを入力してください"
 
@@ -635,7 +635,7 @@ msgstr "{clean}を追加しました。"
 msgid "Added your BOLT12 offer."
 msgstr "BOLT12オファーを追加しました。"
 
-#: src/screens/ExpenseScreen.tsx:29
+#: src/screens/ExpenseScreen.tsx:30
 msgid "Adjust"
 msgstr "調整"
 
@@ -659,18 +659,22 @@ msgstr "精算済み"
 msgid "Already joined on another phone"
 msgstr "別のスマホで参加済み"
 
-#: src/screens/ExpenseScreen.tsx:188
-#: src/screens/ExpenseScreen.tsx:377
-#: src/screens/RepeatingScreen.tsx:184
-#: src/screens/RepeatingScreen.tsx:346
-#: src/screens/SendScreen.tsx:119
-#: src/screens/SendScreen.tsx:262
+#: src/screens/ExpenseScreen.tsx:189
+#: src/screens/ExpenseScreen.tsx:378
+#: src/screens/RepeatingScreen.tsx:185
+#: src/screens/RepeatingScreen.tsx:347
+#: src/screens/SendScreen.tsx:120
+#: src/screens/SendScreen.tsx:263
 msgid "Amount"
 msgstr "金額"
 
-#: src/screens/SettleScreen.tsx:128
+#: src/screens/SettleScreen.tsx:129
 msgid "Amount ({currency})"
 msgstr "金額（{currency}）"
+
+#: src/screens/SettleScreen.tsx:129
+msgid "Amount (sats)"
+msgstr "金額（sats）"
 
 #. placeholder {0}: m.name
 #: src/screens/ExpenseScreen.tsx:534
@@ -719,12 +723,12 @@ msgstr "Wallet of Satoshiなど、ライトニングアドレスのあるウォ�
 msgid "Appearance"
 msgstr "表示"
 
-#: src/screens/SendScreen.tsx:238
+#: src/screens/SendScreen.tsx:239
 msgid "Ask {name} for money"
 msgstr "{name}さんに支払いを依頼"
 
 #. placeholder {0}: money(amount, currency)
-#: src/screens/SendScreen.tsx:279
+#: src/screens/SendScreen.tsx:280
 msgid "Ask for {0}"
 msgstr "{0}を依頼する"
 
@@ -758,7 +762,7 @@ msgid "Balances"
 msgstr "残高"
 
 #: src/screens/ActivityScreen.tsx:12
-#: src/screens/SettleScreen.tsx:15
+#: src/screens/SettleScreen.tsx:16
 msgid "Bank transfer"
 msgstr "銀行振込"
 
@@ -766,7 +770,11 @@ msgstr "銀行振込"
 msgid "Bitcoin"
 msgstr "ビットコイン"
 
-#: src/lib/lightning.ts:175
+#: src/lib/format.ts:33
+msgid "Bitcoin (sats)"
+msgstr "ビットコイン（sats）"
+
+#: src/lib/lightning.ts:177
 msgid "Bitcoin price sources disagree right now, so paying is paused. Try again in a minute."
 msgstr "ビットコイン価格の情報源が一致しないため、支払いを一時停止しています。1分ほどしてからお試しください。"
 
@@ -821,11 +829,11 @@ msgid "Cancel this code"
 msgstr "このコードを取り消す"
 
 #: src/screens/ActivityScreen.tsx:11
-#: src/screens/SettleScreen.tsx:14
+#: src/screens/SettleScreen.tsx:15
 msgid "Cash"
 msgstr "現金"
 
-#: src/screens/SendScreen.tsx:169
+#: src/screens/SendScreen.tsx:170
 msgid "Change the amount"
 msgstr "金額を変更"
 
@@ -837,7 +845,7 @@ msgstr "名前を変更"
 msgid "Check both phones show the same 4 numbers."
 msgstr "両方のスマホに同じ4桁の数字が表示されることを確認します。"
 
-#: src/components/BitcoinPay.tsx:311
+#: src/components/BitcoinPay.tsx:322
 msgid "Check your wallet to see whether it went through before trying again."
 msgstr "やり直す前に、支払いが済んだかどうかウォレットで確認してください。"
 
@@ -896,7 +904,7 @@ msgstr "ここに戻って「貼り付け」をタップします。"
 msgid "Computer"
 msgstr "パソコン"
 
-#: src/screens/SendScreen.tsx:140
+#: src/screens/SendScreen.tsx:141
 msgid "Concert ticket"
 msgstr "コンサートのチケット"
 
@@ -947,7 +955,7 @@ msgstr "ブラウザのまま続ける"
 msgid "Continue to the invite in the browser"
 msgstr "ブラウザのまま招待を開く"
 
-#: src/components/BitcoinPay.tsx:277
+#: src/components/BitcoinPay.tsx:288
 msgid "Copy invoice"
 msgstr "請求書をコピー"
 
@@ -960,7 +968,7 @@ msgstr "リンクをコピー"
 msgid "Copy link instead"
 msgstr "代わりにリンクをコピー"
 
-#: src/components/BitcoinPay.tsx:455
+#: src/components/BitcoinPay.tsx:466
 msgid "Copy offer"
 msgstr "オファーをコピー"
 
@@ -972,15 +980,15 @@ msgstr "リンクをコピー"
 msgid "Couldn’t find {candidate}. Check the username is exactly as you chose it in Coinos."
 msgstr "{candidate}が見つかりません。Coinosで決めたユーザー名と完全に同じか確認してください。"
 
-#: src/screens/ExpenseScreen.tsx:354
+#: src/screens/ExpenseScreen.tsx:355
 msgid "Couldn’t find the total. The rest is filled in: check it, and add the amount."
 msgstr "合計が見つかりませんでした。ほかの項目は入力したので、確認して金額を入れてください。"
 
-#: src/lib/lightning.ts:176
+#: src/lib/lightning.ts:178
 msgid "Couldn’t get the bitcoin price right now. Try again in a minute."
 msgstr "今はビットコイン価格を取得できませんでした。1分ほどしてからお試しください。"
 
-#: src/lib/lightning.ts:169
+#: src/lib/lightning.ts:171
 msgid "Couldn’t get the bitcoin price. Check your connection."
 msgstr "ビットコイン価格を取得できませんでした。接続を確認してください。"
 
@@ -1038,7 +1046,7 @@ msgstr "Warooに接続できませんでした。接続を確認してくださ�
 msgid "Couldn’t read that photo. Try again, or fill it in by hand."
 msgstr "写真を読み取れませんでした。もう一度試すか、手で入力してください。"
 
-#: src/screens/ExpenseScreen.tsx:355
+#: src/screens/ExpenseScreen.tsx:356
 msgid "Couldn’t read this receipt. Try a closer, flatter photo in good light, or fill it in by hand."
 msgstr "レシートを読み取れませんでした。明るい場所で、平らにして近くから撮り直すか、手で入力してください。"
 
@@ -1059,11 +1067,11 @@ msgid "Create invite link"
 msgstr "招待リンクを作成"
 
 #: src/screens/ExpenseScreen.tsx:387
-#: src/screens/RepeatingScreen.tsx:188
-#: src/screens/RepeatingScreen.tsx:350
-#: src/screens/SendScreen.tsx:123
-#: src/screens/SendScreen.tsx:266
-#: src/screens/SettleScreen.tsx:119
+#: src/screens/RepeatingScreen.tsx:189
+#: src/screens/RepeatingScreen.tsx:351
+#: src/screens/SendScreen.tsx:124
+#: src/screens/SendScreen.tsx:267
+#: src/screens/SettleScreen.tsx:120
 msgid "Currency"
 msgstr "通貨"
 
@@ -1126,17 +1134,17 @@ msgstr "新しいスマホに同じ数字が表示されていますか？"
 msgid "Don’t share this code: it’s only for your own phone."
 msgstr "このコードは共有しないでください。あなた自身のスマホ専用です。"
 
-#: src/components/BitcoinPay.tsx:234
+#: src/components/BitcoinPay.tsx:241
 #: src/screens/MoveScreen.tsx:209
 #: src/screens/RecoverScreen.tsx:218
 msgid "Done"
 msgstr "完了"
 
-#: src/screens/RepeatingScreen.tsx:35
+#: src/screens/RepeatingScreen.tsx:36
 msgid "Due"
 msgstr "支払い期限"
 
-#: src/screens/RepeatingScreen.tsx:79
+#: src/screens/RepeatingScreen.tsx:80
 msgid "Due now"
 msgstr "支払い期限です"
 
@@ -1157,7 +1165,7 @@ msgstr "Splitwiseの各メンバーには、それぞれ別の人を選んでく
 msgid "Earlier"
 msgstr "以前"
 
-#: src/screens/ExpenseScreen.tsx:368
+#: src/screens/ExpenseScreen.tsx:369
 msgid "Edit expense"
 msgstr "支出を編集"
 
@@ -1169,32 +1177,32 @@ msgstr "Warooの最新情報をときどきメールで受け取る"
 msgid "End"
 msgstr "終了"
 
-#: src/screens/ExpenseScreen.tsx:267
-#: src/screens/RepeatingScreen.tsx:123
-#: src/screens/RepeatingScreen.tsx:319
-#: src/screens/SendScreen.tsx:69
-#: src/screens/SendScreen.tsx:210
-#: src/screens/SettleScreen.tsx:56
+#: src/screens/ExpenseScreen.tsx:268
+#: src/screens/RepeatingScreen.tsx:124
+#: src/screens/RepeatingScreen.tsx:320
+#: src/screens/SendScreen.tsx:70
+#: src/screens/SendScreen.tsx:211
+#: src/screens/SettleScreen.tsx:57
 msgid "Enter an amount"
 msgstr "金額を入力してください"
 
-#: src/screens/ExpenseScreen.tsx:267
+#: src/screens/ExpenseScreen.tsx:268
 msgid "Enter what each item cost"
 msgstr "各品目の金額を入力してください"
 
-#: src/screens/ExpenseScreen.tsx:25
+#: src/screens/ExpenseScreen.tsx:26
 msgid "Equally"
 msgstr "均等"
 
-#: src/screens/RepeatingScreen.tsx:27
+#: src/screens/RepeatingScreen.tsx:28
 msgid "Every month, from {date}"
 msgstr "毎月（{date}から）"
 
-#: src/screens/RepeatingScreen.tsx:25
+#: src/screens/RepeatingScreen.tsx:26
 msgid "Every week, from {date}"
 msgstr "毎週（{date}から）"
 
-#: src/screens/RepeatingScreen.tsx:26
+#: src/screens/RepeatingScreen.tsx:27
 msgid "Every year, from {date}"
 msgstr "毎年（{date}から）"
 
@@ -1219,11 +1227,11 @@ msgstr "このファイルの内容はすべて取り込み済みです。"
 msgid "Everything together"
 msgstr "すべての合計"
 
-#: src/screens/ExpenseScreen.tsx:28
+#: src/screens/ExpenseScreen.tsx:29
 msgid "Exact"
 msgstr "金額指定"
 
-#: src/screens/ExpenseScreen.tsx:62
+#: src/screens/ExpenseScreen.tsx:63
 msgid "Expense"
 msgstr "支出"
 
@@ -1248,7 +1256,7 @@ msgstr "追加料金{n}"
 msgid "Extra for {0}"
 msgstr "{0}さんの追加分"
 
-#: src/screens/ExpenseScreen.tsx:358
+#: src/screens/ExpenseScreen.tsx:359
 msgid "Filled in {what} from the receipt. Check before saving."
 msgstr "レシートから{what}を入力しました。保存する前に確認してください。"
 
@@ -1256,8 +1264,8 @@ msgstr "レシートから{what}を入力しました。保存する前に確認
 msgid "Firefox can’t install apps, but Waroo works fine in a tab."
 msgstr "Firefoxではインストールできませんが、タブのままでも問題なく使えます。"
 
-#: src/screens/RepeatingScreen.tsx:200
-#: src/screens/RepeatingScreen.tsx:362
+#: src/screens/RepeatingScreen.tsx:201
+#: src/screens/RepeatingScreen.tsx:363
 msgid "First payment"
 msgstr "初回の支払い日"
 
@@ -1311,11 +1319,11 @@ msgstr "友達はこの順番で支払います。1つ目が受け取れない�
 msgid "Friends will pay you at {candidate}"
 msgstr "友達は{candidate}に支払います"
 
-#: src/components/BitcoinPay.tsx:467
+#: src/components/BitcoinPay.tsx:478
 msgid "from {list}"
 msgstr "{list}より"
 
-#: src/components/BitcoinPay.tsx:472
+#: src/components/BitcoinPay.tsx:483
 msgid "from {list} and {more} more"
 msgstr "{list}ほか{more}件より"
 
@@ -1361,7 +1369,7 @@ msgstr "{sum}受け取る"
 msgid "Getting ready…"
 msgstr "準備中…"
 
-#: src/components/BitcoinPay.tsx:320
+#: src/components/BitcoinPay.tsx:331
 msgid "Getting the price…"
 msgstr "価格を取得中…"
 
@@ -1369,7 +1377,7 @@ msgstr "価格を取得中…"
 msgid "Give at least one person a share"
 msgstr "少なくとも1人に持ち分を設定してください"
 
-#: src/screens/ExpenseScreen.tsx:266
+#: src/screens/ExpenseScreen.tsx:267
 msgid "Give it a name"
 msgstr "名前を入力してください"
 
@@ -1399,7 +1407,7 @@ msgstr "グループの設定"
 msgid "Groups"
 msgstr "グループ"
 
-#: src/screens/SendScreen.tsx:140
+#: src/screens/SendScreen.tsx:141
 msgid "Happy birthday!"
 msgstr "お誕生日おめでとう！"
 
@@ -1423,15 +1431,15 @@ msgstr "{who}さんの復帰を手伝う"
 msgid "Hide QR code"
 msgstr "QRコードを隠す"
 
-#: src/screens/RepeatingScreen.tsx:197
 #: src/screens/RepeatingScreen.tsx:198
-#: src/screens/RepeatingScreen.tsx:359
+#: src/screens/RepeatingScreen.tsx:199
 #: src/screens/RepeatingScreen.tsx:360
+#: src/screens/RepeatingScreen.tsx:361
 msgid "How often"
 msgstr "頻度"
 
-#: src/components/BitcoinPay.tsx:285
-#: src/components/BitcoinPay.tsx:459
+#: src/components/BitcoinPay.tsx:296
+#: src/components/BitcoinPay.tsx:470
 msgid "I’ve paid it"
 msgstr "支払い済み"
 
@@ -1477,7 +1485,7 @@ msgstr "{group}"
 msgid "In {groupName} on their phone."
 msgstr "自分のスマホで{groupName}に参加しています。"
 
-#: src/components/BitcoinPay.tsx:245
+#: src/components/BitcoinPay.tsx:254
 msgid "In bitcoin"
 msgstr "ビットコインで"
 
@@ -1559,7 +1567,7 @@ msgid "it didn’t allow Waroo to pay{tech}"
 msgstr "Warooによる支払いを許可しませんでした{tech}"
 
 #. placeholder {0}: label(next)
-#: src/components/BitcoinPay.tsx:393
+#: src/components/BitcoinPay.tsx:404
 msgid "It didn’t pay. Try {0}"
 msgstr "支払えませんでした。{0}で試す"
 
@@ -1576,7 +1584,7 @@ msgid "it got the request but didn’t answer within a minute{tech}"
 msgstr "依頼は届きましたが、1分以内に応答がありませんでした{tech}"
 
 #. placeholder {0}: label(failed)
-#: src/components/BitcoinPay.tsx:374
+#: src/components/BitcoinPay.tsx:385
 msgid "It may still have paid. Check {0} before trying again, so you don’t pay twice."
 msgstr "支払いが済んでいる可能性があります。二重払いにならないよう、やり直す前に{0}を確認してください。"
 
@@ -1627,11 +1635,11 @@ msgstr "まだ送金中です"
 msgid "Item {n}"
 msgstr "品目{n}"
 
-#: src/screens/ExpenseScreen.tsx:30
+#: src/screens/ExpenseScreen.tsx:31
 msgid "Items"
 msgstr "品目"
 
-#: src/screens/ExpenseScreen.tsx:373
+#: src/screens/ExpenseScreen.tsx:374
 msgid "Izakaya dinner"
 msgstr "居酒屋の夕食"
 
@@ -1659,7 +1667,7 @@ msgstr "参加済み：あなただけ"
 msgid "Joined so far: you, {names}"
 msgstr "参加済み：あなた、{names}"
 
-#: src/screens/SendScreen.tsx:17
+#: src/screens/SendScreen.tsx:18
 msgid "Just sending"
 msgstr "送るだけ"
 
@@ -1688,7 +1696,7 @@ msgstr "退出中…"
 msgid "Left the group."
 msgstr "グループから退出しました。"
 
-#: src/screens/SendScreen.tsx:18
+#: src/screens/SendScreen.tsx:19
 msgid "Lending"
 msgstr "貸す"
 
@@ -1697,7 +1705,7 @@ msgid "Light"
 msgstr "ライト"
 
 #: src/components/WalletGuides.tsx:385
-#: src/screens/RepeatingScreen.tsx:177
+#: src/screens/RepeatingScreen.tsx:178
 msgid "Lightning address or BOLT12 offer"
 msgstr "ライトニングアドレスまたはBOLT12オファー"
 
@@ -1713,7 +1721,7 @@ msgstr "リンクをコピーしました"
 msgid "Link turned off. Nobody else can join with it."
 msgstr "リンクを無効にしました。このリンクではもう誰も参加できません。"
 
-#: src/screens/ExpenseScreen.tsx:41
+#: src/screens/ExpenseScreen.tsx:42
 msgid "List what each person had. Shared things are split among whoever had them."
 msgstr "誰が何を注文したかを入力します。共有したものは、それを分けた人で割ります。"
 
@@ -1770,19 +1778,19 @@ msgstr "コードを作成中…"
 msgid "Making the link…"
 msgstr "リンクを作成中…"
 
-#: src/screens/SettleScreen.tsx:162
+#: src/screens/SettleScreen.tsx:157
 msgid "Mark as paid"
 msgstr "支払い済みにする"
 
-#: src/screens/SettleScreen.tsx:158
+#: src/screens/SettleScreen.tsx:153
 msgid "Mark it as paid"
 msgstr "支払い済みにする"
 
-#: src/screens/SendScreen.tsx:256
+#: src/screens/SendScreen.tsx:257
 msgid "Money outside your balance, like a gift or a split you didn’t write down."
 msgstr "残高とは別のお金です。プレゼントや、記録していなかった割り勘など。"
 
-#: src/screens/RepeatingScreen.tsx:19
+#: src/screens/RepeatingScreen.tsx:20
 msgid "Monthly"
 msgstr "毎月"
 
@@ -1829,7 +1837,7 @@ msgstr "グループを移しています。両方のスマホを開いたまま
 msgid "Moving your groups. Keep both phones open…"
 msgstr "グループを移しています。両方のスマホを開いたままにしてください…"
 
-#: src/screens/RepeatingScreen.tsx:173
+#: src/screens/RepeatingScreen.tsx:174
 msgid "Name"
 msgstr "名前"
 
@@ -1856,12 +1864,12 @@ msgid "New group"
 msgstr "グループを作る"
 
 #: src/screens/Onboarding.tsx:130
-#: src/screens/SendScreen.tsx:145
+#: src/screens/SendScreen.tsx:146
 msgid "Next"
 msgstr "次へ"
 
 #: src/screens/FriendsScreen.tsx:564
-#: src/screens/RepeatingScreen.tsx:79
+#: src/screens/RepeatingScreen.tsx:80
 msgid "Next: {next}"
 msgstr "次回：{next}"
 
@@ -1898,7 +1906,7 @@ msgstr "まだいません。"
 msgid "Nobody owes anybody."
 msgstr "貸し借りはありません。"
 
-#: src/components/BitcoinPay.tsx:476
+#: src/components/BitcoinPay.tsx:487
 msgid "None of {name}’s addresses could take a payment right now. {problems}"
 msgstr "{name}さんのアドレスは、どれも今は支払いを受け取れません。{problems}"
 
@@ -1925,9 +1933,9 @@ msgstr "今はしない"
 msgid "Not paid yet: {0}"
 msgstr "未払い：{0}"
 
-#: src/screens/RepeatingScreen.tsx:202
-#: src/screens/SendScreen.tsx:139
-#: src/screens/SendScreen.tsx:275
+#: src/screens/RepeatingScreen.tsx:203
+#: src/screens/SendScreen.tsx:140
+#: src/screens/SendScreen.tsx:276
 msgid "Note (optional)"
 msgstr "メモ（任意）"
 
@@ -1943,7 +1951,7 @@ msgstr "移すものはウォレットだけです。"
 msgid "Nothing to split yet"
 msgstr "まだ割り勘するものはありません"
 
-#: src/components/BitcoinPay.tsx:371
+#: src/components/BitcoinPay.tsx:382
 msgid "Nothing was paid."
 msgstr "支払いは行われていません。"
 
@@ -1975,7 +1983,7 @@ msgstr "今は通知を使えません"
 msgid "Notifications weren’t turned on."
 msgstr "通知はオンになりませんでした。"
 
-#: src/components/BitcoinPay.tsx:455
+#: src/components/BitcoinPay.tsx:466
 msgid "Offer copied"
 msgstr "オファーをコピーしました"
 
@@ -2021,7 +2029,7 @@ msgstr "今はこのスマホだけにあります"
 msgid "only you so far"
 msgstr "今はあなただけ"
 
-#: src/components/BitcoinPay.tsx:404
+#: src/components/BitcoinPay.tsx:415
 msgid "Open another wallet app"
 msgstr "別のウォレットアプリを開く"
 
@@ -2037,9 +2045,9 @@ msgstr "Coinosの設定を開く"
 msgid "Open Coinos’s Nostr settings, then tap <0>New connection</0>, name it Waroo, and set a budget if you like."
 msgstr "CoinosのNostr設定を開き、<0>New connection</0>をタップして名前をWarooにし、必要なら予算を設定します。"
 
-#: src/components/BitcoinPay.tsx:266
-#: src/components/BitcoinPay.tsx:404
-#: src/components/BitcoinPay.tsx:444
+#: src/components/BitcoinPay.tsx:277
+#: src/components/BitcoinPay.tsx:415
+#: src/components/BitcoinPay.tsx:455
 msgid "Open in wallet app"
 msgstr "ウォレットアプリで開く"
 
@@ -2047,8 +2055,8 @@ msgstr "ウォレットアプリで開く"
 msgid "Open in your browser"
 msgstr "ブラウザで開く"
 
-#: src/components/BitcoinPay.tsx:269
-#: src/components/BitcoinPay.tsx:447
+#: src/components/BitcoinPay.tsx:280
+#: src/components/BitcoinPay.tsx:458
 msgid "Open in your wallet app"
 msgstr "ウォレットアプリで開く"
 
@@ -2095,7 +2103,7 @@ msgstr "グループを開いています…"
 msgid "Opening the invite…"
 msgstr "招待を開いています…"
 
-#: src/screens/SettleScreen.tsx:158
+#: src/screens/SettleScreen.tsx:153
 msgid "Or mark it as paid another way"
 msgstr "またはほかの方法で支払い済みにする"
 
@@ -2103,14 +2111,14 @@ msgstr "またはほかの方法で支払い済みにする"
 msgid "Or paste the invite link"
 msgstr "または招待リンクを貼り付け"
 
-#: src/components/BitcoinPay.tsx:268
-#: src/components/BitcoinPay.tsx:446
+#: src/components/BitcoinPay.tsx:279
+#: src/components/BitcoinPay.tsx:457
 msgid "Or scan it with a wallet on another phone:"
 msgstr "または別のスマホのウォレットで読み取ってください："
 
 #: src/components/FeedbackCard.tsx:111
 #: src/screens/ActivityScreen.tsx:14
-#: src/screens/SettleScreen.tsx:16
+#: src/screens/SettleScreen.tsx:17
 msgid "Other"
 msgstr "その他"
 
@@ -2134,9 +2142,14 @@ msgstr "{sum}受け取る"
 
 #. placeholder {0}: money(amount, currency)
 #. placeholder {1}: satsText(phase.sats)
-#: src/components/BitcoinPay.tsx:229
+#: src/components/BitcoinPay.tsx:235
 msgid "Paid {0} to {toName} ({1})."
 msgstr "{toName}さんに{0}を支払いました（{1}）。"
+
+#. placeholder {0}: money(amount, currency)
+#: src/components/BitcoinPay.tsx:231
+msgid "Paid {0} to {toName}."
+msgstr "{toName}さんに{0}を支払いました。"
 
 #: src/screens/ExpenseScreen.tsx:397
 msgid "Paid by"
@@ -2147,21 +2160,21 @@ msgstr "支払った人"
 msgid "Paid by {0}"
 msgstr "{0}さんの支払額"
 
-#: src/screens/ExpenseScreen.tsx:258
+#: src/screens/ExpenseScreen.tsx:259
 msgid "Paid by {who}"
 msgstr "{who}さんの支払額"
 
 #. placeholder {0}: friend.name
-#: src/screens/RepeatingScreen.tsx:205
+#: src/screens/RepeatingScreen.tsx:206
 msgid "Paid to {0}’s own wallets, in their order. They see each payment."
 msgstr "{0}さんのウォレットへ、{0}さんの決めた順で支払います。支払いは{0}さんにも表示されます。"
 
 #. placeholder {0}: existing.paid.map((p) => formatDate(p.period)).join(', ')
-#: src/screens/RepeatingScreen.tsx:216
+#: src/screens/RepeatingScreen.tsx:217
 msgid "Paid: {0}"
 msgstr "支払い済み：{0}"
 
-#: src/screens/SettleScreen.tsx:172
+#: src/screens/SettleScreen.tsx:167
 msgid "Partial payment: {left} will still be owed."
 msgstr "一部の支払いです。{left}が残ります。"
 
@@ -2179,21 +2192,21 @@ msgstr "コードを貼り付け"
 
 #: src/screens/FriendsScreen.tsx:513
 #: src/screens/FriendsScreen.tsx:575
-#: src/screens/RepeatingScreen.tsx:46
+#: src/screens/RepeatingScreen.tsx:47
 msgid "Pay"
 msgstr "支払う"
 
-#: src/components/BitcoinPay.tsx:480
+#: src/components/BitcoinPay.tsx:491
 msgid "Pay {amount} with bitcoin"
 msgstr "{amount}をビットコインで支払う"
 
-#: src/screens/RepeatingScreen.tsx:244
-#: src/screens/SendScreen.tsx:109
+#: src/screens/RepeatingScreen.tsx:245
+#: src/screens/SendScreen.tsx:110
 msgid "Pay {name}"
 msgstr "{name}さんに支払う"
 
 #. placeholder {0}: satsText(sats)
-#: src/components/BitcoinPay.tsx:439
+#: src/components/BitcoinPay.tsx:450
 msgid "Pay exactly <0>{0}</0>. You’ll type the amount in your wallet."
 msgstr "ちょうど<0>{0}</0>を支払ってください。金額はウォレットで入力します。"
 
@@ -2205,30 +2218,30 @@ msgstr "ワンタップで支払う"
 msgid "Pay in one tap (optional)"
 msgstr "ワンタップで支払う（任意）"
 
-#: src/components/BitcoinPay.tsx:418
+#: src/components/BitcoinPay.tsx:429
 msgid "Pay their Lightning address instead"
 msgstr "代わりにライトニングアドレスに支払う"
 
 #. placeholder {0}: label(next)
-#: src/components/BitcoinPay.tsx:394
+#: src/components/BitcoinPay.tsx:405
 msgid "Pay with {0}"
 msgstr "{0}で支払う"
 
-#: src/components/BitcoinPay.tsx:222
-#: src/components/BitcoinPay.tsx:320
+#: src/components/BitcoinPay.tsx:223
+#: src/components/BitcoinPay.tsx:331
 msgid "Pay with bitcoin"
 msgstr "ビットコインで支払う"
 
-#: src/screens/SendScreen.tsx:19
+#: src/screens/SendScreen.tsx:20
 msgid "Paying for something"
 msgstr "立て替え分"
 
-#: src/components/BitcoinPay.tsx:408
+#: src/components/BitcoinPay.tsx:419
 msgid "Paying from another phone? Show a QR code"
 msgstr "別のスマホから支払いますか？QRコードを表示"
 
 #. placeholder {0}: label(next)
-#: src/components/BitcoinPay.tsx:389
+#: src/components/BitcoinPay.tsx:400
 msgid "Paying with {0}…"
 msgstr "{0}で支払い中…"
 
@@ -2236,7 +2249,7 @@ msgstr "{0}で支払い中…"
 msgid "Payment due: {amount} to {name}"
 msgstr "支払い期限：{name}さんへ{amount}"
 
-#: src/screens/SettleScreen.tsx:159
+#: src/screens/SettleScreen.tsx:154
 msgid "Payment method"
 msgstr "支払い方法"
 
@@ -2252,7 +2265,7 @@ msgstr "支払い"
 msgid "Pays in one tap"
 msgstr "ワンタップで支払い"
 
-#: src/screens/ExpenseScreen.tsx:27
+#: src/screens/ExpenseScreen.tsx:28
 msgid "Percent"
 msgstr "割合"
 
@@ -2281,19 +2294,19 @@ msgstr "割り勘する人を少なくとも1人選んでください"
 msgid "Pick the export file"
 msgstr "書き出したファイルを選ぶ"
 
-#: src/screens/SettleScreen.tsx:60
+#: src/screens/SettleScreen.tsx:61
 msgid "Pick two different people"
 msgstr "別々の2人を選んでください"
 
-#: src/screens/ExpenseScreen.tsx:283
+#: src/screens/ExpenseScreen.tsx:284
 msgid "Pick who had {what}"
 msgstr "{what}を誰が注文したか選んでください"
 
-#: src/screens/SendScreen.tsx:276
+#: src/screens/SendScreen.tsx:277
 msgid "Pizza last night"
 msgstr "昨日のピザ"
 
-#: src/screens/RepeatingScreen.tsx:174
+#: src/screens/RepeatingScreen.tsx:175
 msgid "Podcast"
 msgstr "ポッドキャスト"
 
@@ -2301,7 +2314,7 @@ msgstr "ポッドキャスト"
 msgid "Point the camera at a friend’s invite code, or at your other phone’s code when you’re moving."
 msgstr "友達の招待コード、または移行中のもう一方のスマホのコードにカメラを向けてください。"
 
-#: src/components/BitcoinPay.tsx:249
+#: src/components/BitcoinPay.tsx:258
 msgid "Price"
 msgstr "価格"
 
@@ -2317,11 +2330,11 @@ msgstr "Warooをホーム画面に追加しましょう"
 msgid "QR code for the invite link"
 msgstr "招待リンクのQRコード"
 
-#: src/components/BitcoinPay.tsx:448
+#: src/components/BitcoinPay.tsx:459
 msgid "QR code of {toName}’s BOLT12 offer"
 msgstr "{toName}さんのBOLT12オファーのQRコード"
 
-#: src/components/BitcoinPay.tsx:270
+#: src/components/BitcoinPay.tsx:281
 msgid "QR code to pay with a wallet app"
 msgstr "ウォレットアプリで支払うためのQRコード"
 
@@ -2422,20 +2435,20 @@ msgstr "外しています…"
 msgid "Rename {shown}"
 msgstr "{shown}の名前を変更"
 
-#: src/screens/RepeatingScreen.tsx:342
+#: src/screens/RepeatingScreen.tsx:343
 msgid "Rent"
 msgstr "家賃"
 
-#: src/screens/RepeatingScreen.tsx:64
+#: src/screens/RepeatingScreen.tsx:65
 msgid "Rent, a subscription, pocket money: Waroo reminds you when each is due, and you pay with a tap. Only you see these."
 msgstr "家賃、サブスク、お小遣いなど。期限になるとWarooが知らせるので、タップで支払えます。ここに登録した内容はあなたにしか見えません。"
 
-#: src/screens/RepeatingScreen.tsx:157
+#: src/screens/RepeatingScreen.tsx:158
 msgid "Repeating payment"
 msgstr "定期支払い"
 
 #: src/screens/FriendsScreen.tsx:63
-#: src/screens/RepeatingScreen.tsx:62
+#: src/screens/RepeatingScreen.tsx:63
 msgid "Repeating payments"
 msgstr "定期支払い"
 
@@ -2451,7 +2464,7 @@ msgstr "MacのSafari：「ファイル」から「Dockに追加」を選びま�
 #: src/components/WalletSection.tsx:281
 #: src/screens/GroupSettingsScreen.tsx:116
 #: src/screens/MemberScreen.tsx:42
-#: src/screens/RepeatingScreen.tsx:207
+#: src/screens/RepeatingScreen.tsx:208
 msgid "Save"
 msgstr "保存"
 
@@ -2463,7 +2476,7 @@ msgstr "変更を保存"
 msgid "Saved. Everyone in the group sees the new name."
 msgstr "保存しました。グループの全員に新しい名前が表示されます。"
 
-#: src/screens/RepeatingScreen.tsx:323
+#: src/screens/RepeatingScreen.tsx:324
 msgid "Say what it’s for"
 msgstr "何のためか入力してください"
 
@@ -2518,7 +2531,7 @@ msgstr "招待を送る"
 msgid "Send money"
 msgstr "お金を送る"
 
-#: src/screens/SendScreen.tsx:109
+#: src/screens/SendScreen.tsx:110
 msgid "Send money to {name}"
 msgstr "{name}さんにお金を送る"
 
@@ -2530,7 +2543,7 @@ msgstr "リンクを送る"
 msgid "Send the others a link to <0>{name}</0>. They open it, pick who they are, and the group appears on their phone with everything added so far."
 msgstr "<0>{name}</0>へのリンクを送りましょう。開いて自分を選ぶと、これまでの内容ごとグループが相手のスマホに表示されます。"
 
-#: src/screens/RepeatingScreen.tsx:364
+#: src/screens/RepeatingScreen.tsx:365
 msgid "Send to {name}"
 msgstr "{name}さんに送る"
 
@@ -2546,7 +2559,7 @@ msgstr "送信中…"
 msgid "Set up"
 msgstr "設定する"
 
-#: src/screens/RepeatingScreen.tsx:337
+#: src/screens/RepeatingScreen.tsx:338
 msgid "Set up a subscription"
 msgstr "定期支払いを設定"
 
@@ -2565,7 +2578,7 @@ msgstr "精算"
 
 #: src/screens/GroupScreen.tsx:308
 #: src/screens/GroupScreen.tsx:328
-#: src/screens/SettleScreen.tsx:73
+#: src/screens/SettleScreen.tsx:74
 msgid "Settle up"
 msgstr "精算する"
 
@@ -2590,7 +2603,7 @@ msgstr "グループの人だけに共有してください"
 msgid "Shared by what each person had. Use a minus sign for a discount."
 msgstr "各人の注文額に応じて分けます。割引はマイナスで入力してください。"
 
-#: src/screens/ExpenseScreen.tsx:26
+#: src/screens/ExpenseScreen.tsx:27
 msgid "Shares"
 msgstr "持ち分"
 
@@ -2636,7 +2649,7 @@ msgid "Someone"
 msgstr "誰か"
 
 #: src/screens/JoinScreen.tsx:255
-#: src/screens/RepeatingScreen.tsx:167
+#: src/screens/RepeatingScreen.tsx:168
 msgid "Someone else"
 msgstr "ほかの人"
 
@@ -2648,7 +2661,7 @@ msgstr "この支出に、グループにいない人が含まれています"
 msgid "Someone wants to add you as a friend"
 msgstr "友達リクエストが届いています"
 
-#: src/screens/SendScreen.tsx:247
+#: src/screens/SendScreen.tsx:248
 msgid "Something else"
 msgstr "それ以外"
 
@@ -2714,7 +2727,7 @@ msgstr "{0}での受け取りをやめますか？グループで使われなく
 msgid "Stop paying with {0}? You can connect it again any time."
 msgstr "{0}での支払いをやめますか？いつでも再接続できます。"
 
-#: src/screens/RepeatingScreen.tsx:219
+#: src/screens/RepeatingScreen.tsx:220
 msgid "Stop this repeating payment"
 msgstr "この定期支払いをやめる"
 
@@ -2726,9 +2739,13 @@ msgstr "中止しました。何も変わっておらず、コードを使った
 msgid "Stopped. Nothing was moved. If a phone you don’t know scanned the code, that’s fine: it got nothing."
 msgstr "中止しました。何も移っていません。知らないスマホがコードを読み取っていても大丈夫です。何も受け取っていません。"
 
-#: src/components/BitcoinPay.tsx:488
+#: src/components/BitcoinPay.tsx:499
 msgid "Straight from your wallet to {name}’s, at today’s price. The payment is checked automatically and recorded in {currency}."
 msgstr "あなたのウォレットから{name}さんのウォレットへ、今日の価格で直接送金します。支払いは自動で確認され、{currency}で記録されます。"
+
+#: src/components/BitcoinPay.tsx:318
+msgid "Straight from your wallet to {toName}’s."
+msgstr "あなたのウォレットから{toName}さんのウォレットへ直接送金します。"
 
 #: src/components/SyncLine.tsx:47
 msgid "Syncing…"
@@ -2874,7 +2891,7 @@ msgstr "Warooがバックグラウンドにある間にカメラが止まりま�
 msgid "the connection to it dropped while sending the request, so it may or may not have paid{tech}"
 msgstr "依頼を送る途中で接続が切れたため、支払われたかどうか分かりません{tech}"
 
-#: src/screens/ExpenseScreen.tsx:350
+#: src/screens/ExpenseScreen.tsx:351
 msgid "the date"
 msgstr "日付"
 
@@ -2915,7 +2932,7 @@ msgstr "新しいスマホのWarooを更新してください。開き直して�
 msgid "The new phone’s key didn’t look right. Start again."
 msgstr "新しいスマホの鍵が正しくないようです。もう一度始めてください。"
 
-#: src/components/BitcoinPay.tsx:179
+#: src/components/BitcoinPay.tsx:180
 msgid "the payment didn’t go through"
 msgstr "支払いが完了しませんでした"
 
@@ -2933,11 +2950,11 @@ msgstr "支払いに失敗しました{tech}"
 msgid "the phone helping you"
 msgstr "手伝ってくれている人のスマホ"
 
-#: src/screens/ExpenseScreen.tsx:341
+#: src/screens/ExpenseScreen.tsx:342
 msgid "the shop"
 msgstr "店名"
 
-#: src/screens/ExpenseScreen.tsx:346
+#: src/screens/ExpenseScreen.tsx:347
 msgid "the total"
 msgstr "合計"
 
@@ -3022,7 +3039,7 @@ msgstr "このブラウザは通知を表示できません。"
 msgid "This code isn’t complete"
 msgstr "このコードは不完全です"
 
-#: src/screens/ExpenseScreen.tsx:63
+#: src/screens/ExpenseScreen.tsx:64
 msgid "This expense was deleted."
 msgstr "この支出は削除されました。"
 
@@ -3078,7 +3095,7 @@ msgstr "この招待リンクは古くなっています"
 msgid "This invite link was turned off."
 msgstr "この招待リンクは無効にされました。"
 
-#: src/components/BitcoinPay.tsx:413
+#: src/components/BitcoinPay.tsx:424
 msgid "This is a BOLT12 offer. Your wallet needs to support BOLT12 to pay it."
 msgstr "これはBOLT12オファーです。支払うにはBOLT12対応のウォレットが必要です。"
 
@@ -3107,12 +3124,12 @@ msgstr "この画面を表示できませんでした"
 msgid "this would go over the spending limit you set for Waroo"
 msgstr "Waroo用に設定した支払い上限を超えてしまいます"
 
-#: src/components/BitcoinPay.tsx:324
+#: src/components/BitcoinPay.tsx:335
 msgid "Tip: <0>set up one-tap payments</0>, so you don’t have to switch apps."
 msgstr "ヒント：<0>ワンタップ支払いを設定</0>すれば、アプリを切り替えずに支払えます。"
 
-#: src/screens/RepeatingScreen.tsx:160
-#: src/screens/SettleScreen.tsx:88
+#: src/screens/RepeatingScreen.tsx:161
+#: src/screens/SettleScreen.tsx:89
 msgid "To"
 msgstr "受け取る人"
 
@@ -3125,7 +3142,7 @@ msgid "Too many messages for now. Try again in a minute."
 msgstr "送信が多すぎます。1分ほどしてからお試しください。"
 
 #. placeholder {0}: label(next)
-#: src/components/BitcoinPay.tsx:392
+#: src/components/BitcoinPay.tsx:403
 msgid "Try {0}"
 msgstr "{0}で試す"
 
@@ -3190,7 +3207,7 @@ msgstr "{who}さんの新しいスマホを待っています…"
 msgid "Waiting for the new phone…"
 msgstr "新しいスマホを待っています…"
 
-#: src/components/BitcoinPay.tsx:280
+#: src/components/BitcoinPay.tsx:291
 msgid "Waiting for the payment… This updates by itself once it goes through."
 msgstr "支払いを待っています…完了すると自動で更新されます。"
 
@@ -3219,7 +3236,7 @@ msgstr "ウォレット"
 msgid "Wallets for sending or receiving"
 msgstr "支払い用と受け取り用のウォレット"
 
-#: src/components/BitcoinPay.tsx:457
+#: src/components/BitcoinPay.tsx:468
 msgid "Waroo can’t see payments to an offer. Once you’ve paid, mark it here."
 msgstr "オファーへの支払いはWarooからは確認できません。支払いが済んだら、ここで記録してください。"
 
@@ -3243,7 +3260,7 @@ msgstr "Warooはすでにこのスマホのホーム画面にあります。"
 msgid "Waroo is made for phones, but works on a computer too:"
 msgstr "Warooはスマホ向けですが、パソコンでも使えます："
 
-#: src/screens/RepeatingScreen.tsx:18
+#: src/screens/RepeatingScreen.tsx:19
 msgid "Weekly"
 msgstr "毎週"
 
@@ -3256,13 +3273,13 @@ msgstr "Warooへようこそ"
 msgid "What extra {0} is"
 msgstr "追加料金{0}の内容"
 
-#: src/screens/ExpenseScreen.tsx:372
-#: src/screens/RepeatingScreen.tsx:341
+#: src/screens/ExpenseScreen.tsx:373
+#: src/screens/RepeatingScreen.tsx:342
 msgid "What for"
 msgstr "内容"
 
-#: src/screens/SendScreen.tsx:242
-#: src/screens/SendScreen.tsx:244
+#: src/screens/SendScreen.tsx:243
+#: src/screens/SendScreen.tsx:245
 msgid "What for?"
 msgstr "何のため？"
 
@@ -3282,11 +3299,11 @@ msgstr "品目{n}の内容"
 msgid "What the other phone sent didn’t open. Start again on the other phone."
 msgstr "もう一方のスマホから届いた内容を開けませんでした。もう一方のスマホでもう一度始めてください。"
 
-#: src/screens/SendScreen.tsx:246
+#: src/screens/SendScreen.tsx:247
 msgid "What they owe you"
 msgstr "貸している分"
 
-#: src/screens/SendScreen.tsx:139
+#: src/screens/SendScreen.tsx:140
 msgid "What was it?"
 msgstr "何の代金？"
 
@@ -3302,8 +3319,8 @@ msgstr "どんな機能がほしいですか？"
 msgid "What you did, what you expected, and what happened instead."
 msgstr "何をしたか、どうなるはずだったか、実際にどうなったか。"
 
-#: src/screens/SendScreen.tsx:134
 #: src/screens/SendScreen.tsx:135
+#: src/screens/SendScreen.tsx:136
 msgid "What’s it for?"
 msgstr "何のため？"
 
@@ -3331,7 +3348,7 @@ msgstr "ほかに誰がいますか？"
 msgid "Who had item {n}"
 msgstr "品目{n}を注文した人"
 
-#: src/screens/RepeatingScreen.tsx:128
+#: src/screens/RepeatingScreen.tsx:129
 msgid "Who is it to?"
 msgstr "支払い先を入力してください"
 
@@ -3340,7 +3357,7 @@ msgstr "支払い先を入力してください"
 msgid "Who it’s for"
 msgstr "対象"
 
-#: src/screens/SettleScreen.tsx:78
+#: src/screens/SettleScreen.tsx:79
 msgid "Who paid"
 msgstr "支払った人"
 
@@ -3369,11 +3386,11 @@ msgstr "リンクが有効な間に開いた人は、誰でも参加してグル
 msgid "Works for"
 msgstr "有効"
 
-#: src/screens/RepeatingScreen.tsx:20
+#: src/screens/RepeatingScreen.tsx:21
 msgid "Yearly"
 msgstr "毎年"
 
-#: src/components/BitcoinPay.tsx:307
+#: src/components/BitcoinPay.tsx:318
 msgid "yen"
 msgstr "円"
 
@@ -3486,7 +3503,7 @@ msgstr "あなたが支払った"
 msgid "You paid {payee}"
 msgstr "あなたが{payee}さんに支払った"
 
-#: src/components/BitcoinPay.tsx:241
+#: src/components/BitcoinPay.tsx:248
 msgid "You pay"
 msgstr "支払額"
 
@@ -3531,7 +3548,7 @@ msgid "You’re invited to"
 msgstr "招待されたグループ"
 
 #. placeholder {0}: item.name
-#: src/screens/RepeatingScreen.tsx:291
+#: src/screens/RepeatingScreen.tsx:292
 msgid "You’re not connected with {0} any more."
 msgstr "{0}さんとのつながりが切れています。"
 
@@ -3633,7 +3650,7 @@ msgstr "ウォレットの接続はなくしたスマホにありました。設
 msgid "Your wallet didn’t answer. Check it’s online and the connection allows payments."
 msgstr "ウォレットから応答がありません。オンラインか、接続で支払いが許可されているか確認してください。"
 
-#: src/components/BitcoinPay.tsx:188
+#: src/components/BitcoinPay.tsx:189
 msgid "Your wallet reported the payment, but its proof didn’t check out."
 msgstr "ウォレットは支払い済みと報告しましたが、支払いの証明が一致しませんでした。"
 

@@ -1,6 +1,6 @@
 import { Trans } from '@lingui/react/macro'
 import { t } from '@lingui/core/macro'
-import { fiatToSats, isOffer, receiveTargets, type BitcoinProof, type GroupState } from '@waroo/ledger'
+import { fiatToSats, isOffer, SATS, receiveTargets, type BitcoinProof, type GroupState } from '@waroo/ledger'
 import { useEffect, useState } from 'react'
 import { append, newId, type Draft, type GroupMeta } from '../lib/db.ts'
 import { money, satsText } from '../lib/format.ts'
@@ -73,6 +73,7 @@ export function BitcoinPay(props: {
   onProof?: (proof: BitcoinProof) => Promise<void>
 }) {
   const { meta, state, to, amount, currency, onPaid, onRecorded } = props
+  const inSats = currency.toUpperCase() === SATS
   const toMember = state?.members.get(to)
   const toName = props.payee?.name ?? toMember?.name ?? 'them'
   const targets = props.payee?.targets ?? receiveTargets(toMember)
@@ -226,9 +227,15 @@ export function BitcoinPay(props: {
       ) : phase.at === 'paid' ? (
         <>
           <p className="bitcoin-done" role="status">
-            <Trans>
-              Paid {money(amount, currency)} to {toName} ({satsText(phase.sats)}).
-            </Trans>
+            {inSats ? (
+              <Trans>
+                Paid {money(amount, currency)} to {toName}.
+              </Trans>
+            ) : (
+              <Trans>
+                Paid {money(amount, currency)} to {toName} ({satsText(phase.sats)}).
+              </Trans>
+            )}
           </p>
           <button type="button" className="button primary" onClick={onPaid}>
             {t`Done`}
@@ -241,17 +248,21 @@ export function BitcoinPay(props: {
               <dt>{t`You pay`}</dt>
               <dd>{money(amount, currency)}</dd>
             </div>
-            <div>
-              <dt>{t`In bitcoin`}</dt>
-              <dd>{satsText(phase.quote.sats)}</dd>
-            </div>
-            <div>
-              <dt>{t`Price`}</dt>
-              <dd>
-                {perBitcoin(pricePerBitcoin(phase.quote.price, currency))}
-                <span className="quote-source">{sourcesText(phase.quote.source)}</span>
-              </dd>
-            </div>
+            {!inSats && (
+              <>
+                <div>
+                  <dt>{t`In bitcoin`}</dt>
+                  <dd>{satsText(phase.quote.sats)}</dd>
+                </div>
+                <div>
+                  <dt>{t`Price`}</dt>
+                  <dd>
+                    {perBitcoin(pricePerBitcoin(phase.quote.price, currency))}
+                    <span className="quote-source">{sourcesText(phase.quote.source)}</span>
+                  </dd>
+                </div>
+              </>
+            )}
           </dl>
           {phase.at === 'external' && phase.quote.offer ? (
             <OfferExternal
@@ -304,7 +315,7 @@ export function BitcoinPay(props: {
         </>
       ) : (
         <>
-          <p>{straightFrom(toName, currency === 'JPY' ? t`yen` : currency)}</p>
+          <p>{inSats ? t`Straight from your wallet to ${toName}’s.` : straightFrom(toName, currency === 'JPY' ? t`yen` : currency)}</p>
           {phase.at === 'error' && (
             <p className="bitcoin-error" role="alert">
               {phase.message}

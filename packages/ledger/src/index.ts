@@ -5,6 +5,7 @@ export {
   LedgerError,
   minorDigits,
   parseAmount,
+  SATS,
   type CurrencyCode,
 } from './money.ts'
 export { apportion, hashString } from './apportion.ts'

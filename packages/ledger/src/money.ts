@@ -17,7 +17,14 @@ export function assertMinor(n: number, what = 'amount'): number {
   return n
 }
 
-const digitsCache = new Map<string, number>()
+/**
+ * Bitcoin as a currency. Its amounts are whole sats (the minor unit is the
+ * sat, with no decimals), shown as "1,000 sats", and paying them over
+ * Lightning needs no price.
+ */
+export const SATS = 'BTC'
+
+const digitsCache = new Map<string, number>([[SATS, 0]])
 
 /**
  * Number of decimal places a currency uses (JPY 0, USD 2, KWD 3), taken from
@@ -63,6 +70,7 @@ export function parseAmount(input: string, currency: CurrencyCode): number {
 /** Formats minor units for display in the viewer's locale. */
 export function formatAmount(amount: number, currency: CurrencyCode, locale = 'en'): string {
   assertMinor(amount)
+  if (currency.toUpperCase() === SATS) return `${new Intl.NumberFormat(locale).format(amount)} sats`
   const digits = minorDigits(currency)
   return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(
     amount / 10 ** digits,
@@ -80,6 +88,7 @@ export function formatAmount(amount: number, currency: CurrencyCode, locale = 'e
 export function fiatToSats(amount: number, currency: CurrencyCode, btcPrice: string): number {
   assertMinor(amount)
   if (amount < 0) throw new LedgerError('Cannot convert a negative amount to sats')
+  if (currency.toUpperCase() === SATS) return amount
   const match = DECIMAL.exec(btcPrice.trim())
   if (!match || match[1]) throw new LedgerError(`Not a valid price: "${btcPrice}"`)
   const [, , whole = '0', fraction = ''] = match

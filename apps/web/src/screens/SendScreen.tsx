@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro'
 import { groupBalances, parseAmount, type BitcoinProof } from '@waroo/ledger'
 import { useState, type FormEvent } from 'react'
+import { AmountInput } from '../components/AmountInput.tsx'
 import { BitcoinPay } from '../components/BitcoinPay.tsx'
 import { Header } from '../components/Header.tsx'
 import { Segmented } from '../components/Segmented.tsx'
@@ -117,7 +118,7 @@ export function SendScreen({ groupId, params }: { groupId: string; params: URLSe
           <div className="field-row">
             <label className="field grow">
               <span>{t`Amount`}</span>
-              <input className="amount-input" value={shownAmount} onChange={(e) => setAmountText(e.target.value)} inputMode="decimal" placeholder="0" readOnly={!!asked} />
+              <AmountInput value={shownAmount} currency={currency} onChange={setAmountText} readOnly={!!asked} />
             </label>
             <label className="field">
               <span>{t`Currency`}</span>
@@ -260,7 +261,7 @@ export function RequestScreen({ groupId }: { groupId: string }) {
         <div className="field-row">
           <label className="field grow">
             <span>{t`Amount`}</span>
-            <input className="amount-input" value={shownAmount} onChange={(e) => setAmountText(e.target.value)} inputMode="decimal" placeholder="0" />
+            <AmountInput value={shownAmount} currency={currency} onChange={setAmountText} />
           </label>
           <label className="field">
             <span>{t`Currency`}</span>

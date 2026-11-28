@@ -2360,3 +2360,42 @@ a.person-row:focus-visible {
   font-weight: 600;
   font-size: 0.95rem;
 }
+/* The amount box: currency symbol in front, commas as you type. The box
+   is the field; the input inside it is borderless. */
+.amount-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 0 0 0 16px;
+  border: 1.5px solid var(--field-border);
+  border-radius: var(--radius-field);
+  background: var(--card);
+}
+.amount-box:has(input:focus-visible) {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+.amount-prefix {
+  display: flex;
+  align-items: center;
+  flex: none;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.amount-prefix .sats-symbol {
+  height: 0.9em;
+  width: auto;
+}
+.amount-box .amount-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 49px;
+  padding: 0 16px 0 0;
+  border: 0;
+  background: transparent;
+}
+.amount-box .amount-input:focus-visible {
+  outline: none;
+}

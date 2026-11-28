@@ -12,7 +12,7 @@ import { t } from '@lingui/core/macro'
  * The phone talks to the provider directly; Waroo's server is never in
  * the middle of a payment.
  */
-import { verifyPreimage } from '@waroo/ledger'
+import { SATS, verifyPreimage } from '@waroo/ledger'
 import { decode } from 'light-bolt11-decoder'
 
 export class PaymentError extends Error {
@@ -162,6 +162,8 @@ export async function checkPaid(invoice: CheckedInvoice): Promise<string | undef
 
 /** The current price of one bitcoin, from Waroo's Worker (which asks two sources). */
 export async function btcPrice(currency: string): Promise<{ price: string; source: string; at: string }> {
+  // Sats need no price: one bitcoin is 100,000,000 of them.
+  if (currency.toUpperCase() === SATS) return { price: '100000000', source: 'sats', at: new Date().toISOString() }
   let res: Response
   try {
     res = await fetch(`/relay/rate?currency=${encodeURIComponent(currency)}`, { signal: AbortSignal.timeout(10_000) })

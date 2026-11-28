@@ -151,7 +151,7 @@ let failSend = 0; // the next N payments, the wallet errors without saying wheth
   check(await waitText(ana, '.due-cards', '¥1,000 to Bob'), 'the Friends tab shows it’s due');
   await ana.screenshot({ path: SHOTS + '/sub-2-due.png' });
   await ana.click('.due-cards a:has-text("Pay")');
-  check((await ana.inputValue('input.amount-input')) === '1000', 'one tap opens the payment with the amount filled in');
+  check((await ana.inputValue('input.amount-input')) === '1,000', 'one tap opens the payment with the amount filled in');
   await ana.click('button:has-text("Next")');
   check(await payNow(ana), 'Ana pays this month');
   check(await waitText(bob, '.banners', 'Ana sent you ¥1,000', 10000), 'Bob is told');

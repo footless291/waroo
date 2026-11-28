@@ -10,7 +10,7 @@ Status: early, experimental, and **not audited**. Real bitcoin moves, so please 
 
 - **Non-custodial.** Payments go straight from one person's wallet to another's. Nothing we run holds keys, balances or anything that can spend.
 - **Private by design.** A group's history is a signed, encrypted event log. The sync relay stores and forwards it but can't read it. The group key travels in the invite link.
-- **Debts stay in fiat.** If you owe ¥4,800, you owe ¥4,800 whatever bitcoin does. Bitcoin amounts are worked out only at the moment you pay, and the rate is recorded with the payment.
+- **Debts stay in fiat.** If you owe ¥4,800, you owe ¥4,800 whatever bitcoin does. Bitcoin amounts are worked out only at the moment you pay, and the rate is recorded with the payment. A group or expense can also be in bitcoin itself (BTC, counted in whole sats): then nothing is converted.
 - **Bitcoin is optional.** Cash and bank transfers are first-class, so the app works for groups where nobody uses bitcoin.
 - **A PWA, not an app-store app.** One codebase that installs from the browser and works offline.
 

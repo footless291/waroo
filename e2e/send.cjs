@@ -160,6 +160,30 @@ let failSend = 0; // the next N payments, the wallet errors without saying wheth
   await ana.click('nav a:has-text("Expenses")');
   check(await waitText(ana, '.pager-page:not([inert])', 'Concert ticket'), 'but the ticket is in the history');
 
+  // In sats: BTC is a currency; the box shows the sats symbol and commas, and paying needs no price
+  await ana.goto(friendPage);
+  await ana.click('.friend-money a:has-text("Send money")');
+  await ana.selectOption('label:has-text("Currency") select', 'BTC');
+  await ana.fill('input.amount-input', '21000');
+  check((await ana.inputValue('input.amount-input')) === '21,000', 'the amount gets thousands commas');
+  check(await ana.isVisible('.amount-prefix svg[aria-label="sats"]'), 'and the sats symbol in front');
+  await ana.click('.segmented label:has-text("Just sending")');
+  await ana.fill('input[maxlength="200"]', 'Stack');
+  await ana.click('button:has-text("Next")');
+  await ana.screenshot({ path: SHOTS + '/send-3-sats.png' });
+  await ana.click('.bitcoin button:has-text("with bitcoin")');
+  await waitText(ana, '.quote', 'sats');
+  check(!(await waitText(ana, '.quote', 'Price', 500)), 'no bitcoin price for an amount already in sats');
+  await ana.click('.bitcoin button:has-text("Pay with Test Wallet")');
+  check(await waitText(ana, '.bitcoin', 'Paid 21,000 sats to Bob', 10000), 'Ana sends Bob 21,000 sats');
+  check(await waitText(bob, '.banners', 'Ana sent you 21,000 sats', 10000), 'Bob is told, in sats');
+  await ana.goto(B + '#/friends/add');
+  await ana.goto(friendPage);
+  await ana.click('.friend-money a:has-text("Send money")');
+  await ana.fill('input.amount-input', '1234567');
+  check((await ana.inputValue('input.amount-input')) === '1,234,567', 'yen gets commas too');
+  check((await ana.textContent('.amount-prefix')).trim() === '¥', 'with ¥ in front');
+
   // Bob asks Ana for ¥500; she pays it from the request
   await bob.goto(B + '#/friends'); await bob.click('a.card-row:has-text("Ana")');
   await bob.click('.friend-money a:has-text("Ask for money")');
@@ -185,7 +209,7 @@ let failSend = 0; // the next N payments, the wallet errors without saying wheth
 
   // Ana asks Bob for what he owes; he declines
   await ana.click('.friend-money a:has-text("Ask for money")');
-  check((await ana.inputValue('input.amount-input')) === '1000', 'asking fills in what Bob owes');
+  check((await ana.inputValue('input.amount-input')) === '1,000', 'asking fills in what Bob owes');
   await ana.click('button:has-text("Ask for ¥1,000")');
   await bob.goto(B + '#/friends'); await bob.click('a.card-row:has-text("Ana")');
   await bob.click('.request-card button:has-text("Decline")');

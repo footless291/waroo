@@ -57,3 +57,17 @@ describe('fiatToSats', () => {
     assert.throws(() => fiatToSats(-1, 'JPY', '100'), LedgerError)
   })
 })
+
+describe('BTC, counted in sats', () => {
+  it('has whole sats as its unit', () => {
+    assert.equal(minorDigits('BTC'), 0)
+    assert.equal(parseAmount('21,000', 'BTC'), 21000)
+    assert.throws(() => parseAmount('0.5', 'BTC'), LedgerError)
+  })
+  it('shows sats', () => {
+    assert.equal(formatAmount(21000, 'BTC'), '21,000 sats')
+  })
+  it('pays sats for sats, with no price', () => {
+    assert.equal(fiatToSats(21000, 'BTC', '1'), 21000)
+  })
+})

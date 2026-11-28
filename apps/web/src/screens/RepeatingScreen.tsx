@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro'
 import { cleanOffer, parseAmount } from '@waroo/ledger'
 import { useState, type FormEvent } from 'react'
+import { AmountInput } from '../components/AmountInput.tsx'
 import { BitcoinPay } from '../components/BitcoinPay.tsx'
 import { DateField } from '../components/DateField.tsx'
 import { Header } from '../components/Header.tsx'
@@ -182,7 +183,7 @@ function RepeatingForm({ existing, friends }: { existing?: Repeating; friends: {
         <div className="field-row">
           <label className="field grow">
             <span>{t`Amount`}</span>
-            <input className="amount-input" value={amountText} onChange={(e) => setAmountText(e.target.value)} inputMode="decimal" placeholder="0" />
+            <AmountInput value={amountText} currency={currency} onChange={setAmountText} />
           </label>
           <label className="field">
             <span>{t`Currency`}</span>
@@ -344,7 +345,7 @@ export function PlanOfferScreen({ groupId }: { groupId: string }) {
         <div className="field-row">
           <label className="field grow">
             <span>{t`Amount`}</span>
-            <input className="amount-input" value={amountText} onChange={(e) => setAmountText(e.target.value)} inputMode="decimal" placeholder="0" />
+            <AmountInput value={amountText} currency={currency} onChange={setAmountText} />
           </label>
           <label className="field">
             <span>{t`Currency`}</span>

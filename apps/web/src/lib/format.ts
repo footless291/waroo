@@ -1,9 +1,10 @@
 import { t } from '@lingui/core/macro'
-import { formatAmount, minorDigits, type CurrencyCode } from '@waroo/ledger'
+import { formatAmount, minorDigits, SATS, type CurrencyCode } from '@waroo/ledger'
 import { locale } from './hooks.ts'
 
+/** "¥4,800", "$12.50", and for bitcoin "21,000 sats". */
 export const money = (amount: number, currency: CurrencyCode) =>
-  formatAmount(amount, currency, locale())
+  currency.toUpperCase() === SATS ? satsText(amount) : formatAmount(amount, currency, locale())
 
 /** "10,000 sats" */
 export function satsText(sats: number): string {
@@ -20,12 +21,16 @@ export function toInput(amount: number, currency: CurrencyCode): string {
   return `${sign}${abs.slice(0, -digits)}.${abs.slice(-digits)}`
 }
 
-/** Common currencies first; the rest of ISO 4217 is still accepted by the ledger. */
+/**
+ * Common currencies first; the rest of ISO 4217 is still accepted by the
+ * ledger. BTC is bitcoin, counted in sats.
+ */
 export const CURRENCIES: CurrencyCode[] = [
-  'JPY', 'USD', 'EUR', 'GBP', 'KRW', 'TWD', 'CNY', 'HKD', 'SGD', 'THB', 'AUD', 'CAD', 'CHF', 'NZD',
+  'JPY', SATS, 'USD', 'EUR', 'GBP', 'KRW', 'TWD', 'CNY', 'HKD', 'SGD', 'THB', 'AUD', 'CAD', 'CHF', 'NZD',
 ]
 
 export function currencyName(code: CurrencyCode): string {
+  if (code.toUpperCase() === SATS) return t`Bitcoin (sats)`
   try {
     return new Intl.DisplayNames([locale()], { type: 'currency' }).of(code) ?? code
   } catch {
