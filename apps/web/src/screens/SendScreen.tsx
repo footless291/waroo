@@ -61,7 +61,8 @@ export function SendScreen({ groupId, params }: { groupId: string; params: URLSe
   } catch (e) {
     problem = ledgerText((e as Error).message)
   }
-  if (purpose === 'bought' && !note.trim() && !asked) problem = problem || t`Say what it was for`
+  // Paying for something needs to say what: the field's own label asks, so the button just waits.
+  const needsNote = purpose === 'bought' && !note.trim() && !asked
 
   /** What to write once the money's gone. */
   function drafts(bitcoin: BitcoinProof): Draft[] {
@@ -88,7 +89,7 @@ export function SendScreen({ groupId, params }: { groupId: string; params: URLSe
 
   function next(e: FormEvent) {
     e.preventDefault()
-    if (!problem) setReady(true)
+    if (!problem && !needsNote) setReady(true)
   }
 
   return (
@@ -128,7 +129,7 @@ export function SendScreen({ groupId, params }: { groupId: string; params: URLSe
               </label>
             </>
           )}
-          <button className="button primary" disabled={!!problem}>
+          <button className="button primary" disabled={!!problem || needsNote}>
             {t`Next`}
           </button>
           <p className="hint" aria-live="polite">

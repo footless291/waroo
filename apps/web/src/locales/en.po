@@ -86,7 +86,7 @@ msgid "{0} is now number {position} of {count}."
 msgstr "{0} is now number {position} of {count}."
 
 #. placeholder {0}: money(amount, currency)
-#: src/screens/SendScreen.tsx:140
+#: src/screens/SendScreen.tsx:141
 msgid "{0} to {name}, straight to their wallet."
 msgstr "{0} to {name}, straight to their wallet."
 
@@ -203,10 +203,6 @@ msgstr "{group}, you paid"
 msgid "{group}: {count} new things"
 msgstr "{group}: {count} new things"
 
-#: src/screens/MemberScreen.tsx:95
-#~ msgid "{groupName} leaves this phone, and the others can’t add you to new expenses. Past expenses keep your name. To come back, you’d need a new invite."
-#~ msgstr "{groupName} leaves this phone, and the others can’t add you to new expenses. Past expenses keep your name. To come back, you’d need a new invite."
-
 #: src/screens/JoinScreen.tsx:230
 msgid "{inviter} invited you to"
 msgstr "{inviter} invited you to"
@@ -235,12 +231,12 @@ msgstr "{name} (you)"
 
 #. placeholder {0}: money(asked.amount, asked.currency)
 #. placeholder {1}: asked.note
-#: src/screens/SendScreen.tsx:101
+#: src/screens/SendScreen.tsx:102
 msgid "{name} asked you for {0}: {1}"
 msgstr "{name} asked you for {0}: {1}"
 
 #. placeholder {0}: money(asked.amount, asked.currency)
-#: src/screens/SendScreen.tsx:101
+#: src/screens/SendScreen.tsx:102
 msgid "{name} asked you for {0}."
 msgstr "{name} asked you for {0}."
 
@@ -248,12 +244,12 @@ msgstr "{name} asked you for {0}."
 msgid "{name} asks you for {sum}"
 msgstr "{name} asks you for {sum}"
 
-#: src/screens/SendScreen.tsx:269
+#: src/screens/SendScreen.tsx:270
 msgid "{name} gets a notification, and can pay straight from their wallet."
 msgstr "{name} gets a notification, and can pay straight from their wallet."
 
 #. placeholder {0}: money(owedHere.amount, currency)
-#: src/screens/SendScreen.tsx:244
+#: src/screens/SendScreen.tsx:245
 msgid "{name} owes you {0}. Paying settles it."
 msgstr "{name} owes you {0}. Paying settles it."
 
@@ -610,8 +606,8 @@ msgstr "Already joined on another phone"
 
 #: src/screens/ExpenseScreen.tsx:188
 #: src/screens/ExpenseScreen.tsx:377
-#: src/screens/SendScreen.tsx:106
-#: src/screens/SendScreen.tsx:250
+#: src/screens/SendScreen.tsx:107
+#: src/screens/SendScreen.tsx:251
 msgid "Amount"
 msgstr "Amount"
 
@@ -666,12 +662,12 @@ msgstr "Any wallet with a Lightning address works, like Wallet of Satoshi. Or pa
 msgid "Appearance"
 msgstr "Appearance"
 
-#: src/screens/SendScreen.tsx:226
+#: src/screens/SendScreen.tsx:227
 msgid "Ask {name} for money"
 msgstr "Ask {name} for money"
 
 #. placeholder {0}: money(amount, currency)
-#: src/screens/SendScreen.tsx:267
+#: src/screens/SendScreen.tsx:268
 msgid "Ask for {0}"
 msgstr "Ask for {0}"
 
@@ -771,17 +767,13 @@ msgstr "Cancel this code"
 msgid "Cash"
 msgstr "Cash"
 
-#: src/screens/SendScreen.tsx:157
+#: src/screens/SendScreen.tsx:158
 msgid "Change the amount"
 msgstr "Change the amount"
 
 #: src/screens/GroupScreen.tsx:385
 msgid "Change your name"
 msgstr "Change your name"
-
-#: src/screens/GroupScreen.tsx:379
-#~ msgid "Change your name, or leave the group"
-#~ msgstr "Change your name, or leave the group"
 
 #: src/screens/MoveScreen.tsx:151
 msgid "Check both phones show the same 4 numbers."
@@ -846,7 +838,7 @@ msgstr "Come back here and tap Paste."
 msgid "Computer"
 msgstr "Computer"
 
-#: src/screens/SendScreen.tsx:127
+#: src/screens/SendScreen.tsx:128
 msgid "Concert ticket"
 msgstr "Concert ticket"
 
@@ -1009,8 +1001,8 @@ msgid "Create invite link"
 msgstr "Create invite link"
 
 #: src/screens/ExpenseScreen.tsx:387
-#: src/screens/SendScreen.tsx:110
-#: src/screens/SendScreen.tsx:254
+#: src/screens/SendScreen.tsx:111
+#: src/screens/SendScreen.tsx:255
 #: src/screens/SettleScreen.tsx:119
 msgid "Currency"
 msgstr "Currency"
@@ -1076,7 +1068,7 @@ msgstr "Don’t share this code: it’s only for your own phone."
 #: src/components/BitcoinPay.tsx:226
 #: src/screens/MoveScreen.tsx:207
 #: src/screens/RecoverScreen.tsx:218
-#: src/screens/SendScreen.tsx:153
+#: src/screens/SendScreen.tsx:154
 msgid "Done"
 msgstr "Done"
 
@@ -1092,10 +1084,6 @@ msgstr "Each person in Splitwise needs to be someone different here."
 msgid "Earlier"
 msgstr "Earlier"
 
-#: src/screens/GroupScreen.tsx:380
-#~ msgid "Edit"
-#~ msgstr "Edit"
-
 #: src/screens/ExpenseScreen.tsx:368
 msgid "Edit expense"
 msgstr "Edit expense"
@@ -1106,7 +1094,7 @@ msgstr "Email me now and then about Waroo updates"
 
 #: src/screens/ExpenseScreen.tsx:267
 #: src/screens/SendScreen.tsx:60
-#: src/screens/SendScreen.tsx:198
+#: src/screens/SendScreen.tsx:199
 #: src/screens/SettleScreen.tsx:56
 msgid "Enter an amount"
 msgstr "Enter an amount"
@@ -1315,7 +1303,7 @@ msgstr "Group settings"
 msgid "Groups"
 msgstr "Groups"
 
-#: src/screens/SendScreen.tsx:127
+#: src/screens/SendScreen.tsx:128
 msgid "Happy birthday!"
 msgstr "Happy birthday!"
 
@@ -1686,7 +1674,7 @@ msgstr "Mark as paid"
 msgid "Mark it as paid"
 msgstr "Mark it as paid"
 
-#: src/screens/SendScreen.tsx:244
+#: src/screens/SendScreen.tsx:245
 msgid "Money outside your balance, like a gift or a split you didn’t write down."
 msgstr "Money outside your balance, like a gift or a split you didn’t write down."
 
@@ -1720,10 +1708,6 @@ msgstr "Move your groups to another phone, so you can keep adding expenses and s
 #: src/screens/MoveScreen.tsx:199
 msgid "Moved"
 msgstr "Moved"
-
-#: src/screens/YouScreen.tsx:41
-#~ msgid "Moving to a new phone"
-#~ msgstr "Moving to a new phone"
 
 #: src/screens/MoveScreen.tsx:171
 msgid "Moving within this phone? Copy the link"
@@ -1760,7 +1744,7 @@ msgid "New group"
 msgstr "New group"
 
 #: src/screens/Onboarding.tsx:130
-#: src/screens/SendScreen.tsx:132
+#: src/screens/SendScreen.tsx:133
 msgid "Next"
 msgstr "Next"
 
@@ -1819,8 +1803,8 @@ msgstr "Not moved"
 msgid "Not now"
 msgstr "Not now"
 
-#: src/screens/SendScreen.tsx:126
-#: src/screens/SendScreen.tsx:263
+#: src/screens/SendScreen.tsx:127
+#: src/screens/SendScreen.tsx:264
 msgid "Note (optional)"
 msgstr "Note (optional)"
 
@@ -2064,7 +2048,7 @@ msgstr "Pay"
 msgid "Pay {amount} with bitcoin"
 msgstr "Pay {amount} with bitcoin"
 
-#: src/screens/SendScreen.tsx:96
+#: src/screens/SendScreen.tsx:97
 msgid "Pay {name}"
 msgstr "Pay {name}"
 
@@ -2161,7 +2145,7 @@ msgstr "Pick two different people"
 msgid "Pick who had {what}"
 msgstr "Pick who had {what}"
 
-#: src/screens/SendScreen.tsx:264
+#: src/screens/SendScreen.tsx:265
 msgid "Pizza last night"
 msgstr "Pizza last night"
 
@@ -2309,10 +2293,6 @@ msgstr "Save changes"
 msgid "Saved. Everyone in the group sees the new name."
 msgstr "Saved. Everyone in the group sees the new name."
 
-#: src/screens/SendScreen.tsx:64
-msgid "Say what it was for"
-msgstr "Say what it was for"
-
 #: src/lib/ledgerText.ts:13
 msgid "Say who paid"
 msgstr "Say who paid"
@@ -2364,7 +2344,7 @@ msgstr "Send invite"
 msgid "Send money"
 msgstr "Send money"
 
-#: src/screens/SendScreen.tsx:96
+#: src/screens/SendScreen.tsx:97
 msgid "Send money to {name}"
 msgstr "Send money to {name}"
 
@@ -2481,7 +2461,7 @@ msgstr "Someone in this expense isn’t in the group"
 msgid "Someone wants to add you as a friend"
 msgstr "Someone wants to add you as a friend"
 
-#: src/screens/SendScreen.tsx:235
+#: src/screens/SendScreen.tsx:236
 msgid "Something else"
 msgstr "Something else"
 
@@ -2944,10 +2924,6 @@ msgstr "To"
 msgid "To remove {name} as a friend, settle up first."
 msgstr "To remove {name} as a friend, settle up first."
 
-#: src/screens/ActivityScreen.tsx:49
-#~ msgid "Today"
-#~ msgstr "Today"
-
 #: src/components/FeedbackCard.tsx:84
 msgid "Too many messages for now. Try again in a minute."
 msgstr "Too many messages for now. Try again in a minute."
@@ -3080,8 +3056,8 @@ msgstr "What extra {0} is"
 msgid "What for"
 msgstr "What for"
 
-#: src/screens/SendScreen.tsx:230
-#: src/screens/SendScreen.tsx:232
+#: src/screens/SendScreen.tsx:231
+#: src/screens/SendScreen.tsx:233
 msgid "What for?"
 msgstr "What for?"
 
@@ -3101,11 +3077,11 @@ msgstr "What item {n} was"
 msgid "What the other phone sent didn’t open. Start again on the other phone."
 msgstr "What the other phone sent didn’t open. Start again on the other phone."
 
-#: src/screens/SendScreen.tsx:234
+#: src/screens/SendScreen.tsx:235
 msgid "What they owe you"
 msgstr "What they owe you"
 
-#: src/screens/SendScreen.tsx:126
+#: src/screens/SendScreen.tsx:127
 msgid "What was it?"
 msgstr "What was it?"
 
@@ -3121,8 +3097,8 @@ msgstr "What would you like?"
 msgid "What you did, what you expected, and what happened instead."
 msgstr "What you did, what you expected, and what happened instead."
 
-#: src/screens/SendScreen.tsx:121
 #: src/screens/SendScreen.tsx:122
+#: src/screens/SendScreen.tsx:123
 msgid "What’s it for?"
 msgstr "What’s it for?"
 
@@ -3133,10 +3109,6 @@ msgstr "When someone pays someone back, in bitcoin, cash or otherwise, it shows 
 #: src/components/WalletSection.tsx:217
 msgid "When you pay, Waroo asks these in order. If one can’t pay, you’ll see why and choose whether to try the next. You can always pay by opening your wallet app instead."
 msgstr "When you pay, Waroo asks these in order. If one can’t pay, you’ll see why and choose whether to try the next. You can always pay by opening your wallet app instead."
-
-#: src/screens/PickGroupScreen.tsx:20
-#~ msgid "Which group is it for?"
-#~ msgstr "Which group is it for?"
 
 #: src/screens/PickGroupScreen.tsx:20
 msgid "Which group or friend is it for?"
@@ -3200,10 +3172,6 @@ msgstr "Yes, it’s {who}"
 msgid "Yes, move my groups"
 msgstr "Yes, move my groups"
 
-#: src/screens/ActivityScreen.tsx:50
-#~ msgid "Yesterday"
-#~ msgstr "Yesterday"
-
 #: src/screens/GroupScreen.tsx:215
 msgid "You"
 msgstr "You"
@@ -3265,10 +3233,6 @@ msgstr "You get back from {from}"
 #: src/screens/Onboarding.tsx:166
 msgid "You get notified when friends add expenses or pay you."
 msgstr "You get notified when friends add expenses or pay you."
-
-#: src/screens/MemberScreen.tsx:73
-#~ msgid "You in this group"
-#~ msgstr "You in this group"
 
 #: src/screens/GroupScreen.tsx:191
 msgid "You joined {name} as {myName}"
