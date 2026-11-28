@@ -2361,11 +2361,13 @@ a.person-row:focus-visible {
   font-size: 0.95rem;
 }
 /* The amount box: currency symbol in front, commas as you type. The box
-   is the field; the input inside it is borderless. */
-.amount-box {
+   is the field; the input inside it is borderless. (Written .field > .amount-box too, to beat the label's
+   ".field > span" rule.) */
+.amount-box,
+.field > .amount-box {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 52px;
   padding: 0 0 0 16px;
   border: 1.5px solid var(--field-border);
