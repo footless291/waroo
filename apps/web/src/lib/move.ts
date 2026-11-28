@@ -34,6 +34,7 @@ import {
   type GroupMeta,
 } from './db.ts'
 import { fetchGroup, relayUrl, syncHub } from './sync.ts'
+import { addMovedRepeating, cleanRepeating, type Repeating } from './repeating.ts'
 import { addReceiveNamed, addSend, receiveWallets, walletNames, saveSendWallets, sendWallets, type NewSendWallet } from './wallets.ts'
 
 export interface MovedGroup {
@@ -60,6 +61,8 @@ export type Handover = {
       sendWallets?: NewSendWallet[]
       /** The names you gave your wallets. */
       walletNames?: Record<string, string>
+      /** Repeating payments (they live on the phone, so they move with it). */
+      repeating?: Repeating[]
     }
 
 export type MoveMessage =
@@ -180,6 +183,7 @@ export async function openHandover(
       h.sendWallets.every((w) => w?.kind === 'nwc' && typeof w.url === 'string' && w.url.startsWith('nostr+walletconnect://') && typeof w.name === 'string'))
   ) return null
   if (h.walletNames !== undefined && !(typeof h.walletNames === 'object' && h.walletNames !== null && Object.values(h.walletNames).every((v) => typeof v === 'string' && v.length <= 80))) return null
+  if (h.repeating !== undefined) h.repeating = cleanRepeating(h.repeating)
   return { handover: h, sessionKey }
 }
 
@@ -266,6 +270,7 @@ export async function receiveGroups(
   wallets: NewSendWallet[] = [],
   receive?: { address: string; name?: string }[],
   names?: Record<string, string>,
+  repeating?: Repeating[],
 ): Promise<string[]> {
   const moved: string[] = []
   // Wallets only come along to a phone that has none of its own yet. On a
@@ -303,5 +308,6 @@ export async function receiveGroups(
   } else if (lightningAddresses.length) await addReceiveNamed(lightningAddresses)
   for (const wallet of wallets) await addSend(wallet)
   if (names && Object.keys(names).length) await setSetting('walletNames', { ...(await walletNames()), ...names })
+  if (repeating?.length) await addMovedRepeating(repeating)
   return moved
 }

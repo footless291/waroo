@@ -207,6 +207,14 @@ export type LedgerEvent = EventBase &
      */
     | { type: 'request.closed'; requestId: string; outcome: 'paid' | 'declined' | 'cancelled' }
     /**
+     * A subscription: whoever gets paid offers terms (an amount, every
+     * week, month or year from a date); the other accepts. Both phones then
+     * know every due date. Either can end it.
+     */
+    | { type: 'plan.offered'; plan: Plan }
+    | { type: 'plan.accepted'; planId: string }
+    | { type: 'plan.ended'; planId: string }
+    /**
      * Friendships only. An invite to another group, sent privately: the
      * invite link's secret, and the group's id (`group`, not `groupId`, which
      * phones use for their own bookkeeping) and name.
@@ -223,6 +231,34 @@ export interface Sent {
   currency: string
   note?: string
   bitcoin?: BitcoinProof
+  /** Paying a subscription period. */
+  plan?: PlanPeriod
+}
+
+/** Which period of a subscription a payment is for: the plan's id and that period's due date. */
+export interface PlanPeriod {
+  id: string
+  period: string
+}
+
+export interface Plan {
+  id: string
+  /** Who gets paid (and offers it). */
+  from: PersonId
+  /** Who pays. */
+  to: PersonId
+  amount: number
+  currency: string
+  note?: string
+  every: 'week' | 'month' | 'year'
+  /** First due date, YYYY-MM-DD. */
+  start: string
+}
+
+export interface PlanState extends Plan {
+  status: 'offered' | 'active' | 'ended'
+  /** Periods paid, by due date. */
+  paid: Set<string>
 }
 
 export interface PaymentRequest {
@@ -236,6 +272,8 @@ export interface PaymentRequest {
   note?: string
   /** Paying it settles what `to` owes `from`, rather than being money outside the balance. */
   settles?: boolean
+  /** A reminder for a subscription period. */
+  plan?: PlanPeriod
 }
 
 export interface OpenRequest extends PaymentRequest {
@@ -281,6 +319,8 @@ export interface GroupState {
   sent: Map<string, Sent>
   /** Requests for money, by id, open or closed. */
   requests: Map<string, OpenRequest>
+  /** Subscriptions, by id. */
+  plans: Map<string, PlanState>
   /** In a friendship: each person's latest `friend.linked` list. */
   friendTokens: Map<PersonId, FriendToken[]>
   /** In a friendship: invites to other groups, oldest first. */
@@ -326,6 +366,7 @@ export function emptyState(): GroupState {
     recordedBy: new Map(),
     sent: new Map(),
     requests: new Map(),
+    plans: new Map(),
     friendTokens: new Map(),
     friendInvites: [],
     heads: new Map(),
@@ -702,7 +743,12 @@ export function replay(input: Iterable<LedgerEvent>, options: ReplayOptions = {}
         else if (!state.members.has(x.to) || x.to === x.from || state.members.get(x.to)!.left) reject(e, 'Sent to someone not here')
         else if (!Number.isSafeInteger(x.amount) || x.amount <= 0) reject(e, 'Amount must be a positive whole number of minor units')
         else if (!isKnownCurrency(x.currency)) reject(e, `Unknown currency code: ${x.currency}`)
-        else state.sent.set(x.id, x)
+        else {
+          state.sent.set(x.id, x)
+          // Pays a period only if it's the right plan, people and amount.
+          const plan = x.plan ? state.plans.get(x.plan.id) : undefined
+          if (plan && plan.to === x.from && plan.from === x.to && plan.amount === x.amount && plan.currency === x.currency) plan.paid.add(x.plan!.period)
+        }
         break
       }
 
@@ -723,6 +769,33 @@ export function replay(input: Iterable<LedgerEvent>, options: ReplayOptions = {}
         else if (r.outcome) reject(e, 'Already closed')
         else if (e.outcome === 'cancelled' ? e.author !== r.from : e.author !== r.to) reject(e, 'Not yours to close')
         else r.outcome = e.outcome
+        break
+      }
+
+      case 'plan.offered': {
+        const p = e.plan
+        if (state.plans.has(p.id)) reject(e, 'Already offered')
+        else if (p.from !== e.author) reject(e, 'Only whoever gets paid can offer a subscription')
+        else if (!state.members.has(p.to) || p.to === p.from || state.members.get(p.to)!.left) reject(e, 'Offered to someone not here')
+        else if (!Number.isSafeInteger(p.amount) || p.amount <= 0) reject(e, 'Amount must be a positive whole number of minor units')
+        else if (!isKnownCurrency(p.currency)) reject(e, `Unknown currency code: ${p.currency}`)
+        else state.plans.set(p.id, { ...p, status: 'offered', paid: new Set() })
+        break
+      }
+
+      case 'plan.accepted': {
+        const p = state.plans.get(e.planId)
+        if (!p || p.status !== 'offered') reject(e, 'Nothing to accept')
+        else if (e.author !== p.to) reject(e, 'Only whoever pays can accept')
+        else p.status = 'active'
+        break
+      }
+
+      case 'plan.ended': {
+        const p = state.plans.get(e.planId)
+        if (!p || p.status === 'ended') reject(e, 'Nothing to end')
+        else if (e.author !== p.to && e.author !== p.from) reject(e, 'Not yours to end')
+        else p.status = 'ended'
         break
       }
 

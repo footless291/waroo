@@ -2176,7 +2176,8 @@ select {
 .friend-status h2 {
   margin: 0;
 }
-.archived-link {
+.archived-link,
+.repeating-link {
   display: block;
   margin: var(--space-4) 4px;
   color: var(--muted);
@@ -2342,4 +2343,20 @@ a.person-row:focus-visible {
   color: var(--owes);
   font-size: 0.9rem;
   font-weight: 600;
+}
+/* Subscriptions and repeating payments */
+.friend-plans,
+.due-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.due-cards .section-title {
+  margin-bottom: 0;
+}
+.link-row {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
 }

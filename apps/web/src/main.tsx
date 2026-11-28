@@ -18,7 +18,10 @@ document.addEventListener('visibilitychange', () => syncHub.setVisible(document.
 void publishProfile()
   .catch((err) => console.warn('profile', err))
   // Even if that failed: friends find each other in shared groups this way.
-  .finally(() => void publishFriendLinks())
+  .finally(() => {
+    void publishFriendLinks()
+    void import('./lib/reminders.ts').then((r) => r.scheduleReminders())
+  })
 // And again whenever the app comes back: it only writes when something changed.
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') void publishFriendLinks()

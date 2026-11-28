@@ -24,7 +24,7 @@ const lang = () => {
   const phone = (typeof navigator !== 'undefined' && navigator.language) || app
   return phone.toLowerCase().split('-')[0] === app ? phone : app
 }
-const money = (amount: number, currency: string) => formatAmount(amount, currency, lang())
+export const money = (amount: number, currency: string) => formatAmount(amount, currency, lang())
 const satsText = (n: number) => {
   const count = new Intl.NumberFormat(lang()).format(n)
   return t`${count} sats`
@@ -52,6 +52,9 @@ export function isNotable(event: LedgerEvent): boolean {
     case 'friend.invited':
     case 'money.sent':
     case 'payment.requested':
+    case 'plan.offered':
+    case 'plan.accepted':
+    case 'plan.ended':
       return true
     case 'request.closed':
       return event.outcome === 'declined'
@@ -153,6 +156,23 @@ export function describeEvent(
     const who = name(event.author)
     const amount = money(r.amount, r.currency)
     return { id: event.id, kind: 'left', title: t`${who} declined your request for ${amount}`, detail: r.note ?? '' }
+  }
+
+  if (event.type === 'plan.offered') {
+    const p = event.plan
+    if (p.to !== meId) return null
+    const from = name(p.from)
+    const amount = money(p.amount, p.currency)
+    return { id: event.id, kind: 'expense', title: t`${from} set up a subscription: ${amount}`, detail: p.note ?? t`Open it to accept or decline` }
+  }
+
+  if (event.type === 'plan.accepted' || event.type === 'plan.ended') {
+    const p = state.plans.get(event.planId)
+    if (!p) return null
+    const who = name(event.author)
+    const amount = money(p.amount, p.currency)
+    const title = event.type === 'plan.accepted' ? t`${who} accepted your subscription: ${amount}` : t`${who} ended the subscription: ${amount}`
+    return { id: event.id, kind: event.type === 'plan.accepted' ? 'joined' : 'left', title, detail: p.note ?? '' }
   }
 
   if (event.type === 'friend.invited') {

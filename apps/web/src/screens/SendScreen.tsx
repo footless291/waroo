@@ -5,7 +5,7 @@ import { BitcoinPay } from '../components/BitcoinPay.tsx'
 import { Header } from '../components/Header.tsx'
 import { Segmented } from '../components/Segmented.tsx'
 import { append, newId, type Draft } from '../lib/db.ts'
-import { CURRENCIES, money, toInput } from '../lib/format.ts'
+import { CURRENCIES, formatDate, money, toInput } from '../lib/format.ts'
 import { friendIn } from '../lib/friends.ts'
 import { go, useGroup } from '../lib/hooks.ts'
 import { ledgerText } from '../lib/ledgerText.ts'
@@ -33,6 +33,8 @@ function purposeHint(purpose: Purpose, name: string) {
 export function SendScreen({ groupId, params }: { groupId: string; params: URLSearchParams }) {
   const group = useGroup(groupId)
   const requestId = params.get('request')
+  const planId = params.get('plan')
+  const planPeriod = params.get('period')
   const [amountText, setAmountText] = useState<string>()
   const [pickedCurrency, setCurrency] = useState<string>()
   const [note, setNote] = useState('')
@@ -48,7 +50,14 @@ export function SendScreen({ groupId, params }: { groupId: string; params: URLSe
     return null
   }
   const request = requestId ? state.requests.get(requestId) : undefined
-  const asked = request && request.to === meta.meId && !request.outcome ? request : undefined
+  const plan = planId ? state.plans.get(planId) : undefined
+  // A subscription period to pay looks just like being asked for it.
+  const asked =
+    request && request.to === meta.meId && !request.outcome
+      ? request
+      : plan && plan.to === meta.meId && plan.status === 'active' && planPeriod && !plan.paid.has(planPeriod)
+        ? { id: '', from: plan.from, to: plan.to, amount: plan.amount, currency: plan.currency, note: plan.note ? `${plan.note} (${formatDate(planPeriod)})` : formatDate(planPeriod), plan: { id: plan.id, period: planPeriod } }
+        : undefined
   const currency = asked?.currency ?? pickedCurrency ?? state.currency ?? meta.currency
   const shownAmount = amountText ?? (asked ? toInput(asked.amount, asked.currency) : '')
   const name = friend.name
@@ -66,13 +75,16 @@ export function SendScreen({ groupId, params }: { groupId: string; params: URLSe
 
   /** What to write once the money's gone. */
   function drafts(bitcoin: BitcoinProof): Draft[] {
-    const close: Draft[] = asked ? [{ type: 'request.closed', requestId: asked.id, outcome: 'paid' }] : []
+    const close: Draft[] = asked?.id ? [{ type: 'request.closed', requestId: asked.id, outcome: 'paid' }] : []
     const label = note.trim() || asked?.note || undefined
     const settle = (): Draft => ({
       type: 'settlement.recorded',
       settlement: { id: newId(), from: meta.meId, to: friend!.id, amount, currency, method: 'bitcoin', bitcoin, ...(label ? { note: label } : {}) },
     })
-    if (asked) return [asked.settles ? settle() : { type: 'money.sent', sent: { id: newId(), from: meta.meId, to: friend!.id, amount, currency, bitcoin, ...(label ? { note: label } : {}) } }, ...close]
+    if (asked) {
+      const sent: Draft = { type: 'money.sent', sent: { id: newId(), from: meta.meId, to: friend!.id, amount, currency, bitcoin, ...(label ? { note: label } : {}), ...(asked.plan ? { plan: asked.plan } : {}) } }
+      return ['settles' in asked && asked.settles ? settle() : sent, ...close]
+    }
     if (purpose === 'loan') return [settle()]
     if (purpose === 'bought') {
       const today = new Date().toISOString().slice(0, 10)
@@ -146,14 +158,13 @@ export function SendScreen({ groupId, params }: { groupId: string; params: URLSe
             amount={amount}
             currency={currency}
             drafts={drafts}
-            onRecorded={() => setDone(true)}
-            onPaid={() => setDone(true)}
+            onRecorded={() => {
+              setDone(true)
+              void import('../lib/reminders.ts').then((r) => r.scheduleReminders())
+            }}
+            onPaid={() => go(`/g/${groupId}`)}
           />
-          {done ? (
-            <a className="button outline" href={`#/g/${groupId}`}>
-              {t`Done`}
-            </a>
-          ) : (
+          {!done && !asked && (
             <button className="link" onClick={() => setReady(false)}>
               {t`Change the amount`}
             </button>

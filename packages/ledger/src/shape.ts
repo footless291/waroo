@@ -41,6 +41,9 @@ export function isDate(v: unknown): boolean {
 }
 
 /** An ISO timestamp that parses. */
+/** A subscription period reference: the plan and the period's due date. */
+const isPlanRef = (v: unknown) => isObject(v) && isId(v.id) && isDate(v.period)
+
 const isTime = (v: unknown) => typeof v === 'string' && v.length <= 40 && !Number.isNaN(Date.parse(v))
 
 /** Three capital letters: what Intl accepts as a currency code. */
@@ -172,14 +175,24 @@ export function shapeProblem(e: unknown): string | undefined {
       const x = ev.sent as unknown
       if (!isObject(x) || !isId(x.id) || !isId(x.from) || !isId(x.to)) return 'Bad payment'
       if (!isAmount(x.amount) || !isCurrencyCode(x.currency) || !optional(x.note, (n) => isText(n, 200))) return 'Bad payment'
+      if (!optional(x.plan, isPlanRef)) return 'Bad payment'
       return x.bitcoin === undefined ? undefined : settlementProblem({ id: x.id, from: x.from, to: x.to, amount: x.amount, currency: x.currency, method: 'bitcoin', bitcoin: x.bitcoin })
     }
     case 'payment.requested': {
       const r = ev.request as unknown
       if (!isObject(r) || !isId(r.id) || !isId(r.from) || !isId(r.to)) return 'Bad request'
       if (!isAmount(r.amount) || !isCurrencyCode(r.currency) || !optional(r.note, (n) => isText(n, 200))) return 'Bad request'
-      return optional(r.settles, (v) => typeof v === 'boolean') ? undefined : 'Bad request'
+      return optional(r.settles, (v) => typeof v === 'boolean') && optional(r.plan, isPlanRef) ? undefined : 'Bad request'
     }
+    case 'plan.offered': {
+      const p = ev.plan as unknown
+      if (!isObject(p) || !isId(p.id) || !isId(p.from) || !isId(p.to)) return 'Bad subscription'
+      if (!isAmount(p.amount) || !isCurrencyCode(p.currency) || !optional(p.note, (n) => isText(n, 200))) return 'Bad subscription'
+      return ['week', 'month', 'year'].includes(p.every as string) && isDate(p.start) ? undefined : 'Bad subscription'
+    }
+    case 'plan.accepted':
+    case 'plan.ended':
+      return isId(ev.planId) ? undefined : 'Bad subscription'
     case 'request.closed':
       return isId(ev.requestId) && ['paid', 'declined', 'cancelled'].includes(ev.outcome) ? undefined : 'Bad request'
     case 'friend.linked':

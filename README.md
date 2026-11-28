@@ -35,6 +35,7 @@ What it's designed to guarantee, and what it doesn't (yet). Details in [docs/syn
 - **₿names (BIP-353)** are looked up once, through Cloudflare's DNS-over-HTTPS resolver, trusting its DNSSEC check instead of validating locally.
 - **Bitcoin prices** come from our Worker, which asks several exchanges and only answers when at least two agree within 2%.
 - **Receipt scanning** reads the photo on your phone (Tesseract in WebAssembly, served from our site); the photo isn't uploaded. It fills in the shop, total and date for you to check. Allowing WebAssembly needed `'wasm-unsafe-eval'` in the page's script policy.
+- **Payment reminders** for subscriptions and repeating payments are timed by the relay: it holds your push address and the times something is due (not what or to whom) so it can wake your phone.
 - **Feedback and the updates list** are the one part the server can read: reports are emailed, and opted-in addresses are stored.
 
 ## Layout

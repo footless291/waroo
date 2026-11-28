@@ -9,6 +9,7 @@ import { finishOnboarding, onboarded } from './lib/install.ts'
 import { InstallScreen, Onboarding } from './screens/Onboarding.tsx'
 import { ImportScreen } from './screens/ImportScreen.tsx'
 import { RequestScreen, SendScreen } from './screens/SendScreen.tsx'
+import { PlanOfferScreen, RepeatingEditScreen, RepeatingListScreen, RepeatingPayScreen } from './screens/RepeatingScreen.tsx'
 import { AddFriendScreen, ArchivedFriendsScreen } from './screens/FriendsScreen.tsx'
 import { ExpenseScreen } from './screens/ExpenseScreen.tsx'
 import { GroupScreen } from './screens/GroupScreen.tsx'
@@ -45,6 +46,12 @@ function Router() {
   if (parts[0] === 'scan') return <ScanScreen />
   if (parts[0] === 'install') return <InstallScreen />
   if (parts[0] === 'import') return <ImportScreen />
+  if (parts[0] === 'repeating') {
+    if (!parts[1]) return <RepeatingListScreen />
+    if (parts[1] === 'new') return <RepeatingEditScreen />
+    if (parts[2] === 'pay') return <RepeatingPayScreen id={parts[1]} params={params} />
+    return <RepeatingEditScreen id={parts[1]} />
+  }
   if (parts[0] === 'move') return <MoveScreen />
   if (parts[0] === 'move-in') return <MoveInScreen params={params} />
   if (parts[0] === 'g' && parts[1]) {
@@ -58,6 +65,7 @@ function Router() {
     if (parts[2] === 'edit') return <GroupSettingsScreen groupId={groupId} />
     if (parts[2] === 'send') return <SendScreen groupId={groupId} params={params} />
     if (parts[2] === 'request') return <RequestScreen groupId={groupId} />
+    if (parts[2] === 'plan') return <PlanOfferScreen groupId={groupId} />
     if (parts[2] === 'm' && parts[3] && parts[4] === 'recover') return <RecoverScreen groupId={groupId} memberId={parts[3]} />
     if (parts[2] === 'm' && parts[3]) return <PersonScreen groupId={groupId} memberId={parts[3]} />
     const tab = parts[2] === 'expenses' || parts[2] === 'payments' ? parts[2] : 'balances'

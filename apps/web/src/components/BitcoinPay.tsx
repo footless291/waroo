@@ -51,8 +51,9 @@ const pricePerBitcoin = (price: string, currency: string) =>
  * and the proof of payment.
  */
 export function BitcoinPay(props: {
-  meta: GroupMeta
-  state: GroupState
+  /** The group or friendship it's paid in. Absent when paying an address outside Waroo (see `payee`). */
+  meta?: GroupMeta
+  state?: GroupState
   to: string
   amount: number
   currency: string
@@ -66,11 +67,15 @@ export function BitcoinPay(props: {
   drafts?: (proof: BitcoinProof) => Draft[]
   /** Comment for the receiver's Lightning provider, where it takes one. */
   comment?: string
+  /** Paying someone outside Waroo: their name and where they receive (Lightning addresses, offers). */
+  payee?: { name: string; targets: string[] }
+  /** Instead of writing to a group: what to do with the proof (e.g. mark a repeating payment paid). */
+  onProof?: (proof: BitcoinProof) => Promise<void>
 }) {
   const { meta, state, to, amount, currency, onPaid, onRecorded } = props
-  const toMember = state.members.get(to)
-  const toName = toMember?.name ?? 'them'
-  const targets = receiveTargets(toMember)
+  const toMember = state?.members.get(to)
+  const toName = props.payee?.name ?? toMember?.name ?? 'them'
+  const targets = props.payee?.targets ?? receiveTargets(toMember)
   const address = targets[0]
   const [wallets, setWallets] = useState<SendWallet[]>()
   const [phase, setPhase] = useState<Phase>({ at: 'idle' })
@@ -94,12 +99,15 @@ export function BitcoinPay(props: {
       ...(preimage ? { preimage: preimage.toLowerCase() } : {}),
       settledAt: new Date().toISOString(),
     }
-    await append(
-      meta,
-      props.drafts?.(bitcoin) ?? [
-        { type: 'settlement.recorded', settlement: { id: newId(), from: meta.meId, to, amount, currency, method: 'bitcoin', bitcoin } },
-      ],
-    )
+    if (props.onProof) await props.onProof(bitcoin)
+    else if (meta) {
+      await append(
+        meta,
+        props.drafts?.(bitcoin) ?? [
+          { type: 'settlement.recorded', settlement: { id: newId(), from: meta.meId, to, amount, currency, method: 'bitcoin', bitcoin } },
+        ],
+      )
+    }
     setPhase({ at: 'paid', sats: quote.sats })
     onRecorded()
   }
@@ -129,7 +137,7 @@ export function BitcoinPay(props: {
         return
       }
       try {
-        const invoice = await getInvoice(await payParams(addr), sats, props.comment ?? (state.kind === 'friends' ? 'Waroo' : `Waroo: ${groupTitle(state, meta)}`))
+        const invoice = await getInvoice(await payParams(addr), sats, props.comment ?? (!state || !meta || state.kind === 'friends' ? 'Waroo' : `Waroo: ${groupTitle(state, meta)}`))
         setPhase({ at: 'ready', quote: { invoice, sats: invoice.sats, price: rate.price, source: rate.source, target }, next })
         return
       } catch (err) {
@@ -207,7 +215,7 @@ export function BitcoinPay(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase])
 
-  if (to === meta.meId) return null
+  if (meta && to === meta.meId) return null
 
   return (
     <section className="bitcoin" aria-labelledby="bitcoin-title">

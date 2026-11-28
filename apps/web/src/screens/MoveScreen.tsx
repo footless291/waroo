@@ -1,4 +1,5 @@
 import { walletNames } from '../lib/wallets.ts'
+import { repeatingList } from '../lib/repeating.ts'
 import { plural, t } from '@lingui/core/macro'
 import { useEffect, useRef, useState } from 'react'
 import { Header } from '../components/Header.tsx'
@@ -114,6 +115,7 @@ export function MoveScreen() {
         sendWallets: await sendWalletsToMove(),
         receiveWallets: await receiveWalletsToMove(),
         walletNames: await walletNames(),
+        repeating: await repeatingList(),
 
       }, phase.box)
       sessionKey.current = sealed.sessionKey

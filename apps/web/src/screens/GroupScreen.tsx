@@ -15,7 +15,7 @@ import { byMonth, localDay, monthLabel, PAGE, ShowMore } from '../components/Mon
 import { NotificationsNudge } from '../components/NotificationsCard.tsx'
 import { Header } from '../components/Header.tsx'
 import { PlusIcon } from '../components/icons.tsx'
-import { FriendAcross, FriendMoney, FriendStatus } from './FriendsScreen.tsx'
+import { FriendAcross, FriendMoney, FriendPlans, FriendStatus } from './FriendsScreen.tsx'
 import { friendshipState } from '../lib/friends.ts'
 import { SyncLine } from '../components/SyncLine.tsx'
 import { groupTabs, TabBar } from '../components/TabBar.tsx'
@@ -79,6 +79,7 @@ export function GroupScreen({ groupId, tab, joined }: { groupId: string; tab: Ta
         <div className="screen with-tabbar page-body">
           {friendship && <FriendStatus friendship={meta} state={state} />}
           {friendship && <FriendMoney friendship={meta} state={state} />}
+          {friendship && <FriendPlans friendship={meta} state={state} />}
           {friendStatus === 'waiting' && (
             <section className="invite-card">
               <h2>{t`Your friend hasn’t joined yet`}</h2>

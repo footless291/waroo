@@ -50,7 +50,7 @@ export function MoveInScreen({ params }: { params: URLSearchParams }) {
                 const { handover: h, sessionKey } = opened
                 const addresses = h.lightningAddresses ?? (h.lightningAddress ? [h.lightningAddress] : [])
                 const wallets = recovering ? [] : (h.sendWallets ?? [])
-                const moved = await receiveGroups(h.groups, keys, publicKey, addresses, wallets, h.receiveWallets, recovering ? undefined : h.walletNames)
+                const moved = await receiveGroups(h.groups, keys, publicKey, addresses, wallets, h.receiveWallets, recovering ? undefined : h.walletNames, recovering ? undefined : h.repeating)
                 await channel?.send({ from: 'new', type: 'done', proof: await encryptJson(sessionKey, moved) })
                 finished = true
                 channel?.close()

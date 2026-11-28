@@ -17,7 +17,8 @@ import { roomId } from './lib/crypto.ts'
 import { getEvents, getGroup, replayGroup, getSetting, getStoredEvents, listGroups, putGroup, saveReceived, type GroupMeta } from './lib/db.ts'
 import { messages as en } from './locales/en.po'
 import { messages as ja } from './locales/ja.po'
-import { describeEvent, severalNews, type News } from './lib/news.ts'
+import { describeEvent, money, severalNews, type News } from './lib/news.ts'
+import { freshReminders } from './lib/reminders.ts'
 import { openItems, relayHttpUrl } from './lib/sync.ts'
 import { groupTitle } from './lib/title.ts'
 
@@ -92,6 +93,27 @@ async function onPush() {
       } catch (err) {
         console.warn('push catch-up failed', err)
       }
+    }
+    // Payments due (a scheduled wake-up, or caught up just now).
+    try {
+      const due = await freshReminders()
+      if (due.length) {
+        const first = due[0]!
+        const amount = money(first.amount, first.currency)
+        const name = first.name
+        await self.registration.showNotification(
+          due.length === 1 ? t`Payment due: ${amount} to ${name}` : t`${due.length} payments due`,
+          {
+            body: due.length === 1 ? (first.note ?? t`Tap to pay`) : due.map((d) => `${money(d.amount, d.currency)}, ${d.name}`).join('\n'),
+            icon: '/icon-192.png',
+            tag: 'due',
+            data: { route: due.length === 1 ? first.route : '/repeating' },
+          },
+        )
+        shown = true
+      }
+    } catch (err) {
+      console.warn('reminders failed', err)
     }
   } finally {
     // Browsers expect every push to show something; iPhones stop delivering

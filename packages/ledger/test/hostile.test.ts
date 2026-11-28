@@ -120,6 +120,24 @@ describe('sending and asking', () => {
     assert.equal(groupBalances(state).size, 0)
   })
 
+  it('subscriptions: offered by the payee, accepted by the payer, periods paid by matching payments', () => {
+    const plan = { id: 'p1', from: 'bob', to: 'ana', amount: 80000, currency: 'JPY', every: 'month', start: '2026-11-25', note: 'Rent' }
+    const pay = (id: string, period: string, amount = 80000) => ev('ana', 10 + id.length, 'KA', { type: 'money.sent', sent: { id, from: 'ana', to: 'bob', amount, currency: 'JPY', plan: { id: 'p1', period } } })
+    const state = replay([
+      ...two(),
+      ev('ana', 3, 'KA', { type: 'plan.offered', plan: { ...plan, id: 'px', from: 'ana', to: 'bob' } }),
+      ev('bob', 4, 'KB', { type: 'plan.offered', plan }),
+      ev('bob', 5, 'KB', { type: 'plan.accepted', planId: 'p1' }),
+      ev('ana', 6, 'KA', { type: 'plan.accepted', planId: 'p1' }),
+      pay('s1', '2026-11-25'),
+      pay('s22', '2026-12-25', 100),
+    ])
+    const p = state.plans.get('p1')!
+    assert.equal(p.status, 'active')
+    assert.deepEqual([...p.paid], ['2026-11-25'])
+    assert.equal(groupBalances(state).size, 0)
+  })
+
   it('requests: asked by the payee, paid or declined by the payer, cancelled by the asker', () => {
     const request = { id: 'r1', from: 'bob', to: 'ana', amount: 2000, currency: 'JPY' }
     const state = replay([

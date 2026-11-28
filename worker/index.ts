@@ -10,9 +10,10 @@ import { DurableObject } from 'cloudflare:workers'
 import { agree, type Quote } from './price.ts'
 import { feedback, type FeedbackEnv } from './feedback.ts'
 import { InviteBox } from './invites.ts'
+import { Wakes } from './wakes.ts'
 import { isPushEndpoint, sendPush, type PushEnv } from './push.ts'
 
-export { InviteBox }
+export { InviteBox, Wakes }
 
 export interface Env extends PushEnv, FeedbackEnv {
   /** Per-address limit on relay requests, so one machine can't fill rooms or invites without end. */
@@ -20,6 +21,7 @@ export interface Env extends PushEnv, FeedbackEnv {
   ASSETS: Fetcher
   ROOMS: DurableObjectNamespace<RelayRoom>
   INVITES: DurableObjectNamespace<InviteBox>
+  WAKES: DurableObjectNamespace<Wakes>
 }
 
 /** A room id is base64url of a SHA-256 digest: 43 characters. */
@@ -64,6 +66,23 @@ export default {
       // IPv6 users get a whole /64 each, so count them by it.
       const key = who?.includes(':') ? who.split(':').slice(0, 4).join(':') : who
       if (key && !(await env.RELAY_LIMIT.limit({ key })).success) return new Response('Slow down', { status: 429 })
+    }
+
+    if (url.pathname === '/relay/wakes') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 })
+      const text = await request.text()
+      if (text.length > 4096) return new Response('Too large', { status: 413 })
+      let endpoint: unknown
+      try {
+        endpoint = (JSON.parse(text) as { endpoint?: unknown }).endpoint
+      } catch {
+        return new Response('Not JSON', { status: 400 })
+      }
+      if (typeof endpoint !== 'string') return new Response('Bad endpoint', { status: 400 })
+      // One schedule per phone, named by a hash of its push address.
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(endpoint)))
+      const name = [...digest].map((b) => b.toString(16).padStart(2, '0')).join('')
+      return env.WAKES.getByName(name).fetch(new Request(request.url, { method: 'POST', body: text, headers: { 'content-type': 'application/json' } }))
     }
 
     const invite = /^\/relay\/invites\/([^/]+)(\/open)?$/.exec(url.pathname)

@@ -47,6 +47,7 @@ export async function enablePush(): Promise<PushSupport> {
     (await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: fromB64url(key) }))
   await setSetting('pushEndpoint', subscription.endpoint)
   syncHub.push({ t: 'subscribe', endpoint: subscription.endpoint })
+  void import('./reminders.ts').then((r) => r.scheduleReminders())
   return 'on'
 }
 

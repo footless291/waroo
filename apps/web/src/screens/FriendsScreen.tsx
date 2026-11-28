@@ -5,8 +5,11 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Avatar } from '../components/Avatar.tsx'
 import { Header, PageTitle } from '../components/Header.tsx'
 import { QrCode } from '../components/QrCode.tsx'
-import { append, createFriend, deleteGroupLocally, makeShareable, myLastName, replayGroup, type GroupMeta } from '../lib/db.ts'
-import { money } from '../lib/format.ts'
+import { append, createFriend, deleteGroupLocally, makeShareable, myLastName, newId, replayGroup, type Draft, type GroupMeta } from '../lib/db.ts'
+import { dueNow, scheduleReminders } from '../lib/reminders.ts'
+import { nextDue, todayIso, unpaid } from '../lib/schedule.ts'
+import { DueCards, everyText } from './RepeatingScreen.tsx'
+import { formatDate, money } from '../lib/format.ts'
 import { groupTitle } from '../lib/title.ts'
 import { go, useGroup, useGroups, useLoad } from '../lib/hooks.ts'
 import { currentLocale } from '../lib/i18n.ts'
@@ -29,9 +32,11 @@ export function FriendsPage() {
     [groups],
   )
   const friends = removed ? all?.filter((g) => !removed.has(g.id)) : undefined
+  const due = useLoad(dueNow, [groups])
   return (
     <div className="screen with-tabbar">
       <PageTitle>{t`Friends`}</PageTitle>
+      <DueCards due={due} />
       {friends && friends.length === 0 && (
         <section className="empty">
           <h2>{t`Split with a friend, no group needed`}</h2>
@@ -54,6 +59,9 @@ export function FriendsPage() {
           ))}
         </ul>
       )}
+      <a className="repeating-link" href="#/repeating">
+        {t`Repeating payments`}
+      </a>
       {removed && removed.size > 0 && (
         <a className="archived-link" href="#/friends/archived">
           {plural(removed.size, { one: 'Removed friends (#)', other: 'Removed friends (#)' })}
@@ -514,4 +522,90 @@ export function FriendMoney({ friendship, state }: { friendship: GroupMeta; stat
       })}
     </section>
   )
+}
+
+/**
+ * Subscriptions in a friendship: offers to accept, what you pay (next due,
+ * pay now), what they pay you (each period paid or not, with a reminder).
+ */
+export function FriendPlans({ friendship, state }: { friendship: GroupMeta; state: GroupState }) {
+  const [busy, setBusy] = useState(false)
+  if (friendshipState(state, friendship.meId) !== 'connected') return null
+  const plans = [...state.plans.values()].filter((p) => p.status !== 'ended')
+  const name = groupTitle(state, friendship)
+  const base = `#/g/${friendship.id}`
+  const today = todayIso()
+
+  async function write(drafts: Draft[]) {
+    setBusy(true)
+    await append(friendship, drafts)
+    void scheduleReminders()
+    setBusy(false)
+  }
+
+  return (
+    <section className="friend-plans">
+      {plans.map((p) => {
+        const sum = money(p.amount, p.currency)
+        const terms = [everyText(p.every, p.start), p.note].filter(Boolean).join(t`, `)
+        const schedule = { every: p.every, start: p.start }
+        const mine = p.to === friendship.meId
+        const owing = unpaid(schedule, p.paid, today)
+        const next = formatDate(nextDue(schedule, today))
+        return (
+          <div key={p.id} className={`request-card${mine && (p.status === 'offered' || owing.length) ? ' to-me' : ''}`}>
+            <p>
+              <strong>{mine ? t`You pay ${name} ${sum}` : t`${name} pays you ${sum}`}</strong>
+              <span className="muted">{terms}</span>
+              {p.status === 'offered' && <span className="muted small">{mine ? t`${name} set this up. Accept it to get reminders.` : t`Waiting for ${name} to accept`}</span>}
+              {p.status === 'active' && (owing.length ? (
+                <span className="owes small">{mine ? t`Due: ${owing.map(formatDate).join(', ')}` : t`Not paid yet: ${owing.map(formatDate).join(', ')}`}</span>
+              ) : (
+                <span className="muted small">{t`Next: ${next}`}</span>
+              ))}
+            </p>
+            <div className="button-row">
+              {p.status === 'offered' && mine && (
+                <button className="button small primary" disabled={busy} onClick={() => void write([{ type: 'plan.accepted', planId: p.id }])}>
+                  {t`Accept`}
+                </button>
+              )}
+              {p.status === 'active' && mine && owing[0] && (
+                <a className="button small primary" href={`${base}/send?plan=${p.id}&period=${owing[0]}`}>
+                  {t`Pay`}
+                </a>
+              )}
+              {p.status === 'active' && !mine && owing[0] && !requested(state, p.id, owing[0]) && (
+                <button
+                  className="button small outline"
+                  disabled={busy}
+                  onClick={() =>
+                    void write([
+                      {
+                        type: 'payment.requested',
+                        request: { id: newId(), from: friendship.meId, to: p.to, amount: p.amount, currency: p.currency, note: p.note ? `${p.note} (${formatDate(owing[0]!)})` : formatDate(owing[0]!), plan: { id: p.id, period: owing[0]! } },
+                      },
+                    ])
+                  }
+                >
+                  {t`Remind`}
+                </button>
+              )}
+              <button className="button small outline" disabled={busy} onClick={() => void write([{ type: 'plan.ended', planId: p.id }])}>
+                {p.status === 'offered' && mine ? t`Decline` : p.status === 'offered' ? t`Cancel` : t`End`}
+              </button>
+            </div>
+          </div>
+        )
+      })}
+      <a className="link-row" href={`${base}/plan`}>
+        {t`Set up a subscription ${name} pays you`}
+      </a>
+    </section>
+  )
+}
+
+/** True if a reminder for this period is already open. */
+function requested(state: GroupState, planId: string, period: string) {
+  return [...state.requests.values()].some((r) => !r.outcome && r.plan?.id === planId && r.plan.period === period)
 }
