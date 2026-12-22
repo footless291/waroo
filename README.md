@@ -36,6 +36,8 @@ What it's designed to guarantee, and what it doesn't (yet). Details in [docs/syn
 - **Bitcoin prices** come from our Worker, which asks several exchanges and only answers when at least two agree within 2%.
 - **Receipt scanning** reads the photo on your phone (Tesseract in WebAssembly, served from our site); the photo isn't uploaded. It fills in the shop, total and date for you to check. Allowing WebAssembly needed `'wasm-unsafe-eval'` in the page's script policy.
 - **Payment reminders** for subscriptions and repeating payments are timed by the relay: it holds your push address and the times something is due (not what or to whom) so it can wake your phone.
+- **Money backups** are optional. Your own spending and budget stay on your phone unless you turn on the daily backup, which stores a copy locked with a recovery code only you have. The server sees when a batch arrives, its padded size and your IP address, not what's in it. Lose both the phone and the code and nobody can open it. The code is kept on the phone, and Money has no lock of its own yet, so anyone with your unlocked phone can see both.
+- **You're trusting the app we serve.** A malicious or hacked update could read what's on your phone, Money included.
 - **Feedback and the updates list** are the one part the server can read: reports are emailed, and opted-in addresses are stored.
 
 ## Layout

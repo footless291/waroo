@@ -1,5 +1,7 @@
 import { walletNames } from '../lib/wallets.ts'
 import { repeatingList } from '../lib/repeating.ts'
+import { getBook } from '../lib/bookStore.ts'
+import { useLoad } from '../lib/hooks.ts'
 import { plural, t } from '@lingui/core/macro'
 import { useEffect, useRef, useState } from 'react'
 import { Header } from '../components/Header.tsx'
@@ -34,6 +36,7 @@ type Phase =
 
 /** The old phone: shows the code to scan, checks it's the right phone, hands everything over. */
 export function MoveScreen() {
+  const hasMoney = useLoad(async () => (await getBook()).entries.length > 0, [])
   const [phase, setPhase] = useState<Phase>({ at: 'intro' })
   const channel = useRef<MoveChannel>(undefined)
   const groups = useRef<GroupMeta[]>([])
@@ -155,6 +158,7 @@ export function MoveScreen() {
           <p className="muted">
             {t`Your Lightning addresses and wallet connections come along, in the same order. A wallet that’s built into this browser stays behind.`}
           </p>
+          {hasMoney && <p className="notice">{t`Money doesn’t move this way yet. Back it up first, then restore it on the new phone with your recovery code.`}</p>}
           <button className="button primary" onClick={start}>
             {t`Show the code`}
           </button>

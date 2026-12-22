@@ -4,6 +4,7 @@ import { AppearanceCard, LanguageCard } from '../components/AppearanceCard.tsx'
 import { Collapsible } from '../components/Collapsible.tsx'
 import { FeedbackCard } from '../components/FeedbackCard.tsx'
 import { PageTitle } from '../components/Header.tsx'
+import { MoneyCard } from '../components/MoneyCard.tsx'
 import { NotificationsCard } from '../components/NotificationsCard.tsx'
 import { WalletSection } from '../components/WalletSection.tsx'
 import { isInstalled } from '../lib/install.ts'
@@ -20,6 +21,9 @@ export function SettingsPage({ params }: { params: URLSearchParams }) {
       <div className="form settings">
         <Collapsible title={t`Wallet`} className="wallet-card-section" defaultOpen={opened('wallet')}>
           <WalletSection />
+        </Collapsible>
+        <Collapsible title={t`Money`} defaultOpen={opened('money')}>
+          <MoneyCard />
         </Collapsible>
         <Collapsible title={t`Notifications`} defaultOpen={opened('notifications')}>
           <NotificationsCard />

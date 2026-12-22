@@ -12,6 +12,8 @@ msgstr ""
 #: src/screens/ActivityScreen.tsx:68
 #: src/screens/FriendsScreen.tsx:550
 #: src/screens/GroupScreen.tsx:494
+#: src/screens/MoneyScreen.tsx:49
+#: src/screens/MoneyScreen.tsx:133
 #: src/screens/PersonScreen.tsx:85
 #: src/screens/RepeatingScreen.tsx:44
 #: src/screens/RepeatingScreen.tsx:79
@@ -59,7 +61,7 @@ msgid "{0, plural, one {Removed friends (#)} other {Removed friends (#)}}"
 msgstr "{0, plural, one {Removed friends (#)} other {Removed friends (#)}}"
 
 #. placeholder {0}: phase.count
-#: src/screens/MoveScreen.tsx:203
+#: src/screens/MoveScreen.tsx:207
 msgid "{0, plural, one {Your group and wallets are on the new phone now, and gone from this one.} other {Your # groups and wallets are on the new phone now, and gone from this one.}}"
 msgstr "{0, plural, one {Your group and wallets are on the new phone now, and gone from this one.} other {Your # groups and wallets are on the new phone now, and gone from this one.}}"
 
@@ -209,6 +211,10 @@ msgstr "{from} sent you {amount}"
 msgid "{from} set up a subscription: {amount}"
 msgstr "{from} set up a subscription: {amount}"
 
+#: src/screens/MoneyScreen.tsx:130
+msgid "{from}, your share of {total}"
+msgstr "{from}, your share of {total}"
+
 #: src/screens/ActivityScreen.tsx:29
 msgid "{group}, {count} people paid"
 msgstr "{group}, {count} people paid"
@@ -303,6 +309,10 @@ msgstr "{name}: group settings"
 msgid "{names} and you are here"
 msgstr "{names} and you are here"
 
+#: src/screens/MoneyScreen.tsx:91
+msgid "{own} on your own, {share} your share of split expenses"
+msgstr "{own} on your own, {share} your share of split expenses"
+
 #: src/screens/GroupScreen.tsx:553
 msgid "{payer} paid {payee}"
 msgstr "{payer} paid {payee}"
@@ -318,6 +328,10 @@ msgstr "{payer} sent {payee}"
 #: src/screens/GroupScreen.tsx:513
 msgid "{payer} sent you"
 msgstr "{payer} sent you"
+
+#: src/screens/MoneyBackupScreen.tsx:195
+msgid "{pending, plural, one {# change is only on this phone.} other {# changes are only on this phone.}}"
+msgstr "{pending, plural, one {# change is only on this phone.} other {# changes are only on this phone.}}"
 
 #: src/screens/ImportScreen.tsx:166
 msgid "{person} in Splitwise is"
@@ -338,6 +352,10 @@ msgstr "{sats} over Lightning, in {group}"
 #: src/screens/GroupSettingsScreen.tsx:126
 msgid "{savedName} leaves this phone, and the others can’t add you to new expenses. Past expenses keep your name. To come back, you’d need a new invite."
 msgstr "{savedName} leaves this phone, and the others can’t add you to new expenses. Past expenses keep your name. To come back, you’d need a new invite."
+
+#: src/screens/MoneyScreen.tsx:114
+msgid "{spentText} spent of {budgetText}"
+msgstr "{spentText} spent of {budgetText}"
 
 #: src/lib/news.ts:121
 msgid "{to} marked your {amount} as paid"
@@ -501,7 +519,11 @@ msgstr "A gift, or anything outside Waroo. Your balance with {name} doesn’t ch
 msgid "a group"
 msgstr "a group"
 
-#: src/App.tsx:85
+#: src/screens/MoneyBackupScreen.tsx:225
+msgid "A locked copy to keep wherever you like. It opens with your recovery code."
+msgstr "A locked copy to keep wherever you like. It opens with your recovery code."
+
+#: src/App.tsx:95
 msgid "A new version is ready."
 msgstr "A new version is ready."
 
@@ -513,7 +535,7 @@ msgstr "A tax, tip or discount needs items that come to more than zero"
 msgid "Accept"
 msgstr "Accept"
 
-#: src/components/TabBar.tsx:47
+#: src/components/TabBar.tsx:48
 #: src/screens/ActivityScreen.tsx:94
 msgid "Activity"
 msgstr "Activity"
@@ -538,7 +560,7 @@ msgstr "Add a different wallet"
 #: src/screens/FriendsScreen.tsx:48
 #: src/screens/FriendsScreen.tsx:348
 #: src/screens/FriendsScreen.tsx:443
-#: src/screens/MainTabs.tsx:38
+#: src/screens/MainTabs.tsx:41
 msgid "Add a friend"
 msgstr "Add a friend"
 
@@ -590,6 +612,11 @@ msgstr "Add payment"
 msgid "Add screenshots"
 msgstr "Add screenshots"
 
+#: src/screens/MainTabs.tsx:59
+#: src/screens/MoneyScreen.tsx:252
+msgid "Add spending"
+msgstr "Add spending"
+
 #: src/components/ItemsEditor.tsx:145
 msgid "Add tax, tip or discount"
 msgstr "Add tax, tip or discount"
@@ -606,7 +633,7 @@ msgstr "Add their Lightning address or BOLT12 offer"
 msgid "Add to Home Screen"
 msgstr "Add to Home Screen"
 
-#: src/screens/YouScreen.tsx:55
+#: src/screens/YouScreen.tsx:59
 msgid "Add Waroo to your Home Screen"
 msgstr "Add Waroo to your Home Screen"
 
@@ -661,6 +688,7 @@ msgstr "Already joined on another phone"
 
 #: src/screens/ExpenseScreen.tsx:189
 #: src/screens/ExpenseScreen.tsx:378
+#: src/screens/MoneyScreen.tsx:217
 #: src/screens/RepeatingScreen.tsx:185
 #: src/screens/RepeatingScreen.tsx:347
 #: src/screens/SendScreen.tsx:120
@@ -702,7 +730,7 @@ msgstr "Android"
 msgid "Another person"
 msgstr "Another person"
 
-#: src/screens/MoveScreen.tsx:60
+#: src/screens/MoveScreen.tsx:63
 msgid "Another phone also scanned the code, so the move was stopped. Nothing changed. Start again, and keep the code to yourself."
 msgstr "Another phone also scanned the code, so the move was stopped. Nothing changed. Start again, and keep the code to yourself."
 
@@ -719,7 +747,7 @@ msgid "Any wallet with a Lightning address works, like Wallet of Satoshi. Or pas
 msgstr "Any wallet with a Lightning address works, like Wallet of Satoshi. Or paste a BOLT12 offer (lno1…) or a ₿name that has one, like Phoenix gives you."
 
 #: src/components/AppearanceCard.tsx:13
-#: src/screens/YouScreen.tsx:27
+#: src/screens/YouScreen.tsx:31
 msgid "Appearance"
 msgstr "Appearance"
 
@@ -757,7 +785,28 @@ msgstr "at the top right, in the address bar"
 msgid "Back"
 msgstr "Back"
 
-#: src/components/TabBar.tsx:52
+#: src/screens/MoneyBackupScreen.tsx:21
+msgid "Back up Money"
+msgstr "Back up Money"
+
+#: src/screens/MoneyBackupScreen.tsx:205
+msgid "Back up now"
+msgstr "Back up now"
+
+#: src/screens/MoneyBackupScreen.tsx:202
+#: src/screens/MoneyBackupScreen.tsx:214
+msgid "Backed up."
+msgstr "Backed up."
+
+#: src/components/MoneyCard.tsx:12
+msgid "Backup"
+msgstr "Backup"
+
+#: src/screens/MoneyBackupScreen.tsx:297
+msgid "Backup file (only if you saved your own)"
+msgstr "Backup file (only if you saved your own)"
+
+#: src/components/TabBar.tsx:54
 msgid "Balances"
 msgstr "Balances"
 
@@ -786,7 +835,11 @@ msgstr "Bob"
 msgid "BOLT12 offer"
 msgstr "BOLT12 offer"
 
-#: src/screens/YouScreen.tsx:37
+#: src/screens/MoneyScreen.tsx:162
+msgid "Bring it back with your recovery code."
+msgstr "Bring it back with your recovery code."
+
+#: src/screens/YouScreen.tsx:41
 msgid "Bring your history over from Splitwise: a friend’s or a group’s expenses and payments, with their dates."
 msgstr "Bring your history over from Splitwise: a friend’s or a group’s expenses and payments, with their dates."
 
@@ -833,6 +886,14 @@ msgstr "Cancel this code"
 msgid "Cash"
 msgstr "Cash"
 
+#: src/screens/MoneyScreen.tsx:256
+msgid "Category"
+msgstr "Category"
+
+#: src/screens/MoneyScreen.tsx:118
+msgid "Change budget"
+msgstr "Change budget"
+
 #: src/screens/SendScreen.tsx:170
 msgid "Change the amount"
 msgstr "Change the amount"
@@ -841,7 +902,7 @@ msgstr "Change the amount"
 msgid "Change your name"
 msgstr "Change your name"
 
-#: src/screens/MoveScreen.tsx:153
+#: src/screens/MoveScreen.tsx:156
 msgid "Check both phones show the same 4 numbers."
 msgstr "Check both phones show the same 4 numbers."
 
@@ -880,7 +941,7 @@ msgstr "Chrome or Edge: click the install icon at the right of the address bar, 
 msgid "Close"
 msgstr "Close"
 
-#: src/screens/MoveScreen.tsx:229
+#: src/screens/MoveScreen.tsx:233
 msgid "Code {digits}"
 msgstr "Code {digits}"
 
@@ -892,7 +953,7 @@ msgstr "Code for {who}’s new phone to scan"
 msgid "Code from Rizful"
 msgstr "Code from Rizful"
 
-#: src/screens/MoveScreen.tsx:167
+#: src/screens/MoveScreen.tsx:171
 msgid "Code to scan with the new phone"
 msgstr "Code to scan with the new phone"
 
@@ -954,6 +1015,14 @@ msgstr "Continue in the browser"
 #: src/screens/Onboarding.tsx:69
 msgid "Continue to the invite in the browser"
 msgstr "Continue to the invite in the browser"
+
+#: src/screens/MoneyBackupScreen.tsx:77
+msgid "Copied"
+msgstr "Copied"
+
+#: src/screens/MoneyBackupScreen.tsx:77
+msgid "Copy code"
+msgstr "Copy code"
 
 #: src/components/BitcoinPay.tsx:288
 msgid "Copy invoice"
@@ -1038,6 +1107,7 @@ msgstr "Couldn’t reach Waroo to tell the group. Check your connection and try 
 msgid "Couldn’t reach Waroo. Check your connection and try again."
 msgstr "Couldn’t reach Waroo. Check your connection and try again."
 
+#: src/lib/backup.ts:22
 #: src/lib/move.ts:108
 msgid "Couldn’t reach Waroo. Check your connection."
 msgstr "Couldn’t reach Waroo. Check your connection."
@@ -1067,6 +1137,7 @@ msgid "Create invite link"
 msgstr "Create invite link"
 
 #: src/screens/ExpenseScreen.tsx:387
+#: src/screens/MoneyScreen.tsx:221
 #: src/screens/RepeatingScreen.tsx:189
 #: src/screens/RepeatingScreen.tsx:351
 #: src/screens/SendScreen.tsx:124
@@ -1075,11 +1146,24 @@ msgstr "Create invite link"
 msgid "Currency"
 msgstr "Currency"
 
+#: src/screens/MoneyBackupScreen.tsx:28
+msgid "Daily backup"
+msgstr "Daily backup"
+
+#: src/screens/MoneyBackupScreen.tsx:210
+msgid "Daily backup is off"
+msgstr "Daily backup is off"
+
+#: src/screens/MoneyBackupScreen.tsx:190
+msgid "Daily backup is on"
+msgstr "Daily backup is on"
+
 #: src/components/AppearanceCard.tsx:17
 msgid "Dark"
 msgstr "Dark"
 
 #: src/screens/ExpenseScreen.tsx:407
+#: src/screens/MoneyScreen.tsx:270
 msgid "Date"
 msgstr "Date"
 
@@ -1089,6 +1173,8 @@ msgid "Decline"
 msgstr "Decline"
 
 #: src/screens/FriendsScreen.tsx:171
+#: src/screens/MoneyBackupScreen.tsx:252
+#: src/screens/MoneyScreen.tsx:292
 msgid "Delete"
 msgstr "Delete"
 
@@ -1113,7 +1199,19 @@ msgstr "Delete from this phone"
 msgid "Delete group"
 msgstr "Delete group"
 
-#: src/screens/YouScreen.tsx:42
+#: src/screens/MoneyBackupScreen.tsx:242
+msgid "Delete the copy Waroo keeps and stop daily backups? What’s on this phone stays."
+msgstr "Delete the copy Waroo keeps and stop daily backups? What’s on this phone stays."
+
+#: src/screens/MoneyScreen.tsx:297
+msgid "Delete this spending"
+msgstr "Delete this spending"
+
+#: src/screens/MoneyBackupScreen.tsx:250
+msgid "Deleted."
+msgstr "Deleted."
+
+#: src/screens/YouScreen.tsx:46
 msgid "Devices"
 msgstr "Devices"
 
@@ -1126,16 +1224,16 @@ msgstr "Disconnected"
 msgid "Dismiss"
 msgstr "Dismiss"
 
-#: src/screens/MoveScreen.tsx:182
+#: src/screens/MoveScreen.tsx:186
 msgid "Does the new phone show these numbers?"
 msgstr "Does the new phone show these numbers?"
 
-#: src/screens/MoveScreen.tsx:171
+#: src/screens/MoveScreen.tsx:175
 msgid "Don’t share this code: it’s only for your own phone."
 msgstr "Don’t share this code: it’s only for your own phone."
 
 #: src/components/BitcoinPay.tsx:241
-#: src/screens/MoveScreen.tsx:209
+#: src/screens/MoveScreen.tsx:213
 #: src/screens/RecoverScreen.tsx:218
 msgid "Done"
 msgstr "Done"
@@ -1165,6 +1263,10 @@ msgstr "Each person in Splitwise needs to be someone different here."
 msgid "Earlier"
 msgstr "Earlier"
 
+#: src/screens/MoneyScreen.tsx:22
+msgid "Eating out"
+msgstr "Eating out"
+
 #: src/screens/ExpenseScreen.tsx:369
 msgid "Edit expense"
 msgstr "Edit expense"
@@ -1178,6 +1280,7 @@ msgid "End"
 msgstr "End"
 
 #: src/screens/ExpenseScreen.tsx:268
+#: src/screens/MoneyScreen.tsx:202
 #: src/screens/RepeatingScreen.tsx:124
 #: src/screens/RepeatingScreen.tsx:320
 #: src/screens/SendScreen.tsx:70
@@ -1223,6 +1326,10 @@ msgstr "Everyone, in {currency}"
 msgid "Everything in this file is here already."
 msgstr "Everything in this file is here already."
 
+#: src/screens/MoneyBackupScreen.tsx:194
+msgid "Everything is backed up."
+msgstr "Everything is backed up."
+
 #: src/screens/FriendsScreen.tsx:317
 msgid "Everything together"
 msgstr "Everything together"
@@ -1235,7 +1342,7 @@ msgstr "Exact"
 msgid "Expense"
 msgstr "Expense"
 
-#: src/components/TabBar.tsx:53
+#: src/components/TabBar.tsx:55
 msgid "Expenses"
 msgstr "Expenses"
 
@@ -1255,6 +1362,10 @@ msgstr "Extra {n}"
 #: src/screens/ExpenseScreen.tsx:471
 msgid "Extra for {0}"
 msgstr "Extra for {0}"
+
+#: src/screens/MoneyBackupScreen.tsx:226
+msgid "File saved."
+msgstr "File saved."
 
 #: src/screens/ExpenseScreen.tsx:359
 msgid "Filled in {what} from the receipt. Check before saving."
@@ -1302,7 +1413,7 @@ msgstr "Friend request"
 msgid "Friend: {0}"
 msgstr "Friend: {0}"
 
-#: src/components/TabBar.tsx:45
+#: src/components/TabBar.tsx:46
 #: src/screens/FriendsScreen.tsx:38
 msgid "Friends"
 msgstr "Friends"
@@ -1326,6 +1437,10 @@ msgstr "from {list}"
 #: src/components/BitcoinPay.tsx:483
 msgid "from {list} and {more} more"
 msgstr "from {list} and {more} more"
+
+#: src/screens/MoneyScreen.tsx:27
+msgid "Fun"
+msgstr "Fun"
 
 #: src/components/WalletGuides.tsx:253
 msgid "Get a code and paste it here"
@@ -1364,7 +1479,7 @@ msgstr "gets back {sum}"
 msgid "Gets back {sum}"
 msgstr "Gets back {sum}"
 
-#: src/screens/MoveScreen.tsx:163
+#: src/screens/MoveScreen.tsx:167
 #: src/screens/RecoverScreen.tsx:168
 msgid "Getting ready…"
 msgstr "Getting ready…"
@@ -1385,6 +1500,10 @@ msgstr "Give it a name"
 msgid "Go to your groups"
 msgstr "Go to your groups"
 
+#: src/screens/MoneyScreen.tsx:21
+msgid "Groceries"
+msgstr "Groceries"
+
 #: src/screens/JoinScreen.tsx:169
 msgid "Group"
 msgstr "Group"
@@ -1402,7 +1521,7 @@ msgstr "Group sections"
 msgid "Group settings"
 msgstr "Group settings"
 
-#: src/components/TabBar.tsx:46
+#: src/components/TabBar.tsx:47
 #: src/screens/HomeScreen.tsx:51
 msgid "Groups"
 msgstr "Groups"
@@ -1423,6 +1542,10 @@ msgstr "Have Waroo on your Home Screen? Join from there instead: open it, tap th
 msgid "Have your friend scan this with Waroo, or send them the link."
 msgstr "Have your friend scan this with Waroo, or send them the link."
 
+#: src/screens/MoneyScreen.tsx:26
+msgid "Health"
+msgstr "Health"
+
 #: src/screens/PersonScreen.tsx:97
 msgid "Help {who} back in"
 msgstr "Help {who} back in"
@@ -1430,6 +1553,22 @@ msgstr "Help {who} back in"
 #: src/screens/InviteScreen.tsx:178
 msgid "Hide QR code"
 msgstr "Hide QR code"
+
+#: src/components/MoneyCard.tsx:15
+msgid "Hide the Money tab"
+msgstr "Hide the Money tab"
+
+#: src/components/MoneyCard.tsx:17
+msgid "Hiding it deletes nothing, but daily backups pause until you show it again."
+msgstr "Hiding it deletes nothing, but daily backups pause until you show it again."
+
+#: src/screens/MoneyScreen.tsx:23
+msgid "Home and bills"
+msgstr "Home and bills"
+
+#: src/screens/MoneyScreen.tsx:331
+msgid "How much you’d like to spend in a month, your share of split expenses included. It applies from this month on."
+msgstr "How much you’d like to spend in a month, your share of split expenses included. It applies from this month on."
 
 #: src/screens/RepeatingScreen.tsx:198
 #: src/screens/RepeatingScreen.tsx:199
@@ -1443,6 +1582,10 @@ msgstr "How often"
 msgid "I’ve paid it"
 msgstr "I’ve paid it"
 
+#: src/screens/MoneyBackupScreen.tsx:90
+msgid "I’ve saved it"
+msgstr "I’ve saved it"
+
 #: src/components/FeedbackCard.tsx:110
 msgid "Idea"
 msgstr "Idea"
@@ -1451,17 +1594,21 @@ msgstr "Idea"
 msgid "If that wasn’t you, tell the group"
 msgstr "If that wasn’t you, tell the group"
 
+#: src/screens/MoneyScreen.tsx:162
+msgid "If you lose this phone, your spending and budget go with it."
+msgstr "If you lose this phone, your spending and budget go with it."
+
 #: src/screens/MoveInScreen.tsx:130
 msgid "If you paid from a wallet in this browser before, connect it again in Settings."
 msgstr "If you paid from a wallet in this browser before, connect it again in Settings."
 
 #: src/screens/ImportScreen.tsx:196
-#: src/screens/YouScreen.tsx:36
+#: src/screens/YouScreen.tsx:40
 msgid "Import"
 msgstr "Import"
 
 #: src/screens/ImportScreen.tsx:130
-#: src/screens/YouScreen.tsx:39
+#: src/screens/YouScreen.tsx:43
 msgid "Import from Splitwise"
 msgstr "Import from Splitwise"
 
@@ -1672,13 +1819,31 @@ msgid "Just sending"
 msgstr "Just sending"
 
 #: src/components/RankedList.tsx:137
+#: src/screens/MoneyBackupScreen.tsx:245
+#: src/screens/MoneyScreen.tsx:283
 msgid "Keep it"
 msgstr "Keep it"
 
+#: src/components/MoneyCard.tsx:23
+msgid "Keep track of your own spending against a monthly budget. Your share of group and friend expenses is counted for you. Only you can see it."
+msgstr "Keep track of your own spending against a monthly budget. Your share of group and friend expenses is counted for you. Only you can see it."
+
 #: src/components/AppearanceCard.tsx:35
-#: src/screens/YouScreen.tsx:30
+#: src/screens/YouScreen.tsx:34
 msgid "Language"
 msgstr "Language"
+
+#: src/screens/MoneyBackupScreen.tsx:120
+msgid "Last 4 characters"
+msgstr "Last 4 characters"
+
+#: src/screens/MoneyBackupScreen.tsx:191
+msgid "Last backed up: {last}"
+msgstr "Last backed up: {last}"
+
+#: src/screens/MoneyBackupScreen.tsx:225
+msgid "Last saved: {lastFile}. It opens with your recovery code."
+msgstr "Last saved: {lastFile}. It opens with your recovery code."
 
 #: src/screens/GroupSettingsScreen.tsx:129
 msgid "Leave group"
@@ -1692,9 +1857,17 @@ msgstr "Leave the group"
 msgid "Leaving…"
 msgstr "Leaving…"
 
+#: src/screens/MoneyScreen.tsx:109
+msgid "Left over"
+msgstr "Left over"
+
 #: src/screens/PersonScreen.tsx:69
 msgid "Left the group."
 msgstr "Left the group."
+
+#: src/screens/MoneyScreen.tsx:109
+msgid "Left to spend"
+msgstr "Left to spend"
 
 #: src/screens/SendScreen.tsx:19
 msgid "Lending"
@@ -1711,7 +1884,7 @@ msgstr "Lightning address or BOLT12 offer"
 
 #: src/screens/FriendsScreen.tsx:458
 #: src/screens/InviteScreen.tsx:175
-#: src/screens/MoveScreen.tsx:173
+#: src/screens/MoveScreen.tsx:177
 #: src/screens/Onboarding.tsx:258
 #: src/screens/RecoverScreen.tsx:174
 msgid "Link copied"
@@ -1729,7 +1902,7 @@ msgstr "List what each person had. Shared things are split among whoever had the
 msgid "Looking for a code…"
 msgstr "Looking for a code…"
 
-#: src/screens/MoveScreen.tsx:92
+#: src/screens/MoveScreen.tsx:95
 msgid "Lost the connection. Nothing was moved; start again."
 msgstr "Lost the connection. Nothing was moved; start again."
 
@@ -1745,7 +1918,7 @@ msgstr "Lost the connection. Start again."
 msgid "Lost their phone?"
 msgstr "Lost their phone?"
 
-#: src/screens/MainTabs.tsx:53
+#: src/screens/MainTabs.tsx:62
 msgid "Main"
 msgstr "Main"
 
@@ -1786,13 +1959,39 @@ msgstr "Mark as paid"
 msgid "Mark it as paid"
 msgstr "Mark it as paid"
 
+#: src/components/TabBar.tsx:49
+#: src/screens/MoneyScreen.tsx:52
+#: src/screens/YouScreen.tsx:25
+msgid "Money"
+msgstr "Money"
+
+#: src/screens/MoveScreen.tsx:161
+msgid "Money doesn’t move this way yet. Back it up first, then restore it on the new phone with your recovery code."
+msgstr "Money doesn’t move this way yet. Back it up first, then restore it on the new phone with your recovery code."
+
 #: src/screens/SendScreen.tsx:257
 msgid "Money outside your balance, like a gift or a split you didn’t write down."
 msgstr "Money outside your balance, like a gift or a split you didn’t write down."
 
+#: src/screens/MoneyScreen.tsx:131
+msgid "Money sent"
+msgstr "Money sent"
+
+#: src/screens/MoneyScreen.tsx:58
+msgid "Month after"
+msgstr "Month after"
+
+#: src/screens/MoneyScreen.tsx:54
+msgid "Month before"
+msgstr "Month before"
+
 #: src/screens/RepeatingScreen.tsx:20
 msgid "Monthly"
 msgstr "Monthly"
+
+#: src/screens/MoneyScreen.tsx:323
+msgid "Monthly budget"
+msgstr "Monthly budget"
 
 #: src/screens/GroupScreen.tsx:533
 msgid "More about {name}"
@@ -1808,8 +2007,8 @@ msgstr "Move {0} down"
 msgid "Move {0} up"
 msgstr "Move {0} up"
 
-#: src/screens/MoveScreen.tsx:146
-#: src/screens/YouScreen.tsx:50
+#: src/screens/MoveScreen.tsx:149
+#: src/screens/YouScreen.tsx:54
 msgid "Move to a new phone"
 msgstr "Move to a new phone"
 
@@ -1817,15 +2016,15 @@ msgstr "Move to a new phone"
 msgid "Move to this phone"
 msgstr "Move to this phone"
 
-#: src/screens/YouScreen.tsx:44
+#: src/screens/YouScreen.tsx:48
 msgid "Move your groups to another phone, so you can keep adding expenses and settling up there. Have both phones with you."
 msgstr "Move your groups to another phone, so you can keep adding expenses and settling up there. Have both phones with you."
 
-#: src/screens/MoveScreen.tsx:201
+#: src/screens/MoveScreen.tsx:205
 msgid "Moved"
 msgstr "Moved"
 
-#: src/screens/MoveScreen.tsx:173
+#: src/screens/MoveScreen.tsx:177
 msgid "Moving within this phone? Copy the link"
 msgstr "Moving within this phone? Copy the link"
 
@@ -1833,7 +2032,7 @@ msgstr "Moving within this phone? Copy the link"
 msgid "Moving your groups here. Keep both phones open…"
 msgstr "Moving your groups here. Keep both phones open…"
 
-#: src/screens/MoveScreen.tsx:196
+#: src/screens/MoveScreen.tsx:200
 msgid "Moving your groups. Keep both phones open…"
 msgstr "Moving your groups. Keep both phones open…"
 
@@ -1845,7 +2044,7 @@ msgstr "Name"
 msgid "Name in {groupName}"
 msgstr "Name in {groupName}"
 
-#: src/screens/MainTabs.tsx:50
+#: src/screens/MainTabs.tsx:53
 #: src/screens/PickGroupScreen.tsx:19
 msgid "New expense"
 msgstr "New expense"
@@ -1858,7 +2057,7 @@ msgstr "New expenses start in the main currency. Changing it doesn’t change an
 msgid "New friend"
 msgstr "New friend"
 
-#: src/screens/MainTabs.tsx:44
+#: src/screens/MainTabs.tsx:47
 #: src/screens/NewGroupScreen.tsx:41
 msgid "New group"
 msgstr "New group"
@@ -1893,7 +2092,7 @@ msgstr "No expenses yet"
 msgid "No payments yet"
 msgstr "No payments yet"
 
-#: src/screens/MoveScreen.tsx:190
+#: src/screens/MoveScreen.tsx:194
 #: src/screens/RecoverScreen.tsx:200
 msgid "No, stop"
 msgstr "No, stop"
@@ -1910,7 +2109,20 @@ msgstr "Nobody owes anybody."
 msgid "None of {name}’s addresses could take a payment right now. {problems}"
 msgstr "None of {name}’s addresses could take a payment right now. {problems}"
 
+#: src/screens/MoneyScreen.tsx:161
+msgid "Not backed up yet"
+msgstr "Not backed up yet"
+
+#: src/screens/MoneyBackupScreen.tsx:191
+msgid "Not backed up yet."
+msgstr "Not backed up yet."
+
+#: src/screens/MoneyScreen.tsx:66
+msgid "Not counted, because it’s in another currency: {uncounted}"
+msgstr "Not counted, because it’s in another currency: {uncounted}"
+
 #: src/screens/GroupScreen.tsx:44
+#: src/screens/MoneyScreen.tsx:192
 msgid "Not found"
 msgstr "Not found"
 
@@ -1919,7 +2131,7 @@ msgid "not involved"
 msgstr "not involved"
 
 #: src/screens/MoveInScreen.tsx:139
-#: src/screens/MoveScreen.tsx:215
+#: src/screens/MoveScreen.tsx:219
 msgid "Not moved"
 msgstr "Not moved"
 
@@ -1943,6 +2155,14 @@ msgstr "Note (optional)"
 msgid "Nothing changed"
 msgstr "Nothing changed"
 
+#: src/screens/MoneyBackupScreen.tsx:211
+msgid "Nothing is sent to Waroo."
+msgstr "Nothing is sent to Waroo."
+
+#: src/screens/MoneyScreen.tsx:78
+msgid "Nothing spent this month yet. Your share of group expenses will show up here by itself."
+msgstr "Nothing spent this month yet. Your share of group expenses will show up here by itself."
+
 #: src/screens/MoveInScreen.tsx:119
 msgid "Nothing to move but your wallets."
 msgstr "Nothing to move but your wallets."
@@ -1959,7 +2179,7 @@ msgstr "Nothing was paid."
 msgid "Nothing yet"
 msgstr "Nothing yet"
 
-#: src/screens/YouScreen.tsx:24
+#: src/screens/YouScreen.tsx:28
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -2003,7 +2223,7 @@ msgstr "On iPhone and iPad, only apps on the Home Screen can send notifications.
 msgid "On iPhone, the Home Screen app keeps its own data, apart from Safari. To join from there: copy this link, then in the app tap “Join with a QR code” and paste it."
 msgstr "On iPhone, the Home Screen app keeps its own data, apart from Safari. To join from there: copy this link, then in the app tap “Join with a QR code” and paste it."
 
-#: src/screens/MoveScreen.tsx:166
+#: src/screens/MoveScreen.tsx:170
 msgid "On the new phone, open Waroo, tap the scan button and scan this code."
 msgstr "On the new phone, open Waroo, tap the scan button and scan this code."
 
@@ -2024,6 +2244,10 @@ msgstr "One share more for {0}"
 #: src/components/SyncLine.tsx:38
 msgid "Only on this phone so far"
 msgstr "Only on this phone so far"
+
+#: src/screens/MoneyScreen.tsx:275
+msgid "Only you can see this. To split something, add it in a group instead."
+msgstr "Only you can see this. To split something, add it in a group instead."
 
 #: src/components/SyncLine.tsx:17
 msgid "only you so far"
@@ -2091,7 +2315,7 @@ msgstr "Open the invite"
 msgid "Open Waroo"
 msgstr "Open Waroo"
 
-#: src/screens/MoveScreen.tsx:151
+#: src/screens/MoveScreen.tsx:154
 msgid "Open Waroo on the new phone, from its Home Screen."
 msgstr "Open Waroo on the new phone, from its Home Screen."
 
@@ -2121,6 +2345,15 @@ msgstr "Or scan it with a wallet on another phone:"
 #: src/screens/SettleScreen.tsx:17
 msgid "Other"
 msgstr "Other"
+
+#: src/screens/MoneyScreen.tsx:28
+msgctxt "spending category"
+msgid "Other"
+msgstr "Other"
+
+#: src/screens/MoneyScreen.tsx:109
+msgid "Over budget by"
+msgstr "Over budget by"
 
 #: src/screens/GroupScreen.tsx:529
 #: src/screens/GroupSettingsScreen.tsx:166
@@ -2182,7 +2415,7 @@ msgstr "Partial payment: {left} will still be owed."
 msgid "Paste"
 msgstr "Paste"
 
-#: src/screens/MoveScreen.tsx:176
+#: src/screens/MoveScreen.tsx:180
 msgid "Paste it under the scanner in the other app. You’ll still check the numbers on both."
 msgstr "Paste it under the scanner in the other app. You’ll still check the numbers on both."
 
@@ -2257,7 +2490,7 @@ msgstr "Payment method"
 msgid "Payment sent: {amount} to {to}"
 msgstr "Payment sent: {amount} to {to}"
 
-#: src/components/TabBar.tsx:54
+#: src/components/TabBar.tsx:56
 msgid "Payments"
 msgstr "Payments"
 
@@ -2358,7 +2591,12 @@ msgstr "Receive"
 msgid "Reconnect"
 msgstr "Reconnect"
 
-#: src/App.tsx:87
+#: src/screens/MoneyBackupScreen.tsx:231
+#: src/screens/MoneyBackupScreen.tsx:293
+msgid "Recovery code"
+msgstr "Recovery code"
+
+#: src/App.tsx:97
 msgid "Reload"
 msgstr "Reload"
 
@@ -2410,6 +2648,10 @@ msgstr "Remove item {n}"
 msgid "Remove screenshot {0}"
 msgstr "Remove screenshot {0}"
 
+#: src/screens/MoneyScreen.tsx:343
+msgid "Remove the budget"
+msgstr "Remove the budget"
+
 #. placeholder {0}: label(item)
 #: src/components/RankedList.tsx:145
 msgid "Removed {0}."
@@ -2443,6 +2685,7 @@ msgstr "Rent"
 msgid "Rent, a subscription, pocket money: Waroo reminds you when each is due, and you pay with a tap. Only you see these."
 msgstr "Rent, a subscription, pocket money: Waroo reminds you when each is due, and you pay with a tap. Only you see these."
 
+#: src/screens/MoneyScreen.tsx:132
 #: src/screens/RepeatingScreen.tsx:158
 msgid "Repeating payment"
 msgstr "Repeating payment"
@@ -2451,6 +2694,19 @@ msgstr "Repeating payment"
 #: src/screens/RepeatingScreen.tsx:63
 msgid "Repeating payments"
 msgstr "Repeating payments"
+
+#: src/screens/MoneyBackupScreen.tsx:301
+#: src/screens/MoneyScreen.tsx:164
+msgid "Restore"
+msgstr "Restore"
+
+#: src/screens/MoneyBackupScreen.tsx:42
+msgid "Restore from a backup"
+msgstr "Restore from a backup"
+
+#: src/screens/MoneyBackupScreen.tsx:21
+msgid "Restore Money"
+msgstr "Restore Money"
 
 #: src/lib/rizful.ts:42
 msgid "Rizful sent back something unexpected. Try again with a new code."
@@ -2464,13 +2720,27 @@ msgstr "Safari on a Mac: choose File, then Add to Dock."
 #: src/components/WalletSection.tsx:281
 #: src/screens/GroupSettingsScreen.tsx:116
 #: src/screens/MemberScreen.tsx:42
+#: src/screens/MoneyScreen.tsx:272
+#: src/screens/MoneyScreen.tsx:334
 #: src/screens/RepeatingScreen.tsx:208
 msgid "Save"
 msgstr "Save"
 
+#: src/screens/MoneyBackupScreen.tsx:227
+msgid "Save a file"
+msgstr "Save a file"
+
+#: src/screens/MoneyBackupScreen.tsx:36
+msgid "Save a locked file wherever you like. Nothing goes to Waroo, but you’ll need to remember to save a new one."
+msgstr "Save a locked file wherever you like. Nothing goes to Waroo, but you’ll need to remember to save a new one."
+
 #: src/screens/ExpenseScreen.tsx:567
 msgid "Save changes"
 msgstr "Save changes"
+
+#: src/screens/MoneyBackupScreen.tsx:124
+msgid "Save the file"
+msgstr "Save the file"
 
 #: src/screens/MemberScreen.tsx:30
 msgid "Saved. Everyone in the group sees the new name."
@@ -2506,6 +2776,10 @@ msgstr "Screenshot {0}"
 msgid "Scroll down and tap “Add to Home Screen”."
 msgstr "Scroll down and tap “Add to Home Screen”."
 
+#: src/screens/MoneyScreen.tsx:176
+msgid "See backup"
+msgstr "See backup"
+
 #: src/components/FeedbackCard.tsx:183
 msgid "Send"
 msgstr "Send"
@@ -2519,7 +2793,7 @@ msgstr "Send"
 msgid "Send a new friend code"
 msgstr "Send a new friend code"
 
-#: src/screens/YouScreen.tsx:33
+#: src/screens/YouScreen.tsx:37
 msgid "Send feedback"
 msgstr "Send feedback"
 
@@ -2555,6 +2829,14 @@ msgstr "Sending the link? {who} pastes it under the scanner in Waroo. You’ll s
 msgid "Sending…"
 msgstr "Sending…"
 
+#: src/screens/MoneyScreen.tsx:131
+msgid "Sent to {from}"
+msgstr "Sent to {from}"
+
+#: src/screens/MoneyScreen.tsx:100
+msgid "Set a monthly budget"
+msgstr "Set a monthly budget"
+
 #: src/components/WalletSection.tsx:91
 msgid "Set up"
 msgstr "Set up"
@@ -2567,8 +2849,12 @@ msgstr "Set up a subscription"
 msgid "Set up a subscription {name} pays you"
 msgstr "Set up a subscription {name} pays you"
 
-#: src/components/TabBar.tsx:48
-#: src/screens/YouScreen.tsx:19
+#: src/screens/MoneyScreen.tsx:164
+msgid "Set up backup"
+msgstr "Set up backup"
+
+#: src/components/TabBar.tsx:50
+#: src/screens/YouScreen.tsx:20
 msgid "Settings"
 msgstr "Settings"
 
@@ -2612,18 +2898,31 @@ msgstr "Shares"
 msgid "Shares for {0}"
 msgstr "Shares for {0}"
 
+#: src/screens/MoneyScreen.tsx:25
+msgid "Shopping"
+msgstr "Shopping"
+
 #: src/screens/InviteScreen.tsx:178
 msgid "Show QR code"
 msgstr "Show QR code"
 
-#: src/screens/MoveScreen.tsx:159
+#: src/screens/MoneyBackupScreen.tsx:234
+#: src/screens/MoveScreen.tsx:163
 #: src/screens/RecoverScreen.tsx:164
 msgid "Show the code"
 msgstr "Show the code"
 
+#: src/screens/MoneyBackupScreen.tsx:127
+msgid "Show the code again"
+msgstr "Show the code again"
+
 #: src/screens/GroupScreen.tsx:87
 msgid "Show the friend code"
 msgstr "Show the friend code"
+
+#: src/components/MoneyCard.tsx:31
+msgid "Show the Money tab"
+msgstr "Show the Money tab"
 
 #: src/components/FeedbackCard.tsx:183
 msgid "Sign me up"
@@ -2669,6 +2968,15 @@ msgstr "Something else"
 msgid "Something in it didn’t look right. Your groups and keys are safe on this phone."
 msgstr "Something in it didn’t look right. Your groups and keys are safe on this phone."
 
+#: src/screens/MoneyScreen.tsx:69
+#: src/screens/MoneyScreen.tsx:252
+msgid "Spending"
+msgstr "Spending"
+
+#: src/screens/MoneyScreen.tsx:95
+msgid "Spent so far"
+msgstr "Spent so far"
+
 #: src/screens/ExpenseScreen.tsx:435
 msgid "Split"
 msgstr "Split"
@@ -2702,7 +3010,7 @@ msgstr "Start a group"
 msgid "Start a group for a trip, a flat or a dinner, then invite the others from their own phones."
 msgstr "Start a group for a trip, a flat or a dinner, then invite the others from their own phones."
 
-#: src/screens/MoveScreen.tsx:218
+#: src/screens/MoveScreen.tsx:222
 #: src/screens/RecoverScreen.tsx:227
 msgid "Start again"
 msgstr "Start again"
@@ -2735,7 +3043,7 @@ msgstr "Stop this repeating payment"
 msgid "Stopped. Nothing changed, and the phone that used the code got nothing."
 msgstr "Stopped. Nothing changed, and the phone that used the code got nothing."
 
-#: src/screens/MoveScreen.tsx:141
+#: src/screens/MoveScreen.tsx:144
 msgid "Stopped. Nothing was moved. If a phone you don’t know scanned the code, that’s fine: it got nothing."
 msgstr "Stopped. Nothing was moved. If a phone you don’t know scanned the code, that’s fine: it got nothing."
 
@@ -2783,7 +3091,7 @@ msgstr "Tap again to leave"
 msgid "Tap again to remove {who}"
 msgstr "Tap again to remove {who}"
 
-#: src/screens/MoveScreen.tsx:152
+#: src/screens/MoveScreen.tsx:155
 msgid "Tap the scan button and scan the code this phone will show."
 msgstr "Tap the scan button and scan the code this phone will show."
 
@@ -2819,6 +3127,10 @@ msgstr "That amount is too large"
 msgid "That code didn’t work. Codes work once and expire quickly, so get a new one in Rizful and paste it again."
 msgstr "That code didn’t work. Codes work once and expire quickly, so get a new one in Rizful and paste it again."
 
+#: src/screens/MoneyBackupScreen.tsx:277
+msgid "That code has a typo or something missing. It’s 28 letters and numbers."
+msgstr "That code has a typo or something missing. It’s 28 letters and numbers."
+
 #: src/screens/ScanScreen.tsx:62
 msgid "That code isn’t from Waroo. Scan the code on a group’s Invite screen."
 msgstr "That code isn’t from Waroo. Scan the code on a group’s Invite screen."
@@ -2826,6 +3138,10 @@ msgstr "That code isn’t from Waroo. Scan the code on a group’s Invite screen
 #: src/components/WalletGuides.tsx:306
 msgid "That doesn’t look like a Lightning address (name@provider.com) or a BOLT12 offer (lno1…)."
 msgstr "That doesn’t look like a Lightning address (name@provider.com) or a BOLT12 offer (lno1…)."
+
+#: src/screens/MoneyBackupScreen.tsx:105
+msgid "That doesn’t match. Check the code you saved."
+msgstr "That doesn’t match. Check the code you saved."
 
 #: src/components/FeedbackCard.tsx:53
 msgid "That image couldn’t be read. Try a screenshot in PNG or JPEG."
@@ -2846,6 +3162,10 @@ msgstr "That isn’t a Splitwise export. In Splitwise, open the friend or group 
 #: src/lib/wallet.ts:33
 msgid "That isn’t a wallet connection. It should start with nostr+walletconnect://"
 msgstr "That isn’t a wallet connection. It should start with nostr+walletconnect://"
+
+#: src/lib/backup.ts:186
+msgid "That isn’t a Waroo backup file."
+msgstr "That isn’t a Waroo backup file."
 
 #: src/screens/ScanScreen.tsx:97
 msgid "That isn’t a Waroo invite link. It starts with this site’s address and includes “#/join”."
@@ -2911,7 +3231,7 @@ msgstr "The invoice had already expired. Try again."
 msgid "The lost phone stops working in {groupName}, and can’t read anything new. Everyone in the group sees that you vouched. Do it only when you’re sure it’s really {who}."
 msgstr "The lost phone stops working in {groupName}, and can’t read anything new. Everyone in the group sees that you vouched. Do it only when you’re sure it’s really {who}."
 
-#: src/screens/MoveScreen.tsx:72
+#: src/screens/MoveScreen.tsx:75
 msgid "The move was cancelled on the new phone. Nothing changed here."
 msgstr "The move was cancelled on the new phone. Nothing changed here."
 
@@ -2923,7 +3243,7 @@ msgstr "The move was stopped on the other phone. Nothing changed."
 msgid "The name’s records aren’t signed (DNSSEC), so Waroo can’t trust them."
 msgstr "The name’s records aren’t signed (DNSSEC), so Waroo can’t trust them."
 
-#: src/screens/MoveScreen.tsx:63
+#: src/screens/MoveScreen.tsx:66
 #: src/screens/RecoverScreen.tsx:71
 msgid "The new phone needs updating first. Open Waroo on it again, then start over."
 msgstr "The new phone needs updating first. Open Waroo on it again, then start over."
@@ -3003,7 +3323,12 @@ msgstr "Their Lightning address sent back something unexpected."
 msgid "Their Lightning address takes at most {0} sats at once."
 msgstr "Their Lightning address takes at most {0} sats at once."
 
-#: src/screens/MoveScreen.tsx:83
+#: src/lib/backup.ts:148
+#: src/lib/backup.ts:150
+msgid "There’s no backup for this code."
+msgstr "There’s no backup for this code."
+
+#: src/screens/MoveScreen.tsx:86
 msgid "There’s nothing on this phone to move yet: no groups and no wallets."
 msgstr "There’s nothing on this phone to move yet: no groups and no wallets."
 
@@ -3034,6 +3359,10 @@ msgstr "This browser can’t open the camera. Paste the invite link below instea
 #: src/components/NotificationsCard.tsx:73
 msgid "This browser can’t show notifications."
 msgstr "This browser can’t show notifications."
+
+#: src/lib/backup.ts:189
+msgid "This code doesn’t open that file."
+msgstr "This code doesn’t open that file."
 
 #: src/screens/MoveInScreen.tsx:86
 msgid "This code isn’t complete"
@@ -3099,6 +3428,10 @@ msgstr "This invite link was turned off."
 msgid "This is a BOLT12 offer. Your wallet needs to support BOLT12 to pay it."
 msgstr "This is a BOLT12 offer. Your wallet needs to support BOLT12 to pay it."
 
+#: src/screens/MoneyBackupScreen.tsx:86
+msgid "This is your recovery code. Keep it in a password manager or on paper, not only on this phone."
+msgstr "This is your recovery code. Keep it in a password manager or on paper, not only on this phone."
+
 #: src/screens/JoinScreen.tsx:51
 #: src/screens/JoinScreen.tsx:148
 msgid "This link isn’t complete"
@@ -3141,6 +3474,10 @@ msgstr "To remove {name} as a friend, settle up first."
 msgid "Too many messages for now. Try again in a minute."
 msgstr "Too many messages for now. Try again in a minute."
 
+#: src/screens/MoneyScreen.tsx:24
+msgid "Transport"
+msgstr "Transport"
+
 #. placeholder {0}: label(next)
 #: src/components/BitcoinPay.tsx:403
 msgid "Try {0}"
@@ -3149,6 +3486,10 @@ msgstr "Try {0}"
 #: src/screens/InviteScreen.tsx:215
 msgid "Turn off"
 msgstr "Turn off"
+
+#: src/screens/MoneyBackupScreen.tsx:258
+msgid "Turn off and delete the backup"
+msgstr "Turn off and delete the backup"
 
 #: src/components/NotificationsCard.tsx:51
 msgid "Turn off notifications"
@@ -3163,6 +3504,12 @@ msgstr "Turn off: {0}"
 msgid "Turn on"
 msgstr "Turn on"
 
+#: src/screens/MoneyBackupScreen.tsx:31
+#: src/screens/MoneyBackupScreen.tsx:124
+#: src/screens/MoneyBackupScreen.tsx:216
+msgid "Turn on daily backup"
+msgstr "Turn on daily backup"
+
 #: src/components/NotificationsCard.tsx:61
 msgid "Turn on notifications"
 msgstr "Turn on notifications"
@@ -3171,9 +3518,17 @@ msgstr "Turn on notifications"
 msgid "Turned off"
 msgstr "Turned off"
 
+#: src/screens/MoneyBackupScreen.tsx:118
+msgid "Type the last 4 characters of the code you saved."
+msgstr "Type the last 4 characters of the code you saved."
+
 #: src/components/SyncLine.tsx:50
 msgid "Up to date · {who}"
 msgstr "Up to date · {who}"
+
+#: src/screens/MoneyBackupScreen.tsx:38
+msgid "Use a file instead"
+msgstr "Use a file instead"
 
 #: src/components/WalletGuides.tsx:419
 msgid "Use my browser wallet"
@@ -3182,6 +3537,10 @@ msgstr "Use my browser wallet"
 #: src/screens/InviteScreen.tsx:48
 msgid "Used"
 msgstr "Used"
+
+#: src/screens/MoneyScreen.tsx:161
+msgid "Used Money on another phone?"
+msgstr "Used Money on another phone?"
 
 #: src/screens/RecoverScreen.tsx:148
 msgid "Vouch for {who}’s new phone, so they’re back in {groupName} as themselves."
@@ -3203,7 +3562,7 @@ msgstr "Waiting for {other}…"
 msgid "Waiting for {who}’s new phone…"
 msgstr "Waiting for {who}’s new phone…"
 
-#: src/screens/MoveScreen.tsx:169
+#: src/screens/MoveScreen.tsx:173
 msgid "Waiting for the new phone…"
 msgstr "Waiting for the new phone…"
 
@@ -3215,7 +3574,7 @@ msgstr "Waiting for the payment… This updates by itself once it goes through."
 msgid "Waiting for your friend to scan it"
 msgstr "Waiting for your friend to scan it"
 
-#: src/screens/YouScreen.tsx:21
+#: src/screens/YouScreen.tsx:22
 msgid "Wallet"
 msgstr "Wallet"
 
@@ -3252,6 +3611,14 @@ msgstr "Waroo couldn’t reach it, so the request wasn’t sent{tech}"
 msgid "Waroo couldn’t read what you copied. Press and hold the box, then choose Paste."
 msgstr "Waroo couldn’t read what you copied. Press and hold the box, then choose Paste."
 
+#: src/screens/MoneyBackupScreen.tsx:88
+msgid "Waroo doesn’t have this code and can’t reset it. If you lose both this phone and the code, your backup can’t be opened by anyone."
+msgstr "Waroo doesn’t have this code and can’t reset it. If you lose both this phone and the code, your backup can’t be opened by anyone."
+
+#: src/screens/MoneyScreen.tsx:174
+msgid "Waroo hasn’t managed to back up your latest changes."
+msgstr "Waroo hasn’t managed to back up your latest changes."
+
 #: src/screens/Onboarding.tsx:144
 msgid "Waroo is already on this phone’s Home Screen."
 msgstr "Waroo is already on this phone’s Home Screen."
@@ -3259,6 +3626,10 @@ msgstr "Waroo is already on this phone’s Home Screen."
 #: src/screens/Onboarding.tsx:226
 msgid "Waroo is made for phones, but works on a computer too:"
 msgstr "Waroo is made for phones, but works on a computer too:"
+
+#: src/screens/MoneyBackupScreen.tsx:29
+msgid "Waroo keeps a locked copy, updated about once a day when you open the app. We store it, but we can’t read it. We can see when it’s sent and roughly how big it is."
+msgstr "Waroo keeps a locked copy, updated about once a day when you open the app. We store it, but we can’t read it. We can see when it’s sent and roughly how big it is."
 
 #: src/screens/RepeatingScreen.tsx:19
 msgid "Weekly"
@@ -3277,6 +3648,10 @@ msgstr "What extra {0} is"
 #: src/screens/RepeatingScreen.tsx:342
 msgid "What for"
 msgstr "What for"
+
+#: src/screens/MoneyScreen.tsx:267
+msgid "What for (optional)"
+msgstr "What for (optional)"
 
 #: src/screens/SendScreen.tsx:243
 #: src/screens/SendScreen.tsx:245
@@ -3398,7 +3773,7 @@ msgstr "yen"
 msgid "Yes, it’s {who}"
 msgstr "Yes, it’s {who}"
 
-#: src/screens/MoveScreen.tsx:187
+#: src/screens/MoveScreen.tsx:191
 msgid "Yes, move my groups"
 msgstr "Yes, move my groups"
 
@@ -3519,6 +3894,10 @@ msgstr "You removed {name}"
 msgid "You sent {payee}"
 msgstr "You sent {payee}"
 
+#: src/screens/MoneyScreen.tsx:95
+msgid "You spent"
+msgstr "You spent"
+
 #: src/screens/JoinScreen.tsx:216
 msgid "You’ll be able to split costs with each other and settle up, without making a group."
 msgstr "You’ll be able to split costs with each other and settle up, without making a group."
@@ -3560,6 +3939,14 @@ msgstr "You’re on the list for news about Waroo."
 msgid "You’re the only one in this group, so you can delete it."
 msgstr "You’re the only one in this group, so you can delete it."
 
+#: src/screens/MoneyScreen.tsx:173
+msgid "Your backup is behind"
+msgstr "Your backup is behind"
+
+#: src/lib/backup.ts:36
+msgid "Your backup is full."
+msgstr "Your backup is full."
+
 #: src/screens/GroupScreen.tsx:289
 msgid "Your balance"
 msgstr "Your balance"
@@ -3584,7 +3971,7 @@ msgstr "Your email (optional)"
 msgid "Your friend hasn’t joined yet"
 msgstr "Your friend hasn’t joined yet"
 
-#: src/screens/MoveScreen.tsx:149
+#: src/screens/MoveScreen.tsx:152
 msgid "Your groups and wallets move to the new phone, and leave this one."
 msgstr "Your groups and wallets move to the new phone, and leave this one."
 
@@ -3604,7 +3991,7 @@ msgstr "Your history together stays here. Reconnect to split with them again."
 msgid "Your invite links"
 msgstr "Your invite links"
 
-#: src/screens/MoveScreen.tsx:156
+#: src/screens/MoveScreen.tsx:159
 msgid "Your Lightning addresses and wallet connections come along, in the same order. A wallet that’s built into this browser stays behind."
 msgstr "Your Lightning addresses and wallet connections come along, in the same order. A wallet that’s built into this browser stays behind."
 
@@ -3630,6 +4017,11 @@ msgstr "Your name, as your friend knows you"
 msgid "your other phone"
 msgstr "your other phone"
 
+#: src/screens/MoneyBackupScreen.tsx:35
+#: src/screens/MoneyBackupScreen.tsx:224
+msgid "Your own file"
+msgstr "Your own file"
+
 #: src/lib/news.ts:227
 msgid "Your share is {share}"
 msgstr "Your share is {share}"
@@ -3637,6 +4029,14 @@ msgstr "Your share is {share}"
 #: src/lib/news.ts:227
 msgid "Your share is {share}, in {group}"
 msgstr "Your share is {share}, in {group}"
+
+#: src/screens/MoneyBackupScreen.tsx:26
+msgid "Your spending and budget are only on this phone. A backup lets you bring them back if you lose it."
+msgstr "Your spending and budget are only on this phone. A backup lets you bring them back if you lose it."
+
+#: src/screens/MoneyBackupScreen.tsx:291
+msgid "Your spending and budget come back. Groups and friends aren’t in this backup, so your share of split expenses returns only once you’re back in those groups."
+msgstr "Your spending and budget come back. Groups and friends aren’t in this backup, so your share of split expenses returns only once you’re back in those groups."
 
 #: src/lib/wallet.ts:42
 msgid "Your wallet"
@@ -3654,6 +4054,6 @@ msgstr "Your wallet didn’t answer. Check it’s online and the connection allo
 msgid "Your wallet reported the payment, but its proof didn’t check out."
 msgstr "Your wallet reported the payment, but its proof didn’t check out."
 
-#: src/screens/MoveScreen.tsx:203
+#: src/screens/MoveScreen.tsx:207
 msgid "Your wallets are on the new phone now, and gone from this one."
 msgstr "Your wallets are on the new phone now, and gone from this one."
