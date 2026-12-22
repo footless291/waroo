@@ -9,11 +9,12 @@
 import { DurableObject } from 'cloudflare:workers'
 import { agree, type Quote } from './price.ts'
 import { feedback, type FeedbackEnv } from './feedback.ts'
+import { BackupBox } from './backups.ts'
 import { InviteBox } from './invites.ts'
 import { Wakes } from './wakes.ts'
 import { isPushEndpoint, sendPush, type PushEnv } from './push.ts'
 
-export { InviteBox, Wakes }
+export { BackupBox, InviteBox, Wakes }
 
 export interface Env extends PushEnv, FeedbackEnv {
   /** Per-address limit on relay requests, so one machine can't fill rooms or invites without end. */
@@ -22,6 +23,7 @@ export interface Env extends PushEnv, FeedbackEnv {
   ROOMS: DurableObjectNamespace<RelayRoom>
   INVITES: DurableObjectNamespace<InviteBox>
   WAKES: DurableObjectNamespace<Wakes>
+  BACKUPS: DurableObjectNamespace<BackupBox>
 }
 
 /** A room id is base64url of a SHA-256 digest: 43 characters. */
@@ -89,6 +91,12 @@ export default {
     if (invite) {
       if (!ROOM_ID.test(invite[1]!)) return new Response('Bad invite id', { status: 400 })
       return env.INVITES.getByName(invite[1]!).fetch(request)
+    }
+
+    const backup = /^\/relay\/backups\/([^/]+)$/.exec(url.pathname)
+    if (backup) {
+      if (!ROOM_ID.test(backup[1]!)) return new Response('Bad backup id', { status: 400 })
+      return env.BACKUPS.getByName(backup[1]!).fetch(request)
     }
 
     const match = /^\/relay\/rooms\/([^/]+)(\/items)?$/.exec(url.pathname)

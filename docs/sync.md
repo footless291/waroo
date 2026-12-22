@@ -109,6 +109,27 @@ Moving needs the old phone. When it's lost, someone else in the group stands in 
 
 Signing keys can't be copied, so moving doesn't copy them. The old phone shows a QR code holding a fresh secret. The new phone scans it, makes its own signing key and a one-off box key, and says hello with both through a one-off relay room named by, and encrypted with, that secret. Both phones show a 4-digit code made from the secret and those keys; the person confirms on the old phone that they match. Then the old phone writes `member.rekeyed` in each group, waits until the relay has them, and sends the group keys, the Lightning addresses and the Nostr Wallet Connect connections across in one `sealed` message: encrypted with a fresh key that's locked to the hello's box key, so anyone else who has the secret (a glimpse of the QR code, the link in a chat) can't read it. The new phone checks every field, loads each group, checks the hand-over is there, and stores it with its own key; it answers `done` with proof it opened the message, and only then does the old phone remove the groups and those wallet connections, so it can't spend any more. If a second phone answers the same code, the move stops. Wallets only come along to a phone that has none yet: on a phone already in use, a move-in link only adds groups. A browser wallet (WebLN) belongs to the browser and stays. Recovery never sends wallet connections: the voucher doesn't have them, and the person should turn off the lost phone's connection in their wallet's app.
 
+## Money and its backup
+
+The Money tab (off until turned on in Settings) keeps your own spending and budget in the **private book**: a separate database on the phone (`waroo-book`) with its own small log (`apps/web/src/lib/book.ts`). Nothing in it is written to a group. Your share of group and friend expenses is read live from the groups each time and never copied in; settling up isn't counted, since the expense already was. Other currencies are listed but not converted.
+
+Backing up is optional (`lib/backup.ts`, `lib/bookBox.ts`, `worker/backups.ts`):
+
+- **The recovery code** is 128 random bits made on the phone, written as 28 characters (Crockford base 32, the last 12 bits a check against typos). SHA-256 with three different labels turns it into the key that locks the book (AES-256-GCM), the name of its box on the server, and the token that opens the box. The server sees the last two and keeps only a hash of the token.
+- **Batches.** Changes not yet sent go in one batch, padded to 4, 8, 16 or 32 KB. Every batch is an addition; nothing is overwritten, up to 25 MB a box.
+- **When.** At once when it's turned on, by hand with Back up now, and otherwise the first time the app is open a day or more after the last one, if anything changed. A web app can't run while it's closed, so if you don't open Waroo, changes since the last backup exist only on the phone, however long that is.
+- **Restoring** reads the whole box, drops anything that doesn't open or isn't shaped like a change, and merges by change id. Two phones with one code merge when each backs up. Groups aren't in the backup.
+- **Deleting** wipes the box (a group's room has no such request, because any member could use it). A phone still set to back up with the same code makes a new one.
+- **As a file** is the same batches in a JSON file, opened with the same code. Nothing is sent.
+
+| Request to `/relay/backups/<box>` | Meaning |
+| --- | --- |
+| `POST { items: [{ id, data }] }` | Add batches (up to 20, 64 KB each). The first one sets the token |
+| `GET ?since=<seq>` | A page of batches after this position |
+| `DELETE` | Wipe the box |
+
+All need `Authorization: Bearer <token>`.
+
 ## Testing
 
 `pnpm relay` runs the app and relay locally on port 8787. `pnpm e2e` then drives several browser profiles as different phones: inviting, joining, live updates, offline changes, upgrading groups made before sharing existed, garbage or forged data at the relay, scanning invites, banners, notifications (a fake push service checks the relay's signatures, and Chromium's devtools protocol wakes the service worker), and moving to a new phone.

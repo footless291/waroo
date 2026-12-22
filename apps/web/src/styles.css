@@ -2401,3 +2401,132 @@ a.person-row:focus-visible {
 .amount-box .amount-input:focus-visible {
   outline: none;
 }
+
+/* Money: your own spending */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+.month-nav .icon-button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.budget-bar {
+  align-self: stretch;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: var(--pill);
+  background: rgb(255 255 255 / 16%);
+  overflow: hidden;
+}
+.budget-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--hero-number);
+}
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: inherit;
+  font-weight: 600;
+}
+.money-nudge {
+  margin-bottom: var(--space-5);
+}
+.notice-card .button {
+  margin-top: var(--space-2);
+}
+.category-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.category-picker label {
+  position: relative;
+  cursor: pointer;
+}
+.category-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.category-picker span {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 16px;
+  border-radius: var(--pill);
+  background: var(--card);
+  font-weight: 600;
+}
+.category-picker input:checked + span {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.category-picker input:focus-visible + span {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+.recovery-code {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: center;
+  gap: 10px 18px;
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+/* Five tabs on a narrow phone */
+.tabbar:has(a:nth-child(5)) {
+  gap: 2px;
+}
+@media (max-width: 460px) {
+  .tabbar:has(a:nth-child(5)) a {
+    font-size: 0.85rem;
+    letter-spacing: -0.01em;
+  }
+}
+@media (max-width: 360px) {
+  .tabbar:has(a:nth-child(5)) a {
+    font-size: 0.75rem;
+  }
+}
+.tabbar a {
+  white-space: nowrap;
+}
+.month-nav .icon-button {
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.restore-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--field-border);
+  border-radius: var(--radius-field);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  resize: vertical;
+}
+.restore-form textarea:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+.restore-form input[type='file'] {
+  padding: 12px 16px;
+}

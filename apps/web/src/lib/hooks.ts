@@ -1,6 +1,7 @@
 import { i18n } from '@lingui/core'
 import { replay, type GroupState, type LedgerEvent } from '@waroo/ledger'
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { moneyOn, watchMoneyOn } from './bookStore.ts'
 import { getEvents, getGroup, replayGroup, listGroups, subscribe, type GroupMeta } from './db.ts'
 
 /** Re-runs `load` on mount and after every local write. */
@@ -18,6 +19,9 @@ export function useLoad<T>(load: () => Promise<T>, deps: unknown[]): T | undefin
   }, [version, ...deps])
   return value
 }
+
+/** Whether the Money tab is turned on, on this phone. */
+export const useMoneyOn = () => useSyncExternalStore(watchMoneyOn, moneyOn)
 
 export function useGroups() {
   return useLoad(listGroups, [])

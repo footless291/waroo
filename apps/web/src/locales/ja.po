@@ -12,6 +12,8 @@ msgstr ""
 #: src/screens/ActivityScreen.tsx:68
 #: src/screens/FriendsScreen.tsx:550
 #: src/screens/GroupScreen.tsx:494
+#: src/screens/MoneyScreen.tsx:49
+#: src/screens/MoneyScreen.tsx:133
 #: src/screens/PersonScreen.tsx:85
 #: src/screens/RepeatingScreen.tsx:44
 #: src/screens/RepeatingScreen.tsx:79
@@ -59,7 +61,7 @@ msgid "{0, plural, one {Removed friends (#)} other {Removed friends (#)}}"
 msgstr "{0, plural, other {削除した友達（#）}}"
 
 #. placeholder {0}: phase.count
-#: src/screens/MoveScreen.tsx:203
+#: src/screens/MoveScreen.tsx:207
 msgid "{0, plural, one {Your group and wallets are on the new phone now, and gone from this one.} other {Your # groups and wallets are on the new phone now, and gone from this one.}}"
 msgstr "{0, plural, other {#個のグループとウォレットが新しいスマホに移り、このスマホからは削除されました。}}"
 
@@ -209,6 +211,10 @@ msgstr "{from}さんから{amount}が届きました"
 msgid "{from} set up a subscription: {amount}"
 msgstr "{from}さんが定期支払いを設定しました：{amount}"
 
+#: src/screens/MoneyScreen.tsx:130
+msgid "{from}, your share of {total}"
+msgstr "{from}、{total}のうち自分の分"
+
 #: src/screens/ActivityScreen.tsx:29
 msgid "{group}, {count} people paid"
 msgstr "{group}、{count}人が支払った"
@@ -303,6 +309,10 @@ msgstr "{name}：グループの設定"
 msgid "{names} and you are here"
 msgstr "{names}とあなたが参加中"
 
+#: src/screens/MoneyScreen.tsx:91
+msgid "{own} on your own, {share} your share of split expenses"
+msgstr "自分だけの支出 {own}、割り勘の自分の分 {share}"
+
 #: src/screens/GroupScreen.tsx:553
 msgid "{payer} paid {payee}"
 msgstr "{payer}さんが{payee}さんに支払った"
@@ -318,6 +328,10 @@ msgstr "{payer}さんが{payee}さんに送った"
 #: src/screens/GroupScreen.tsx:513
 msgid "{payer} sent you"
 msgstr "{payer}さんがあなたに送った"
+
+#: src/screens/MoneyBackupScreen.tsx:195
+msgid "{pending, plural, one {# change is only on this phone.} other {# changes are only on this phone.}}"
+msgstr "{pending, plural, other {このスマホにしかない変更が#件あります。}}"
 
 #: src/screens/ImportScreen.tsx:166
 msgid "{person} in Splitwise is"
@@ -338,6 +352,10 @@ msgstr "{sats}（ライトニング）・{group}"
 #: src/screens/GroupSettingsScreen.tsx:126
 msgid "{savedName} leaves this phone, and the others can’t add you to new expenses. Past expenses keep your name. To come back, you’d need a new invite."
 msgstr "「{savedName}」はこのスマホから消え、ほかのメンバーはあなたを新しい支出に追加できなくなります。過去の支出にはあなたの名前が残ります。戻るには新しい招待が必要です。"
+
+#: src/screens/MoneyScreen.tsx:114
+msgid "{spentText} spent of {budgetText}"
+msgstr "{budgetText}のうち{spentText}を使いました"
 
 #: src/lib/news.ts:121
 msgid "{to} marked your {amount} as paid"
@@ -501,7 +519,11 @@ msgstr "プレゼントや、Waroo以外のことのため。{name}さんとの�
 msgid "a group"
 msgstr "グループ"
 
-#: src/App.tsx:85
+#: src/screens/MoneyBackupScreen.tsx:225
+msgid "A locked copy to keep wherever you like. It opens with your recovery code."
+msgstr "暗号化したコピーを好きな場所に保管できます。復元コードで開きます。"
+
+#: src/App.tsx:95
 msgid "A new version is ready."
 msgstr "新しいバージョンがあります。"
 
@@ -513,7 +535,7 @@ msgstr "税・チップ・割引には、合計がゼロより大きい品目が
 msgid "Accept"
 msgstr "承認"
 
-#: src/components/TabBar.tsx:47
+#: src/components/TabBar.tsx:48
 #: src/screens/ActivityScreen.tsx:94
 msgid "Activity"
 msgstr "履歴"
@@ -538,7 +560,7 @@ msgstr "別のウォレットを追加"
 #: src/screens/FriendsScreen.tsx:48
 #: src/screens/FriendsScreen.tsx:348
 #: src/screens/FriendsScreen.tsx:443
-#: src/screens/MainTabs.tsx:38
+#: src/screens/MainTabs.tsx:41
 msgid "Add a friend"
 msgstr "友達を追加"
 
@@ -590,6 +612,11 @@ msgstr "支払いを追加"
 msgid "Add screenshots"
 msgstr "スクリーンショットを追加"
 
+#: src/screens/MainTabs.tsx:59
+#: src/screens/MoneyScreen.tsx:252
+msgid "Add spending"
+msgstr "支出を記録"
+
 #: src/components/ItemsEditor.tsx:145
 msgid "Add tax, tip or discount"
 msgstr "税・チップ・割引を追加"
@@ -606,7 +633,7 @@ msgstr "ライトニングアドレスかBOLT12オファーを入力してくだ
 msgid "Add to Home Screen"
 msgstr "ホーム画面に追加"
 
-#: src/screens/YouScreen.tsx:55
+#: src/screens/YouScreen.tsx:59
 msgid "Add Waroo to your Home Screen"
 msgstr "Warooをホーム画面に追加"
 
@@ -661,6 +688,7 @@ msgstr "別のスマホで参加済み"
 
 #: src/screens/ExpenseScreen.tsx:189
 #: src/screens/ExpenseScreen.tsx:378
+#: src/screens/MoneyScreen.tsx:217
 #: src/screens/RepeatingScreen.tsx:185
 #: src/screens/RepeatingScreen.tsx:347
 #: src/screens/SendScreen.tsx:120
@@ -702,7 +730,7 @@ msgstr "Android"
 msgid "Another person"
 msgstr "ほかの人"
 
-#: src/screens/MoveScreen.tsx:60
+#: src/screens/MoveScreen.tsx:63
 msgid "Another phone also scanned the code, so the move was stopped. Nothing changed. Start again, and keep the code to yourself."
 msgstr "ほかのスマホもコードを読み取ったため、移行を中止しました。何も変わっていません。コードは人に見せずに、やり直してください。"
 
@@ -719,7 +747,7 @@ msgid "Any wallet with a Lightning address works, like Wallet of Satoshi. Or pas
 msgstr "Wallet of Satoshiなど、ライトニングアドレスのあるウォレットならどれでも使えます。BOLT12オファー（lno1…）や、Phoenixのようにオファーを持つ₿名を貼り付けることもできます。"
 
 #: src/components/AppearanceCard.tsx:13
-#: src/screens/YouScreen.tsx:27
+#: src/screens/YouScreen.tsx:31
 msgid "Appearance"
 msgstr "表示"
 
@@ -757,7 +785,28 @@ msgstr "右上のアドレスバー"
 msgid "Back"
 msgstr "戻る"
 
-#: src/components/TabBar.tsx:52
+#: src/screens/MoneyBackupScreen.tsx:21
+msgid "Back up Money"
+msgstr "家計のバックアップ"
+
+#: src/screens/MoneyBackupScreen.tsx:205
+msgid "Back up now"
+msgstr "今すぐバックアップ"
+
+#: src/screens/MoneyBackupScreen.tsx:202
+#: src/screens/MoneyBackupScreen.tsx:214
+msgid "Backed up."
+msgstr "バックアップしました。"
+
+#: src/components/MoneyCard.tsx:12
+msgid "Backup"
+msgstr "バックアップ"
+
+#: src/screens/MoneyBackupScreen.tsx:297
+msgid "Backup file (only if you saved your own)"
+msgstr "バックアップファイル（自分で保存した場合のみ）"
+
+#: src/components/TabBar.tsx:54
 msgid "Balances"
 msgstr "残高"
 
@@ -786,7 +835,11 @@ msgstr "たろう"
 msgid "BOLT12 offer"
 msgstr "BOLT12オファー"
 
-#: src/screens/YouScreen.tsx:37
+#: src/screens/MoneyScreen.tsx:162
+msgid "Bring it back with your recovery code."
+msgstr "復元コードで元に戻せます。"
+
+#: src/screens/YouScreen.tsx:41
 msgid "Bring your history over from Splitwise: a friend’s or a group’s expenses and payments, with their dates."
 msgstr "Splitwiseの記録を取り込めます。友達やグループの支出と支払いが、日付もそのまま移ります。"
 
@@ -833,6 +886,14 @@ msgstr "このコードを取り消す"
 msgid "Cash"
 msgstr "現金"
 
+#: src/screens/MoneyScreen.tsx:256
+msgid "Category"
+msgstr "カテゴリー"
+
+#: src/screens/MoneyScreen.tsx:118
+msgid "Change budget"
+msgstr "予算を変更"
+
 #: src/screens/SendScreen.tsx:170
 msgid "Change the amount"
 msgstr "金額を変更"
@@ -841,7 +902,7 @@ msgstr "金額を変更"
 msgid "Change your name"
 msgstr "名前を変更"
 
-#: src/screens/MoveScreen.tsx:153
+#: src/screens/MoveScreen.tsx:156
 msgid "Check both phones show the same 4 numbers."
 msgstr "両方のスマホに同じ4桁の数字が表示されることを確認します。"
 
@@ -880,7 +941,7 @@ msgstr "ChromeやEdge：アドレスバー右側のインストールアイコ�
 msgid "Close"
 msgstr "閉じる"
 
-#: src/screens/MoveScreen.tsx:229
+#: src/screens/MoveScreen.tsx:233
 msgid "Code {digits}"
 msgstr "コード {digits}"
 
@@ -892,7 +953,7 @@ msgstr "{who}さんの新しいスマホで読み取るコード"
 msgid "Code from Rizful"
 msgstr "Rizfulのコード"
 
-#: src/screens/MoveScreen.tsx:167
+#: src/screens/MoveScreen.tsx:171
 msgid "Code to scan with the new phone"
 msgstr "新しいスマホで読み取るコード"
 
@@ -954,6 +1015,14 @@ msgstr "ブラウザのまま続ける"
 #: src/screens/Onboarding.tsx:69
 msgid "Continue to the invite in the browser"
 msgstr "ブラウザのまま招待を開く"
+
+#: src/screens/MoneyBackupScreen.tsx:77
+msgid "Copied"
+msgstr "コピーしました"
+
+#: src/screens/MoneyBackupScreen.tsx:77
+msgid "Copy code"
+msgstr "コードをコピー"
 
 #: src/components/BitcoinPay.tsx:288
 msgid "Copy invoice"
@@ -1038,6 +1107,7 @@ msgstr "グループに知らせるためにWarooに接続できませんでし�
 msgid "Couldn’t reach Waroo. Check your connection and try again."
 msgstr "Warooに接続できませんでした。接続を確認して、もう一度お試しください。"
 
+#: src/lib/backup.ts:22
 #: src/lib/move.ts:108
 msgid "Couldn’t reach Waroo. Check your connection."
 msgstr "Warooに接続できませんでした。接続を確認してください。"
@@ -1067,6 +1137,7 @@ msgid "Create invite link"
 msgstr "招待リンクを作成"
 
 #: src/screens/ExpenseScreen.tsx:387
+#: src/screens/MoneyScreen.tsx:221
 #: src/screens/RepeatingScreen.tsx:189
 #: src/screens/RepeatingScreen.tsx:351
 #: src/screens/SendScreen.tsx:124
@@ -1075,11 +1146,24 @@ msgstr "招待リンクを作成"
 msgid "Currency"
 msgstr "通貨"
 
+#: src/screens/MoneyBackupScreen.tsx:28
+msgid "Daily backup"
+msgstr "毎日のバックアップ"
+
+#: src/screens/MoneyBackupScreen.tsx:210
+msgid "Daily backup is off"
+msgstr "毎日のバックアップはオフです"
+
+#: src/screens/MoneyBackupScreen.tsx:190
+msgid "Daily backup is on"
+msgstr "毎日のバックアップはオンです"
+
 #: src/components/AppearanceCard.tsx:17
 msgid "Dark"
 msgstr "ダーク"
 
 #: src/screens/ExpenseScreen.tsx:407
+#: src/screens/MoneyScreen.tsx:270
 msgid "Date"
 msgstr "日付"
 
@@ -1089,6 +1173,8 @@ msgid "Decline"
 msgstr "断る"
 
 #: src/screens/FriendsScreen.tsx:171
+#: src/screens/MoneyBackupScreen.tsx:252
+#: src/screens/MoneyScreen.tsx:292
 msgid "Delete"
 msgstr "削除"
 
@@ -1113,7 +1199,19 @@ msgstr "このスマホから削除"
 msgid "Delete group"
 msgstr "グループを削除"
 
-#: src/screens/YouScreen.tsx:42
+#: src/screens/MoneyBackupScreen.tsx:242
+msgid "Delete the copy Waroo keeps and stop daily backups? What’s on this phone stays."
+msgstr "Warooに保管されているコピーを削除し、毎日のバックアップを止めますか？このスマホのデータは残ります。"
+
+#: src/screens/MoneyScreen.tsx:297
+msgid "Delete this spending"
+msgstr "この支出を削除"
+
+#: src/screens/MoneyBackupScreen.tsx:250
+msgid "Deleted."
+msgstr "削除しました。"
+
+#: src/screens/YouScreen.tsx:46
 msgid "Devices"
 msgstr "端末"
 
@@ -1126,16 +1224,16 @@ msgstr "接続が切れています"
 msgid "Dismiss"
 msgstr "閉じる"
 
-#: src/screens/MoveScreen.tsx:182
+#: src/screens/MoveScreen.tsx:186
 msgid "Does the new phone show these numbers?"
 msgstr "新しいスマホに同じ数字が表示されていますか？"
 
-#: src/screens/MoveScreen.tsx:171
+#: src/screens/MoveScreen.tsx:175
 msgid "Don’t share this code: it’s only for your own phone."
 msgstr "このコードは共有しないでください。あなた自身のスマホ専用です。"
 
 #: src/components/BitcoinPay.tsx:241
-#: src/screens/MoveScreen.tsx:209
+#: src/screens/MoveScreen.tsx:213
 #: src/screens/RecoverScreen.tsx:218
 msgid "Done"
 msgstr "完了"
@@ -1165,6 +1263,10 @@ msgstr "Splitwiseの各メンバーには、それぞれ別の人を選んでく
 msgid "Earlier"
 msgstr "以前"
 
+#: src/screens/MoneyScreen.tsx:22
+msgid "Eating out"
+msgstr "外食"
+
 #: src/screens/ExpenseScreen.tsx:369
 msgid "Edit expense"
 msgstr "支出を編集"
@@ -1178,6 +1280,7 @@ msgid "End"
 msgstr "終了"
 
 #: src/screens/ExpenseScreen.tsx:268
+#: src/screens/MoneyScreen.tsx:202
 #: src/screens/RepeatingScreen.tsx:124
 #: src/screens/RepeatingScreen.tsx:320
 #: src/screens/SendScreen.tsx:70
@@ -1223,6 +1326,10 @@ msgstr "メンバー（{currency}）"
 msgid "Everything in this file is here already."
 msgstr "このファイルの内容はすべて取り込み済みです。"
 
+#: src/screens/MoneyBackupScreen.tsx:194
+msgid "Everything is backed up."
+msgstr "すべてバックアップ済みです。"
+
 #: src/screens/FriendsScreen.tsx:317
 msgid "Everything together"
 msgstr "すべての合計"
@@ -1235,7 +1342,7 @@ msgstr "金額指定"
 msgid "Expense"
 msgstr "支出"
 
-#: src/components/TabBar.tsx:53
+#: src/components/TabBar.tsx:55
 msgid "Expenses"
 msgstr "支出"
 
@@ -1255,6 +1362,10 @@ msgstr "追加料金{n}"
 #: src/screens/ExpenseScreen.tsx:471
 msgid "Extra for {0}"
 msgstr "{0}さんの追加分"
+
+#: src/screens/MoneyBackupScreen.tsx:226
+msgid "File saved."
+msgstr "ファイルを保存しました。"
 
 #: src/screens/ExpenseScreen.tsx:359
 msgid "Filled in {what} from the receipt. Check before saving."
@@ -1302,7 +1413,7 @@ msgstr "友達リクエスト"
 msgid "Friend: {0}"
 msgstr "友達：{0}"
 
-#: src/components/TabBar.tsx:45
+#: src/components/TabBar.tsx:46
 #: src/screens/FriendsScreen.tsx:38
 msgid "Friends"
 msgstr "友達"
@@ -1326,6 +1437,10 @@ msgstr "{list}より"
 #: src/components/BitcoinPay.tsx:483
 msgid "from {list} and {more} more"
 msgstr "{list}ほか{more}件より"
+
+#: src/screens/MoneyScreen.tsx:27
+msgid "Fun"
+msgstr "娯楽"
 
 #: src/components/WalletGuides.tsx:253
 msgid "Get a code and paste it here"
@@ -1364,7 +1479,7 @@ msgstr "{sum}受け取る"
 msgid "Gets back {sum}"
 msgstr "{sum}受け取る"
 
-#: src/screens/MoveScreen.tsx:163
+#: src/screens/MoveScreen.tsx:167
 #: src/screens/RecoverScreen.tsx:168
 msgid "Getting ready…"
 msgstr "準備中…"
@@ -1385,6 +1500,10 @@ msgstr "名前を入力してください"
 msgid "Go to your groups"
 msgstr "グループ一覧へ"
 
+#: src/screens/MoneyScreen.tsx:21
+msgid "Groceries"
+msgstr "食料品"
+
 #: src/screens/JoinScreen.tsx:169
 msgid "Group"
 msgstr "グループ"
@@ -1402,7 +1521,7 @@ msgstr "グループのメニュー"
 msgid "Group settings"
 msgstr "グループの設定"
 
-#: src/components/TabBar.tsx:46
+#: src/components/TabBar.tsx:47
 #: src/screens/HomeScreen.tsx:51
 msgid "Groups"
 msgstr "グループ"
@@ -1423,6 +1542,10 @@ msgstr "ホーム画面にWarooがありますか？そちらから参加して�
 msgid "Have your friend scan this with Waroo, or send them the link."
 msgstr "友達にWarooでこのコードを読み取ってもらうか、リンクを送ってください。"
 
+#: src/screens/MoneyScreen.tsx:26
+msgid "Health"
+msgstr "医療・健康"
+
 #: src/screens/PersonScreen.tsx:97
 msgid "Help {who} back in"
 msgstr "{who}さんの復帰を手伝う"
@@ -1430,6 +1553,22 @@ msgstr "{who}さんの復帰を手伝う"
 #: src/screens/InviteScreen.tsx:178
 msgid "Hide QR code"
 msgstr "QRコードを隠す"
+
+#: src/components/MoneyCard.tsx:15
+msgid "Hide the Money tab"
+msgstr "家計タブを隠す"
+
+#: src/components/MoneyCard.tsx:17
+msgid "Hiding it deletes nothing, but daily backups pause until you show it again."
+msgstr "隠してもデータは消えません。ただし、もう一度表示するまで毎日のバックアップは止まります。"
+
+#: src/screens/MoneyScreen.tsx:23
+msgid "Home and bills"
+msgstr "住まい・光熱費"
+
+#: src/screens/MoneyScreen.tsx:331
+msgid "How much you’d like to spend in a month, your share of split expenses included. It applies from this month on."
+msgstr "1か月に使う予定の金額です。割り勘の自分の分も含みます。今月以降に適用されます。"
 
 #: src/screens/RepeatingScreen.tsx:198
 #: src/screens/RepeatingScreen.tsx:199
@@ -1443,6 +1582,10 @@ msgstr "頻度"
 msgid "I’ve paid it"
 msgstr "支払い済み"
 
+#: src/screens/MoneyBackupScreen.tsx:90
+msgid "I’ve saved it"
+msgstr "保存しました"
+
 #: src/components/FeedbackCard.tsx:110
 msgid "Idea"
 msgstr "アイデア"
@@ -1451,17 +1594,21 @@ msgstr "アイデア"
 msgid "If that wasn’t you, tell the group"
 msgstr "心当たりがなければ、グループに知らせてください"
 
+#: src/screens/MoneyScreen.tsx:162
+msgid "If you lose this phone, your spending and budget go with it."
+msgstr "このスマホをなくすと、支出と予算の記録も失われます。"
+
 #: src/screens/MoveInScreen.tsx:130
 msgid "If you paid from a wallet in this browser before, connect it again in Settings."
 msgstr "以前このブラウザのウォレットで支払っていた場合は、設定からもう一度接続してください。"
 
 #: src/screens/ImportScreen.tsx:196
-#: src/screens/YouScreen.tsx:36
+#: src/screens/YouScreen.tsx:40
 msgid "Import"
 msgstr "取り込み"
 
 #: src/screens/ImportScreen.tsx:130
-#: src/screens/YouScreen.tsx:39
+#: src/screens/YouScreen.tsx:43
 msgid "Import from Splitwise"
 msgstr "Splitwiseから取り込む"
 
@@ -1672,13 +1819,31 @@ msgid "Just sending"
 msgstr "送るだけ"
 
 #: src/components/RankedList.tsx:137
+#: src/screens/MoneyBackupScreen.tsx:245
+#: src/screens/MoneyScreen.tsx:283
 msgid "Keep it"
 msgstr "残す"
 
+#: src/components/MoneyCard.tsx:23
+msgid "Keep track of your own spending against a monthly budget. Your share of group and friend expenses is counted for you. Only you can see it."
+msgstr "自分の支出を記録し、毎月の予算と比べられます。グループや友だちとの割り勘は、自分の分だけが自動で加算されます。見られるのは自分だけです。"
+
 #: src/components/AppearanceCard.tsx:35
-#: src/screens/YouScreen.tsx:30
+#: src/screens/YouScreen.tsx:34
 msgid "Language"
 msgstr "言語"
+
+#: src/screens/MoneyBackupScreen.tsx:120
+msgid "Last 4 characters"
+msgstr "最後の4文字"
+
+#: src/screens/MoneyBackupScreen.tsx:191
+msgid "Last backed up: {last}"
+msgstr "最後のバックアップ：{last}"
+
+#: src/screens/MoneyBackupScreen.tsx:225
+msgid "Last saved: {lastFile}. It opens with your recovery code."
+msgstr "最後に保存した日：{lastFile}。復元コードで開きます。"
 
 #: src/screens/GroupSettingsScreen.tsx:129
 msgid "Leave group"
@@ -1692,9 +1857,17 @@ msgstr "グループから退出"
 msgid "Leaving…"
 msgstr "退出中…"
 
+#: src/screens/MoneyScreen.tsx:109
+msgid "Left over"
+msgstr "残った金額"
+
 #: src/screens/PersonScreen.tsx:69
 msgid "Left the group."
 msgstr "グループから退出しました。"
+
+#: src/screens/MoneyScreen.tsx:109
+msgid "Left to spend"
+msgstr "あと使える金額"
 
 #: src/screens/SendScreen.tsx:19
 msgid "Lending"
@@ -1711,7 +1884,7 @@ msgstr "ライトニングアドレスまたはBOLT12オファー"
 
 #: src/screens/FriendsScreen.tsx:458
 #: src/screens/InviteScreen.tsx:175
-#: src/screens/MoveScreen.tsx:173
+#: src/screens/MoveScreen.tsx:177
 #: src/screens/Onboarding.tsx:258
 #: src/screens/RecoverScreen.tsx:174
 msgid "Link copied"
@@ -1729,7 +1902,7 @@ msgstr "誰が何を注文したかを入力します。共有したものは、
 msgid "Looking for a code…"
 msgstr "コードを探しています…"
 
-#: src/screens/MoveScreen.tsx:92
+#: src/screens/MoveScreen.tsx:95
 msgid "Lost the connection. Nothing was moved; start again."
 msgstr "接続が切れました。何も移っていません。やり直してください。"
 
@@ -1745,7 +1918,7 @@ msgstr "接続が切れました。やり直してください。"
 msgid "Lost their phone?"
 msgstr "スマホをなくしましたか？"
 
-#: src/screens/MainTabs.tsx:53
+#: src/screens/MainTabs.tsx:62
 msgid "Main"
 msgstr "メイン"
 
@@ -1786,13 +1959,39 @@ msgstr "支払い済みにする"
 msgid "Mark it as paid"
 msgstr "支払い済みにする"
 
+#: src/components/TabBar.tsx:49
+#: src/screens/MoneyScreen.tsx:52
+#: src/screens/YouScreen.tsx:25
+msgid "Money"
+msgstr "家計"
+
+#: src/screens/MoveScreen.tsx:161
+msgid "Money doesn’t move this way yet. Back it up first, then restore it on the new phone with your recovery code."
+msgstr "家計のデータはまだこの方法では移せません。先にバックアップし、新しいスマホで復元コードを使って復元してください。"
+
 #: src/screens/SendScreen.tsx:257
 msgid "Money outside your balance, like a gift or a split you didn’t write down."
 msgstr "残高とは別のお金です。プレゼントや、記録していなかった割り勘など。"
 
+#: src/screens/MoneyScreen.tsx:131
+msgid "Money sent"
+msgstr "送金"
+
+#: src/screens/MoneyScreen.tsx:58
+msgid "Month after"
+msgstr "次の月"
+
+#: src/screens/MoneyScreen.tsx:54
+msgid "Month before"
+msgstr "前の月"
+
 #: src/screens/RepeatingScreen.tsx:20
 msgid "Monthly"
 msgstr "毎月"
+
+#: src/screens/MoneyScreen.tsx:323
+msgid "Monthly budget"
+msgstr "毎月の予算"
 
 #: src/screens/GroupScreen.tsx:533
 msgid "More about {name}"
@@ -1808,8 +2007,8 @@ msgstr "{0}を下へ"
 msgid "Move {0} up"
 msgstr "{0}を上へ"
 
-#: src/screens/MoveScreen.tsx:146
-#: src/screens/YouScreen.tsx:50
+#: src/screens/MoveScreen.tsx:149
+#: src/screens/YouScreen.tsx:54
 msgid "Move to a new phone"
 msgstr "新しいスマホに移す"
 
@@ -1817,15 +2016,15 @@ msgstr "新しいスマホに移す"
 msgid "Move to this phone"
 msgstr "このスマホに移す"
 
-#: src/screens/YouScreen.tsx:44
+#: src/screens/YouScreen.tsx:48
 msgid "Move your groups to another phone, so you can keep adding expenses and settling up there. Have both phones with you."
 msgstr "グループを別のスマホに移して、そちらで支出の追加や精算を続けられます。両方のスマホを用意してください。"
 
-#: src/screens/MoveScreen.tsx:201
+#: src/screens/MoveScreen.tsx:205
 msgid "Moved"
 msgstr "移行完了"
 
-#: src/screens/MoveScreen.tsx:173
+#: src/screens/MoveScreen.tsx:177
 msgid "Moving within this phone? Copy the link"
 msgstr "同じスマホで移しますか？リンクをコピー"
 
@@ -1833,7 +2032,7 @@ msgstr "同じスマホで移しますか？リンクをコピー"
 msgid "Moving your groups here. Keep both phones open…"
 msgstr "グループを移しています。両方のスマホを開いたままにしてください…"
 
-#: src/screens/MoveScreen.tsx:196
+#: src/screens/MoveScreen.tsx:200
 msgid "Moving your groups. Keep both phones open…"
 msgstr "グループを移しています。両方のスマホを開いたままにしてください…"
 
@@ -1845,7 +2044,7 @@ msgstr "名前"
 msgid "Name in {groupName}"
 msgstr "{groupName}での名前"
 
-#: src/screens/MainTabs.tsx:50
+#: src/screens/MainTabs.tsx:53
 #: src/screens/PickGroupScreen.tsx:19
 msgid "New expense"
 msgstr "支出を追加"
@@ -1858,7 +2057,7 @@ msgstr "新しい支出はメインの通貨で始まります。変更しても
 msgid "New friend"
 msgstr "新しい友達"
 
-#: src/screens/MainTabs.tsx:44
+#: src/screens/MainTabs.tsx:47
 #: src/screens/NewGroupScreen.tsx:41
 msgid "New group"
 msgstr "グループを作る"
@@ -1893,7 +2092,7 @@ msgstr "まだ支出はありません"
 msgid "No payments yet"
 msgstr "まだ支払いはありません"
 
-#: src/screens/MoveScreen.tsx:190
+#: src/screens/MoveScreen.tsx:194
 #: src/screens/RecoverScreen.tsx:200
 msgid "No, stop"
 msgstr "いいえ、中止"
@@ -1910,7 +2109,20 @@ msgstr "貸し借りはありません。"
 msgid "None of {name}’s addresses could take a payment right now. {problems}"
 msgstr "{name}さんのアドレスは、どれも今は支払いを受け取れません。{problems}"
 
+#: src/screens/MoneyScreen.tsx:161
+msgid "Not backed up yet"
+msgstr "まだバックアップがありません"
+
+#: src/screens/MoneyBackupScreen.tsx:191
+msgid "Not backed up yet."
+msgstr "まだバックアップしていません。"
+
+#: src/screens/MoneyScreen.tsx:66
+msgid "Not counted, because it’s in another currency: {uncounted}"
+msgstr "通貨が違うため含まれていません：{uncounted}"
+
 #: src/screens/GroupScreen.tsx:44
+#: src/screens/MoneyScreen.tsx:192
 msgid "Not found"
 msgstr "見つかりません"
 
@@ -1919,7 +2131,7 @@ msgid "not involved"
 msgstr "関係なし"
 
 #: src/screens/MoveInScreen.tsx:139
-#: src/screens/MoveScreen.tsx:215
+#: src/screens/MoveScreen.tsx:219
 msgid "Not moved"
 msgstr "移せませんでした"
 
@@ -1943,6 +2155,14 @@ msgstr "メモ（任意）"
 msgid "Nothing changed"
 msgstr "何も変わっていません"
 
+#: src/screens/MoneyBackupScreen.tsx:211
+msgid "Nothing is sent to Waroo."
+msgstr "Warooには何も送信されません。"
+
+#: src/screens/MoneyScreen.tsx:78
+msgid "Nothing spent this month yet. Your share of group expenses will show up here by itself."
+msgstr "今月の支出はまだありません。グループの支出は、自分の分が自動でここに表示されます。"
+
 #: src/screens/MoveInScreen.tsx:119
 msgid "Nothing to move but your wallets."
 msgstr "移すものはウォレットだけです。"
@@ -1959,7 +2179,7 @@ msgstr "支払いは行われていません。"
 msgid "Nothing yet"
 msgstr "まだ何もありません"
 
-#: src/screens/YouScreen.tsx:24
+#: src/screens/YouScreen.tsx:28
 msgid "Notifications"
 msgstr "通知"
 
@@ -2003,7 +2223,7 @@ msgstr "iPhoneとiPadでは、ホーム画面に追加したアプリだけが�
 msgid "On iPhone, the Home Screen app keeps its own data, apart from Safari. To join from there: copy this link, then in the app tap “Join with a QR code” and paste it."
 msgstr "iPhoneでは、ホーム画面のアプリとSafariでデータが別々になります。アプリから参加するには、このリンクをコピーし、アプリで「QRコードで参加」をタップして貼り付けてください。"
 
-#: src/screens/MoveScreen.tsx:166
+#: src/screens/MoveScreen.tsx:170
 msgid "On the new phone, open Waroo, tap the scan button and scan this code."
 msgstr "新しいスマホでWarooを開き、読み取りボタンを押してこのコードを読み取ってください。"
 
@@ -2024,6 +2244,10 @@ msgstr "{0}さんの持ち分を1つ増やす"
 #: src/components/SyncLine.tsx:38
 msgid "Only on this phone so far"
 msgstr "今はこのスマホだけにあります"
+
+#: src/screens/MoneyScreen.tsx:275
+msgid "Only you can see this. To split something, add it in a group instead."
+msgstr "見られるのは自分だけです。割り勘にするものは、グループに追加してください。"
 
 #: src/components/SyncLine.tsx:17
 msgid "only you so far"
@@ -2091,7 +2315,7 @@ msgstr "招待を開く"
 msgid "Open Waroo"
 msgstr "Warooを開く"
 
-#: src/screens/MoveScreen.tsx:151
+#: src/screens/MoveScreen.tsx:154
 msgid "Open Waroo on the new phone, from its Home Screen."
 msgstr "新しいスマホで、ホーム画面からWarooを開きます。"
 
@@ -2121,6 +2345,15 @@ msgstr "または別のスマホのウォレットで読み取ってください
 #: src/screens/SettleScreen.tsx:17
 msgid "Other"
 msgstr "その他"
+
+#: src/screens/MoneyScreen.tsx:28
+msgctxt "spending category"
+msgid "Other"
+msgstr "その他"
+
+#: src/screens/MoneyScreen.tsx:109
+msgid "Over budget by"
+msgstr "予算オーバー"
 
 #: src/screens/GroupScreen.tsx:529
 #: src/screens/GroupSettingsScreen.tsx:166
@@ -2182,7 +2415,7 @@ msgstr "一部の支払いです。{left}が残ります。"
 msgid "Paste"
 msgstr "貼り付け"
 
-#: src/screens/MoveScreen.tsx:176
+#: src/screens/MoveScreen.tsx:180
 msgid "Paste it under the scanner in the other app. You’ll still check the numbers on both."
 msgstr "もう一方のアプリの読み取り画面の下に貼り付けてください。数字の確認は両方で行います。"
 
@@ -2257,7 +2490,7 @@ msgstr "支払い方法"
 msgid "Payment sent: {amount} to {to}"
 msgstr "支払い完了：{to}さんに{amount}"
 
-#: src/components/TabBar.tsx:54
+#: src/components/TabBar.tsx:56
 msgid "Payments"
 msgstr "支払い"
 
@@ -2358,7 +2591,12 @@ msgstr "受け取り"
 msgid "Reconnect"
 msgstr "もう一度つながる"
 
-#: src/App.tsx:87
+#: src/screens/MoneyBackupScreen.tsx:231
+#: src/screens/MoneyBackupScreen.tsx:293
+msgid "Recovery code"
+msgstr "復元コード"
+
+#: src/App.tsx:97
 msgid "Reload"
 msgstr "再読み込み"
 
@@ -2410,6 +2648,10 @@ msgstr "品目{n}を削除"
 msgid "Remove screenshot {0}"
 msgstr "スクリーンショット{0}を削除"
 
+#: src/screens/MoneyScreen.tsx:343
+msgid "Remove the budget"
+msgstr "予算をなくす"
+
 #. placeholder {0}: label(item)
 #: src/components/RankedList.tsx:145
 msgid "Removed {0}."
@@ -2443,6 +2685,7 @@ msgstr "家賃"
 msgid "Rent, a subscription, pocket money: Waroo reminds you when each is due, and you pay with a tap. Only you see these."
 msgstr "家賃、サブスク、お小遣いなど。期限になるとWarooが知らせるので、タップで支払えます。ここに登録した内容はあなたにしか見えません。"
 
+#: src/screens/MoneyScreen.tsx:132
 #: src/screens/RepeatingScreen.tsx:158
 msgid "Repeating payment"
 msgstr "定期支払い"
@@ -2451,6 +2694,19 @@ msgstr "定期支払い"
 #: src/screens/RepeatingScreen.tsx:63
 msgid "Repeating payments"
 msgstr "定期支払い"
+
+#: src/screens/MoneyBackupScreen.tsx:301
+#: src/screens/MoneyScreen.tsx:164
+msgid "Restore"
+msgstr "復元する"
+
+#: src/screens/MoneyBackupScreen.tsx:42
+msgid "Restore from a backup"
+msgstr "バックアップから復元"
+
+#: src/screens/MoneyBackupScreen.tsx:21
+msgid "Restore Money"
+msgstr "家計を復元"
 
 #: src/lib/rizful.ts:42
 msgid "Rizful sent back something unexpected. Try again with a new code."
@@ -2464,13 +2720,27 @@ msgstr "MacのSafari：「ファイル」から「Dockに追加」を選びま�
 #: src/components/WalletSection.tsx:281
 #: src/screens/GroupSettingsScreen.tsx:116
 #: src/screens/MemberScreen.tsx:42
+#: src/screens/MoneyScreen.tsx:272
+#: src/screens/MoneyScreen.tsx:334
 #: src/screens/RepeatingScreen.tsx:208
 msgid "Save"
 msgstr "保存"
 
+#: src/screens/MoneyBackupScreen.tsx:227
+msgid "Save a file"
+msgstr "ファイルを保存"
+
+#: src/screens/MoneyBackupScreen.tsx:36
+msgid "Save a locked file wherever you like. Nothing goes to Waroo, but you’ll need to remember to save a new one."
+msgstr "暗号化したファイルを好きな場所に保存します。Warooには何も送信されませんが、忘れずに保存し直す必要があります。"
+
 #: src/screens/ExpenseScreen.tsx:567
 msgid "Save changes"
 msgstr "変更を保存"
+
+#: src/screens/MoneyBackupScreen.tsx:124
+msgid "Save the file"
+msgstr "ファイルを保存する"
 
 #: src/screens/MemberScreen.tsx:30
 msgid "Saved. Everyone in the group sees the new name."
@@ -2506,6 +2776,10 @@ msgstr "スクリーンショット{0}"
 msgid "Scroll down and tap “Add to Home Screen”."
 msgstr "下にスクロールして「ホーム画面に追加」をタップします。"
 
+#: src/screens/MoneyScreen.tsx:176
+msgid "See backup"
+msgstr "バックアップを見る"
+
 #: src/components/FeedbackCard.tsx:183
 msgid "Send"
 msgstr "送信"
@@ -2519,7 +2793,7 @@ msgstr "送信"
 msgid "Send a new friend code"
 msgstr "新しい友達コードを送る"
 
-#: src/screens/YouScreen.tsx:33
+#: src/screens/YouScreen.tsx:37
 msgid "Send feedback"
 msgstr "フィードバックを送る"
 
@@ -2555,6 +2829,14 @@ msgstr "リンクを送る場合は、{who}さんがWarooの読み取り画面�
 msgid "Sending…"
 msgstr "送信中…"
 
+#: src/screens/MoneyScreen.tsx:131
+msgid "Sent to {from}"
+msgstr "{from}さんに送金"
+
+#: src/screens/MoneyScreen.tsx:100
+msgid "Set a monthly budget"
+msgstr "毎月の予算を決める"
+
 #: src/components/WalletSection.tsx:91
 msgid "Set up"
 msgstr "設定する"
@@ -2567,8 +2849,12 @@ msgstr "定期支払いを設定"
 msgid "Set up a subscription {name} pays you"
 msgstr "{name}さんからの定期支払いを設定"
 
-#: src/components/TabBar.tsx:48
-#: src/screens/YouScreen.tsx:19
+#: src/screens/MoneyScreen.tsx:164
+msgid "Set up backup"
+msgstr "バックアップを設定"
+
+#: src/components/TabBar.tsx:50
+#: src/screens/YouScreen.tsx:20
 msgid "Settings"
 msgstr "設定"
 
@@ -2612,18 +2898,31 @@ msgstr "持ち分"
 msgid "Shares for {0}"
 msgstr "{0}さんの持ち分"
 
+#: src/screens/MoneyScreen.tsx:25
+msgid "Shopping"
+msgstr "買い物"
+
 #: src/screens/InviteScreen.tsx:178
 msgid "Show QR code"
 msgstr "QRコードを表示"
 
-#: src/screens/MoveScreen.tsx:159
+#: src/screens/MoneyBackupScreen.tsx:234
+#: src/screens/MoveScreen.tsx:163
 #: src/screens/RecoverScreen.tsx:164
 msgid "Show the code"
 msgstr "コードを表示"
 
+#: src/screens/MoneyBackupScreen.tsx:127
+msgid "Show the code again"
+msgstr "もう一度コードを表示"
+
 #: src/screens/GroupScreen.tsx:87
 msgid "Show the friend code"
 msgstr "友達コードを表示"
+
+#: src/components/MoneyCard.tsx:31
+msgid "Show the Money tab"
+msgstr "家計タブを表示"
 
 #: src/components/FeedbackCard.tsx:183
 msgid "Sign me up"
@@ -2669,6 +2968,15 @@ msgstr "それ以外"
 msgid "Something in it didn’t look right. Your groups and keys are safe on this phone."
 msgstr "表示できない内容がありました。グループと鍵はこのスマホに安全に残っています。"
 
+#: src/screens/MoneyScreen.tsx:69
+#: src/screens/MoneyScreen.tsx:252
+msgid "Spending"
+msgstr "支出"
+
+#: src/screens/MoneyScreen.tsx:95
+msgid "Spent so far"
+msgstr "これまでの支出"
+
 #: src/screens/ExpenseScreen.tsx:435
 msgid "Split"
 msgstr "割り方"
@@ -2702,7 +3010,7 @@ msgstr "グループを作る"
 msgid "Start a group for a trip, a flat or a dinner, then invite the others from their own phones."
 msgstr "旅行やシェアハウス、食事会のグループを作って、みんなを自分のスマホから招待しましょう。"
 
-#: src/screens/MoveScreen.tsx:218
+#: src/screens/MoveScreen.tsx:222
 #: src/screens/RecoverScreen.tsx:227
 msgid "Start again"
 msgstr "やり直す"
@@ -2735,7 +3043,7 @@ msgstr "この定期支払いをやめる"
 msgid "Stopped. Nothing changed, and the phone that used the code got nothing."
 msgstr "中止しました。何も変わっておらず、コードを使ったスマホは何も受け取っていません。"
 
-#: src/screens/MoveScreen.tsx:141
+#: src/screens/MoveScreen.tsx:144
 msgid "Stopped. Nothing was moved. If a phone you don’t know scanned the code, that’s fine: it got nothing."
 msgstr "中止しました。何も移っていません。知らないスマホがコードを読み取っていても大丈夫です。何も受け取っていません。"
 
@@ -2783,7 +3091,7 @@ msgstr "もう一度タップで退出"
 msgid "Tap again to remove {who}"
 msgstr "もう一度タップで{who}さんを外す"
 
-#: src/screens/MoveScreen.tsx:152
+#: src/screens/MoveScreen.tsx:155
 msgid "Tap the scan button and scan the code this phone will show."
 msgstr "読み取りボタンを押して、このスマホに表示されるコードを読み取ります。"
 
@@ -2819,6 +3127,10 @@ msgstr "金額が大きすぎます"
 msgid "That code didn’t work. Codes work once and expire quickly, so get a new one in Rizful and paste it again."
 msgstr "コードが使えませんでした。コードは1回限りですぐに期限が切れるので、Rizfulで新しいコードを取得して貼り付けてください。"
 
+#: src/screens/MoneyBackupScreen.tsx:277
+msgid "That code has a typo or something missing. It’s 28 letters and numbers."
+msgstr "コードに間違いか抜けがあります。英数字28文字です。"
+
 #: src/screens/ScanScreen.tsx:62
 msgid "That code isn’t from Waroo. Scan the code on a group’s Invite screen."
 msgstr "Warooのコードではありません。グループの招待画面のコードを読み取ってください。"
@@ -2826,6 +3138,10 @@ msgstr "Warooのコードではありません。グループの招待画面の�
 #: src/components/WalletGuides.tsx:306
 msgid "That doesn’t look like a Lightning address (name@provider.com) or a BOLT12 offer (lno1…)."
 msgstr "ライトニングアドレス（name@provider.com）やBOLT12オファー（lno1…）ではないようです。"
+
+#: src/screens/MoneyBackupScreen.tsx:105
+msgid "That doesn’t match. Check the code you saved."
+msgstr "一致しません。保存したコードを確認してください。"
 
 #: src/components/FeedbackCard.tsx:53
 msgid "That image couldn’t be read. Try a screenshot in PNG or JPEG."
@@ -2846,6 +3162,10 @@ msgstr "Splitwiseの書き出しファイルではないようです。Splitwise
 #: src/lib/wallet.ts:33
 msgid "That isn’t a wallet connection. It should start with nostr+walletconnect://"
 msgstr "ウォレットの接続ではありません。nostr+walletconnect:// で始まるはずです。"
+
+#: src/lib/backup.ts:186
+msgid "That isn’t a Waroo backup file."
+msgstr "Warooのバックアップファイルではありません。"
 
 #: src/screens/ScanScreen.tsx:97
 msgid "That isn’t a Waroo invite link. It starts with this site’s address and includes “#/join”."
@@ -2911,7 +3231,7 @@ msgstr "請求書の期限が切れていました。もう一度お試しくだ
 msgid "The lost phone stops working in {groupName}, and can’t read anything new. Everyone in the group sees that you vouched. Do it only when you’re sure it’s really {who}."
 msgstr "なくしたスマホは{groupName}で使えなくなり、新しい内容も読めなくなります。あなたが保証したことはグループの全員に表示されます。本当に{who}さん本人だと確信できるときだけ行ってください。"
 
-#: src/screens/MoveScreen.tsx:72
+#: src/screens/MoveScreen.tsx:75
 msgid "The move was cancelled on the new phone. Nothing changed here."
 msgstr "新しいスマホで移行が取り消されました。このスマホでは何も変わっていません。"
 
@@ -2923,7 +3243,7 @@ msgstr "もう一方のスマホで移行が中止されました。何も変わ
 msgid "The name’s records aren’t signed (DNSSEC), so Waroo can’t trust them."
 msgstr "その名前の記録は署名（DNSSEC）されていないため、Warooは信頼できません。"
 
-#: src/screens/MoveScreen.tsx:63
+#: src/screens/MoveScreen.tsx:66
 #: src/screens/RecoverScreen.tsx:71
 msgid "The new phone needs updating first. Open Waroo on it again, then start over."
 msgstr "新しいスマホのWarooを更新してください。開き直してから、もう一度始めてください。"
@@ -3003,7 +3323,12 @@ msgstr "相手のライトニングアドレスから予期しない応答があ
 msgid "Their Lightning address takes at most {0} sats at once."
 msgstr "相手のライトニングアドレスが一度に受け取れるのは{0} satsまでです。"
 
-#: src/screens/MoveScreen.tsx:83
+#: src/lib/backup.ts:148
+#: src/lib/backup.ts:150
+msgid "There’s no backup for this code."
+msgstr "このコードのバックアップはありません。"
+
+#: src/screens/MoveScreen.tsx:86
 msgid "There’s nothing on this phone to move yet: no groups and no wallets."
 msgstr "このスマホには、まだ移すものがありません（グループもウォレットもありません）。"
 
@@ -3034,6 +3359,10 @@ msgstr "このブラウザではカメラを開けません。代わりに下に
 #: src/components/NotificationsCard.tsx:73
 msgid "This browser can’t show notifications."
 msgstr "このブラウザは通知を表示できません。"
+
+#: src/lib/backup.ts:189
+msgid "This code doesn’t open that file."
+msgstr "このコードではそのファイルを開けません。"
 
 #: src/screens/MoveInScreen.tsx:86
 msgid "This code isn’t complete"
@@ -3099,6 +3428,10 @@ msgstr "この招待リンクは無効にされました。"
 msgid "This is a BOLT12 offer. Your wallet needs to support BOLT12 to pay it."
 msgstr "これはBOLT12オファーです。支払うにはBOLT12対応のウォレットが必要です。"
 
+#: src/screens/MoneyBackupScreen.tsx:86
+msgid "This is your recovery code. Keep it in a password manager or on paper, not only on this phone."
+msgstr "これが復元コードです。このスマホだけでなく、パスワード管理アプリや紙に保管してください。"
+
 #: src/screens/JoinScreen.tsx:51
 #: src/screens/JoinScreen.tsx:148
 msgid "This link isn’t complete"
@@ -3141,6 +3474,10 @@ msgstr "{name}さんを友達から削除するには、先に精算してくだ
 msgid "Too many messages for now. Try again in a minute."
 msgstr "送信が多すぎます。1分ほどしてからお試しください。"
 
+#: src/screens/MoneyScreen.tsx:24
+msgid "Transport"
+msgstr "交通費"
+
 #. placeholder {0}: label(next)
 #: src/components/BitcoinPay.tsx:403
 msgid "Try {0}"
@@ -3149,6 +3486,10 @@ msgstr "{0}で試す"
 #: src/screens/InviteScreen.tsx:215
 msgid "Turn off"
 msgstr "無効にする"
+
+#: src/screens/MoneyBackupScreen.tsx:258
+msgid "Turn off and delete the backup"
+msgstr "オフにしてバックアップを削除"
 
 #: src/components/NotificationsCard.tsx:51
 msgid "Turn off notifications"
@@ -3163,6 +3504,12 @@ msgstr "無効にする：{0}"
 msgid "Turn on"
 msgstr "オンにする"
 
+#: src/screens/MoneyBackupScreen.tsx:31
+#: src/screens/MoneyBackupScreen.tsx:124
+#: src/screens/MoneyBackupScreen.tsx:216
+msgid "Turn on daily backup"
+msgstr "毎日バックアップする"
+
 #: src/components/NotificationsCard.tsx:61
 msgid "Turn on notifications"
 msgstr "通知をオンにする"
@@ -3171,9 +3518,17 @@ msgstr "通知をオンにする"
 msgid "Turned off"
 msgstr "無効"
 
+#: src/screens/MoneyBackupScreen.tsx:118
+msgid "Type the last 4 characters of the code you saved."
+msgstr "保存したコードの最後の4文字を入力してください。"
+
 #: src/components/SyncLine.tsx:50
 msgid "Up to date · {who}"
 msgstr "最新・{who}"
+
+#: src/screens/MoneyBackupScreen.tsx:38
+msgid "Use a file instead"
+msgstr "ファイルを使う"
 
 #: src/components/WalletGuides.tsx:419
 msgid "Use my browser wallet"
@@ -3182,6 +3537,10 @@ msgstr "ブラウザのウォレットを使う"
 #: src/screens/InviteScreen.tsx:48
 msgid "Used"
 msgstr "使用済み"
+
+#: src/screens/MoneyScreen.tsx:161
+msgid "Used Money on another phone?"
+msgstr "別のスマホで家計を使っていましたか？"
 
 #: src/screens/RecoverScreen.tsx:148
 msgid "Vouch for {who}’s new phone, so they’re back in {groupName} as themselves."
@@ -3203,7 +3562,7 @@ msgstr "{other}を待っています…"
 msgid "Waiting for {who}’s new phone…"
 msgstr "{who}さんの新しいスマホを待っています…"
 
-#: src/screens/MoveScreen.tsx:169
+#: src/screens/MoveScreen.tsx:173
 msgid "Waiting for the new phone…"
 msgstr "新しいスマホを待っています…"
 
@@ -3215,7 +3574,7 @@ msgstr "支払いを待っています…完了すると自動で更新されま
 msgid "Waiting for your friend to scan it"
 msgstr "友達が読み取るのを待っています"
 
-#: src/screens/YouScreen.tsx:21
+#: src/screens/YouScreen.tsx:22
 msgid "Wallet"
 msgstr "ウォレット"
 
@@ -3252,6 +3611,14 @@ msgstr "接続できなかったため、依頼は送られていません{tech}
 msgid "Waroo couldn’t read what you copied. Press and hold the box, then choose Paste."
 msgstr "コピーした内容を読み取れませんでした。入力欄を長押しして「ペースト」を選んでください。"
 
+#: src/screens/MoneyBackupScreen.tsx:88
+msgid "Waroo doesn’t have this code and can’t reset it. If you lose both this phone and the code, your backup can’t be opened by anyone."
+msgstr "Warooはこのコードを保管しておらず、再発行もできません。このスマホとコードの両方をなくすと、誰もバックアップを開けなくなります。"
+
+#: src/screens/MoneyScreen.tsx:174
+msgid "Waroo hasn’t managed to back up your latest changes."
+msgstr "最近の変更をまだバックアップできていません。"
+
 #: src/screens/Onboarding.tsx:144
 msgid "Waroo is already on this phone’s Home Screen."
 msgstr "Warooはすでにこのスマホのホーム画面にあります。"
@@ -3259,6 +3626,10 @@ msgstr "Warooはすでにこのスマホのホーム画面にあります。"
 #: src/screens/Onboarding.tsx:226
 msgid "Waroo is made for phones, but works on a computer too:"
 msgstr "Warooはスマホ向けですが、パソコンでも使えます："
+
+#: src/screens/MoneyBackupScreen.tsx:29
+msgid "Waroo keeps a locked copy, updated about once a day when you open the app. We store it, but we can’t read it. We can see when it’s sent and roughly how big it is."
+msgstr "Warooが暗号化したコピーを保管し、アプリを開いたときに1日1回ほど更新します。保管はしますが、中身は読めません。送信された時刻とおおよその大きさはわかります。"
 
 #: src/screens/RepeatingScreen.tsx:19
 msgid "Weekly"
@@ -3277,6 +3648,10 @@ msgstr "追加料金{0}の内容"
 #: src/screens/RepeatingScreen.tsx:342
 msgid "What for"
 msgstr "内容"
+
+#: src/screens/MoneyScreen.tsx:267
+msgid "What for (optional)"
+msgstr "内容（任意）"
 
 #: src/screens/SendScreen.tsx:243
 #: src/screens/SendScreen.tsx:245
@@ -3398,7 +3773,7 @@ msgstr "円"
 msgid "Yes, it’s {who}"
 msgstr "はい、{who}さんです"
 
-#: src/screens/MoveScreen.tsx:187
+#: src/screens/MoveScreen.tsx:191
 msgid "Yes, move my groups"
 msgstr "はい、グループを移す"
 
@@ -3519,6 +3894,10 @@ msgstr "{name}さんを友達から削除しました"
 msgid "You sent {payee}"
 msgstr "あなたが{payee}さんに送った"
 
+#: src/screens/MoneyScreen.tsx:95
+msgid "You spent"
+msgstr "使った金額"
+
 #: src/screens/JoinScreen.tsx:216
 msgid "You’ll be able to split costs with each other and settle up, without making a group."
 msgstr "グループを作らなくても、お互いに割り勘して精算できるようになります。"
@@ -3560,6 +3939,14 @@ msgstr "Warooのお知らせに登録しました。"
 msgid "You’re the only one in this group, so you can delete it."
 msgstr "このグループのメンバーはあなただけなので、削除できます。"
 
+#: src/screens/MoneyScreen.tsx:173
+msgid "Your backup is behind"
+msgstr "バックアップが遅れています"
+
+#: src/lib/backup.ts:36
+msgid "Your backup is full."
+msgstr "バックアップの容量がいっぱいです。"
+
 #: src/screens/GroupScreen.tsx:289
 msgid "Your balance"
 msgstr "あなたの残高"
@@ -3584,7 +3971,7 @@ msgstr "メールアドレス（任意）"
 msgid "Your friend hasn’t joined yet"
 msgstr "友達はまだ参加していません"
 
-#: src/screens/MoveScreen.tsx:149
+#: src/screens/MoveScreen.tsx:152
 msgid "Your groups and wallets move to the new phone, and leave this one."
 msgstr "グループとウォレットが新しいスマホに移り、このスマホからは削除されます。"
 
@@ -3604,7 +3991,7 @@ msgstr "これまでの記録はここに残ります。もう一度つながる
 msgid "Your invite links"
 msgstr "あなたの招待リンク"
 
-#: src/screens/MoveScreen.tsx:156
+#: src/screens/MoveScreen.tsx:159
 msgid "Your Lightning addresses and wallet connections come along, in the same order. A wallet that’s built into this browser stays behind."
 msgstr "ライトニングアドレスとウォレットの接続も、同じ順番で移ります。このブラウザに組み込まれたウォレットは移りません。"
 
@@ -3630,6 +4017,11 @@ msgstr "あなたの名前（友達が知っている呼び方で）"
 msgid "your other phone"
 msgstr "もう一方のスマホ"
 
+#: src/screens/MoneyBackupScreen.tsx:35
+#: src/screens/MoneyBackupScreen.tsx:224
+msgid "Your own file"
+msgstr "自分で保管するファイル"
+
 #: src/lib/news.ts:227
 msgid "Your share is {share}"
 msgstr "あなたの負担は{share}"
@@ -3637,6 +4029,14 @@ msgstr "あなたの負担は{share}"
 #: src/lib/news.ts:227
 msgid "Your share is {share}, in {group}"
 msgstr "あなたの負担は{share}・{group}"
+
+#: src/screens/MoneyBackupScreen.tsx:26
+msgid "Your spending and budget are only on this phone. A backup lets you bring them back if you lose it."
+msgstr "支出と予算の記録はこのスマホにしかありません。バックアップがあれば、なくしても元に戻せます。"
+
+#: src/screens/MoneyBackupScreen.tsx:291
+msgid "Your spending and budget come back. Groups and friends aren’t in this backup, so your share of split expenses returns only once you’re back in those groups."
+msgstr "支出と予算の記録が元に戻ります。グループと友だちはこのバックアップに含まれないため、割り勘の自分の分は、グループに戻ると再び表示されます。"
 
 #: src/lib/wallet.ts:42
 msgid "Your wallet"
@@ -3654,6 +4054,6 @@ msgstr "ウォレットから応答がありません。オンラインか、接
 msgid "Your wallet reported the payment, but its proof didn’t check out."
 msgstr "ウォレットは支払い済みと報告しましたが、支払いの証明が一致しませんでした。"
 
-#: src/screens/MoveScreen.tsx:203
+#: src/screens/MoveScreen.tsx:207
 msgid "Your wallets are on the new phone now, and gone from this one."
 msgstr "ウォレットは新しいスマホに移り、このスマホからは削除されました。"
